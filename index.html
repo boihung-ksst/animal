@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Thế Giới Động Vật Cho Bé</title>
+
+  <!-- Cấu hình PWA & Ghim ra màn hình chính cho iOS/iPadOS Safari & Android Chrome -->
+  <meta name="theme-color" content="#FAF8F4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Động Vật Bé" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
+
+  <!-- Google Fonts: Nunito & Inter hỗ trợ tiếng Việt tròn trịa, thân thiện -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Nunito', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F4',
+            photoBg: '#F6F1E7',
+            ink: '#292524',
+            muted: '#6B625B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       TỐI ƯU CẢM ỨNG CHO IPAD & ĐIỆN THOẠI (IOS SAFARI & ANDROID)
+       ========================================================= */
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background-color: #FAF8F4;
+      color: #292524;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    /* Tắt phóng to nhầm khi bé chạm liên tục vào nút hoặc thẻ */
+    button, [role="button"], input {
+      touch-action: manipulation;
+    }
+
+    .safe-top {
+      padding-top: max(0.6rem, var(--sat));
+    }
+
+    .safe-bottom {
+      padding-bottom: max(1rem, var(--sab));
+    }
+
+    .montessori-bg {
+      background-color: #FAF8F4;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(254, 215, 170, 0.34) 0%, transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(186, 230, 253, 0.34) 0%, transparent 38%),
+        radial-gradient(circle at 84% 88%, rgba(187, 247, 208, 0.30) 0%, transparent 38%);
+    }
+
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 24px -10px rgba(41, 37, 36, 0.10);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Thẻ ảnh Montessori: viền mềm, nền ấm, phản hồi chạm nhạy */
+    .photo-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(231, 229, 228, 0.9);
+      box-shadow: 0 6px 18px -8px rgba(41, 37, 36, 0.11);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .photo-card:active {
+      transform: scale(0.965);
+    }
+
+    /* Shimmer nhẹ nhàng khi ảnh đang tải */
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #F3EEE5 25%, #FAF7F2 50%, #F3EEE5 75%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 1.25s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng trượt mượt mà khi chuyển sang con vật Tiếp theo / Trước đó */
+    @keyframes slideInFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(34px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes slideInFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-34px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .animate-slide-right {
+      animation: slideInFromRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-slide-left {
+      animation: slideInFromLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hiệu ứng nảy vui tươi khi bé chạm vào ảnh */
+    @keyframes photoPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.045); }
+      70% { transform: scale(0.985); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-photo-pop {
+      animation: photoPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Mở Modal mượt mà */
+    @keyframes modalIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-modal-in {
+      animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Lắc nhẹ khích lệ khi bé chọn chưa đúng trong Đố vui */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .animate-gentle-shake {
+      animation: gentleShake 0.36s ease-in-out;
+    }
+
+    /* Sao lấp lánh bay ra khi chạm ảnh */
+    @keyframes particleBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+      }
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: particleBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .tap-btn {
+      transition: transform 0.14s ease, background-color 0.18s ease;
+    }
+    .tap-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes autoProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .animate-auto-progress {
+      animation: autoProgress 5s linear forwards;
+    }
+  </style>
+</head>
+
+<body class="montessori-bg min-h-screen flex flex-col selection:bg-amber-200 selection:text-ink">
+
+  <!-- =========================================================
+       HEADER GỌN NHẸ DÀNH CHO ĐIỆN THOẠI & IPAD
+       ========================================================= -->
+  <header class="sticky top-0 z-30 w-full px-3 safe-top pb-2 sm:px-5">
+    <div class="liquid-glass max-w-5xl mx-auto rounded-[22px] px-3 py-2.5 sm:px-4 sm:py-3 space-y-2.5">
+
+      <!-- Hàng 1: Logo + Tên App + Chuyển chế độ & Nút loa / Cài App -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="./icon-192.png"
+            alt="Biểu tượng Động Vật Cho Bé"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl shadow-sm border border-amber-200/80 shrink-0 object-cover"
+          />
+          <div class="min-w-0">
+            <h1 class="font-display text-base sm:text-xl font-black text-ink tracking-tight leading-tight truncate">
+              Động Vật Cho Bé
+            </h1>
+            <p class="text-[11px] sm:text-xs font-semibold text-muted truncate">
+              58 thẻ ảnh thật • Chạm để nghe
+            </p>
+          </div>
+        </div>
+
+        <!-- Cụm nút chuyển chế độ lớn dễ chạm -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center bg-stone-100 p-1 rounded-2xl border border-stone-200/70">
+            <button
+              id="modeExploreBtn"
+              type="button"
+              class="tap-btn min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer"
+            >
+              📖 Xem thẻ
+            </button>
+            <button
+              id="modeQuizBtn"
+              type="button"
+              class="tap-btn min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer"
+            >
+              🎮 Đố vui
+            </button>
+          </div>
+
+          <!-- Nút tìm kiếm nhanh (mở/đóng thanh tìm kiếm để tiết kiệm diện tích trên điện thoại) -->
+          <button
+            id="toggleSearchBtn"
+            type="button"
+            aria-label="Tìm kiếm con vật"
+            title="Tìm tên con vật"
+            class="tap-btn w-10 h-10 rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
+          >
+            🔍
+          </button>
+
+          <!-- Nút bật/tắt âm thanh -->
+          <button
+            id="soundToggleBtn"
+            type="button"
+            aria-label="Bật hoặc tắt giọng đọc"
+            title="Bật / tắt giọng đọc"
+            class="tap-btn w-10 h-10 rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
+          >
+            🔊
+          </button>
+
+          <!-- Nút hướng dẫn Ghim ra màn hình chính (tự ẩn khi đã cài App) -->
+          <button
+            id="installGuideBtn"
+            type="button"
+            aria-label="Ghim ứng dụng ra màn hình chính"
+            title="Ghim ra màn hình chính"
+            class="tap-btn h-10 px-2.5 sm:px-3 rounded-2xl bg-amber-100 hover:bg-amber-200/80 border border-amber-200 text-amber-900 text-xs font-extrabold flex items-center gap-1 cursor-pointer shrink-0"
+          >
+            <span>📲</span>
+            <span class="hidden sm:inline">Cài App</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh tìm kiếm gọn gàng (hiện khi bấm kính lúp) -->
+      <div id="searchBarWrap" class="hidden pt-0.5">
+        <div class="relative w-full">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-sm">
+            🔍
+          </span>
+          <input
+            id="searchInput"
+            type="text"
+            inputmode="search"
+            autocomplete="off"
+            placeholder="Nhập tên con vật (ví dụ: chó, mèo, sư tử, cá heo...)"
+            class="w-full min-h-[42px] pl-9 pr-10 py-2 rounded-2xl bg-white border border-stone-200 text-sm font-medium text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Xóa tìm kiếm"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stone-200 text-stone-700 text-xs font-bold flex items-center justify-center cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Hàng 2: 5 nút lọc nhóm môi trường sống cuộn ngang mượt trên cảm ứng -->
+      <div id="exploreControls">
+        <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       NỘI DUNG CHÍNH: LƯỚI THẺ ẢNH HOẶC TRÒ CHƠI ĐỐ VUI
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 pt-2 pb-12 safe-bottom">
+
+    <!-- ==================== CHẾ ĐỘ XEM THẺ (CATALOG) ==================== -->
+    <section id="exploreSection" class="space-y-3.5">
+      <!-- Lưới thẻ ảnh: 2 cột trên điện thoại, 3 cột trên iPad dọc, 4 cột trên iPad ngang -->
+      <div id="animalGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- Trạng thái không tìm thấy kết quả -->
+      <div id="emptySearchState" class="hidden rounded-[24px] bg-white border border-stone-200/80 p-8 text-center space-y-3 shadow-sm">
+        <div class="text-5xl">🔎</div>
+        <h3 class="font-display text-lg font-black text-ink">Chưa tìm thấy bạn động vật này</h3>
+        <p class="text-sm font-medium text-muted">
+          Ba mẹ thử gõ tên khác như “chó”, “mèo”, “voi” hoặc “cá heo” nhé!
+        </p>
+        <button
+          id="resetFilterBtn"
+          type="button"
+          class="tap-btn min-h-[44px] px-5 py-2.5 rounded-2xl bg-amber-400 text-ink font-extrabold text-sm shadow-sm cursor-pointer"
+        >
+          Xem lại tất cả 58 bạn
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== CHẾ ĐỘ ĐỐ VUI ẢNH THẬT ==================== -->
+    <section id="quizSection" class="hidden max-w-3xl mx-auto space-y-3.5">
+
+      <!-- Thanh chọn chủ đề đố vui + Điểm số -->
+      <div class="liquid-glass rounded-[22px] p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold">
+              ⭐ Điểm: <strong id="quizScoreText">0</strong>
+            </span>
+            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl bg-rose-100 text-rose-800 text-xs sm:text-sm font-extrabold">
+              🔥 Chuỗi: <strong id="quizStreakText">0</strong>
+            </span>
+          </div>
+
+          <button
+            id="quizSkipBtn"
+            type="button"
+            class="tap-btn min-h-[38px] px-3.5 py-1.5 rounded-2xl bg-white border border-stone-200 text-xs sm:text-sm font-extrabold text-ink shadow-sm cursor-pointer"
+          >
+            🔄 Câu khác
+          </button>
+        </div>
+
+        <div id="quizCategoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Bảng câu hỏi Đố vui thân thiện -->
+      <div class="rounded-[24px] bg-white border border-stone-200/80 shadow-sm p-4 sm:p-6 text-center space-y-3">
+        <h2 id="quizQuestionTitle" class="font-display text-xl sm:text-3xl font-black text-ink leading-snug">
+          Đố bé đâu là bạn Con chó?
+        </h2>
+
+        <div id="quizHintPillWrap" class="flex justify-center">
+          <span id="quizHintPill" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs sm:text-sm font-bold">
+            💬 Gợi ý tiếng kêu: “Gâu gâu”
+          </span>
+        </div>
+
+        <div class="flex justify-center">
+          <button
+            id="quizReadQuestionBtn"
+            type="button"
+            class="tap-btn min-h-[46px] inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-white font-extrabold text-sm sm:text-base shadow-md shadow-orange-200/60 cursor-pointer"
+          >
+            🔊 Nghe lại câu hỏi
+          </button>
+        </div>
+
+        <div id="quizFeedbackBox" class="min-h-[2rem] flex items-center justify-center">
+          <p class="text-xs sm:text-sm font-semibold text-muted">Bé hãy chạm vào bức ảnh đúng nhé!</p>
+        </div>
+      </div>
+
+      <!-- 3 thẻ ảnh thật để bé chọn (2 cột trên điện thoại nhỏ, 3 cột trên tablet/màn ngang) -->
+      <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- Nút sang câu tiếp theo -->
+      <div id="quizNextContainer" class="hidden flex justify-center pt-1">
+        <button
+          id="quizNextBtn"
+          type="button"
+          class="tap-btn min-h-[52px] inline-flex items-center gap-2 px-8 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-black text-lg shadow-lg shadow-emerald-200 cursor-pointer"
+        >
+          Câu tiếp theo ➡️
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL THẺ PHÓNG TO (HIỂN THỊ TRỌN CON VẬT KHÔNG LỆCH, TRƯỢT MƯỢT)
+       ========================================================= -->
+  <div
+    id="flashcardModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitleVi"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-stone-900/55 backdrop-blur-sm"
+  >
+    <div
+      id="flashcardBox"
+      class="animate-modal-in relative w-full max-w-xl bg-white rounded-[28px] shadow-2xl border border-white overflow-hidden max-h-[94dvh] flex flex-col"
+    >
+      <!-- Thanh tiến trình Tự động lật -->
+      <div id="autoPlayBarWrap" class="hidden w-full h-1.5 bg-amber-100 overflow-hidden shrink-0">
+        <div id="autoPlayBar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 w-0"></div>
+      </div>
+
+      <!-- Thanh tiêu đề Modal -->
+      <div class="flex items-center justify-between gap-2 px-4 py-2.5 sm:px-5 border-b border-stone-100 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalCategoryBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 truncate">
+            🏠 Quanh nhà
+          </span>
+          <span id="modalCounterText" class="px-2.5 py-1 rounded-full text-xs font-bold bg-stone-100 text-muted shrink-0">
+            1 / 58
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="autoPlayBtn"
+            type="button"
+            class="tap-btn min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-amber-100 text-ink text-xs font-extrabold cursor-pointer"
+          >
+            <span id="autoPlayIcon">▶</span>
+            <span id="autoPlayLabel">Tự lật</span>
+          </button>
+
+          <button
+            id="closeModalBtn"
+            type="button"
+            aria-label="Đóng thẻ"
+            class="tap-btn w-10 h-10 rounded-xl bg-stone-100 hover:bg-rose-100 text-stone-700 font-extrabold text-base flex items-center justify-center cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Vùng nội dung thẻ có hiệu ứng trượt ngang khi đổi con vật -->
+      <div id="modalSlideContainer" class="overflow-y-auto no-scrollbar p-3.5 sm:p-5 space-y-3.5 flex-1">
+
+        <!-- Khung ảnh Montessori: object-contain trên nền kem #F6F1E7 để thấy trọn con vật không bị cắt lệch -->
+        <div class="relative rounded-[22px] overflow-hidden bg-photoBg border border-stone-200/70">
+          <div
+            id="modalPhotoStage"
+            role="button"
+            tabindex="0"
+            aria-label="Chạm vào ảnh để nghe tên con vật"
+            class="relative w-full h-[35dvh] sm:h-[38dvh] max-h-[340px] flex items-center justify-center cursor-pointer select-none overflow-hidden bg-photoBg p-2"
+          >
+            <div id="modalPhotoSkeleton" class="absolute inset-0 skeleton-shimmer"></div>
+
+            <img
+              id="modalPhotoImg"
+              alt=""
+              class="w-full h-full object-contain rounded-xl opacity-0 transition-opacity duration-200"
+            />
+
+            <div id="modalPhotoFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 bg-amber-50/90 text-center">
+              <span id="modalFallbackEmoji" class="text-6xl">🐾</span>
+              <p class="text-sm font-bold text-ink">Chưa tải được ảnh</p>
+              <button
+                id="modalRetryPhotoBtn"
+                type="button"
+                class="tap-btn min-h-[38px] px-4 py-1.5 rounded-xl bg-amber-400 text-ink text-xs font-extrabold shadow-sm cursor-pointer"
+              >
+                🔄 Thử tải lại
+              </button>
+            </div>
+          </div>
+
+          <!-- Thanh công cụ nhỏ dưới ảnh: Đổi ảnh khác & Phóng đầy khung -->
+          <div class="flex items-center justify-between gap-2 px-3 py-2 bg-white/95 border-t border-stone-100">
+            <button
+              id="toggleFitBtn"
+              type="button"
+              class="tap-btn min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-stone-100 text-ink text-xs font-bold cursor-pointer"
+            >
+              🖼️ <span id="toggleFitLabel">Phóng đầy khung</span>
+            </button>
+
+            <button
+              id="cyclePhotoBtn"
+              type="button"
+              class="tap-btn min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200/80 text-xs font-extrabold cursor-pointer"
+            >
+              <span id="cyclePhotoIcon">🔄</span>
+              <span id="cyclePhotoLabel">Đổi ảnh khác</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tên con vật song ngữ & Bong bóng tiếng kêu dễ thương -->
+        <div class="text-center space-y-2 px-1">
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <h2 id="modalTitleVi" class="font-display text-2xl sm:text-3xl font-black text-ink tracking-tight">
+              Con chó
+            </h2>
+            <span id="modalTitleEn" class="px-3 py-0.5 rounded-xl bg-sky-100 text-sky-900 font-extrabold text-sm sm:text-base">
+              Dog
+            </span>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <span id="modalSoundPill" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold">
+              💬 Bé tập kêu: “Gâu gâu”
+            </span>
+          </div>
+
+          <p id="modalDescText" class="text-sm font-medium text-muted leading-relaxed max-w-md mx-auto">
+            Bạn nhỏ trung thành, thích vẫy đuôi và chạy chơi cùng bé.
+          </p>
+        </div>
+
+        <!-- 2 nút đọc song ngữ lớn dễ chạm -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="modalSpeakViBtn"
+            type="button"
+            class="tap-btn min-h-[50px] flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-rose-400 text-white font-extrabold text-sm sm:text-base shadow-md shadow-rose-200/60 cursor-pointer"
+          >
+            🔊 <span>Tiếng Việt</span>
+          </button>
+
+          <button
+            id="modalSpeakEnBtn"
+            type="button"
+            class="tap-btn min-h-[50px] flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-md shadow-sky-200/60 cursor-pointer"
+          >
+            🔤 <span id="modalSpeakEnLabel">Dog</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh điều hướng Trước / Tiếp lớn vừa tầm ngón tay cái trên iPad & Điện thoại -->
+      <div class="flex items-center justify-between gap-3 px-4 py-3 sm:px-5 bg-stone-50 border-t border-stone-100 shrink-0">
+        <button
+          id="modalPrevBtn"
+          type="button"
+          class="tap-btn min-h-[48px] flex-1 max-w-[150px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-extrabold text-sm sm:text-base shadow-sm cursor-pointer"
+        >
+          ⬅️ <span>Trước</span>
+        </button>
+
+        <span class="text-[11px] font-semibold text-muted text-center">
+          Vuốt trái / phải
+        </span>
+
+        <button
+          id="modalNextBtn"
+          type="button"
+          class="tap-btn min-h-[48px] flex-1 max-w-[150px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-extrabold text-sm sm:text-base shadow-sm cursor-pointer"
+        >
+          <span>Tiếp</span> ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL HƯỚNG DẪN GHIM RA MÀN HÌNH CHÍNH (SAFARI & CHROME ANDROID)
+       ========================================================= -->
+  <div
+    id="installModal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-stone-900/55 backdrop-blur-sm"
+  >
+    <div class="animate-modal-in relative w-full max-w-md bg-white rounded-[28px] shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="./icon-192.png" alt="Icon App" class="w-11 h-11 rounded-2xl border border-amber-200 shadow-sm" />
+          <div>
+            <h3 class="font-display text-lg font-black text-ink">Ghim App ra màn hình</h3>
+            <p class="text-xs font-semibold text-muted">Mở toàn màn hình như ứng dụng thật</p>
+          </div>
+        </div>
+        <button
+          id="closeInstallModalBtn"
+          type="button"
+          class="tap-btn w-9 h-9 rounded-xl bg-stone-100 text-stone-700 font-bold flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Nút cài trực tiếp nếu Chrome Android hỗ trợ prompt -->
+      <button
+        id="nativeInstallBtn"
+        type="button"
+        class="hidden tap-btn w-full min-h-[48px] px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-white font-extrabold text-sm shadow-md cursor-pointer"
+      >
+        📲 Cài đặt ngay lên màn hình chính
+      </button>
+
+      <div class="space-y-3 text-xs sm:text-sm text-ink">
+        <div class="p-3.5 rounded-2xl bg-sky-50/90 border border-sky-100 space-y-1.5">
+          <p class="font-display font-black text-sky-900 text-sm">🍎 Trên iPhone & iPad (Safari)</p>
+          <p class="text-muted font-medium leading-relaxed">
+            1. Chạm vào nút <strong>Chia sẻ (Share ⬆️)</strong> ở thanh công cụ Safari.<br/>
+            2. Cuộn xuống chọn <strong>“Thêm vào MH chính” (Add to Home Screen)</strong> rồi bấm <strong>Thêm</strong>.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-100 space-y-1.5">
+          <p class="font-display font-black text-emerald-900 text-sm">🤖 Trên Điện thoại Android (Chrome)</p>
+          <p class="text-muted font-medium leading-relaxed">
+            1. Chạm vào biểu tượng <strong>3 chấm (⋮)</strong> ở góc trên bên phải Chrome.<br/>
+            2. Chọn <strong>“Thêm vào Màn hình chính”</strong> hoặc <strong>“Cài đặt ứng dụng”</strong>.
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="doneInstallModalBtn"
+        type="button"
+        class="tap-btn w-full min-h-[44px] rounded-2xl bg-stone-100 hover:bg-stone-200/80 text-ink font-extrabold text-sm cursor-pointer"
+      >
+        Đã hiểu
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nhẹ nhàng -->
+  <div
+    id="toastEl"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-stone-900/90 backdrop-blur-md text-white text-xs sm:text-sm font-bold shadow-xl opacity-0 translate-y-3 transition-all duration-300 max-w-[90vw] text-center"
+  >
+    Thông báo
+  </div>
+
+  <!-- =========================================================
+       LOGIC ỨNG DỤNG: TẢI ẢNH SIÊU NHẸ, CĂN GIỮA, GIỌNG ĐỌC TỰ NHIÊN
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const CATEGORIES = {
+        all: { id: 'all', shortLabel: 'Tất cả', label: '🌍 Tất cả', emoji: '🌍', badgeClass: 'bg-amber-100 text-amber-900' },
+        farm: { id: 'farm', shortLabel: 'Quanh nhà', label: '🏠 Quanh nhà', emoji: '🏠', badgeClass: 'bg-orange-100 text-orange-900' },
+        forest: { id: 'forest', shortLabel: 'Rừng xanh', label: '🌳 Rừng xanh', emoji: '🌳', badgeClass: 'bg-emerald-100 text-emerald-900' },
+        water: { id: 'water', shortLabel: 'Biển cả', label: '🌊 Biển cả', emoji: '🌊', badgeClass: 'bg-sky-100 text-sky-900' },
+        garden: { id: 'garden', shortLabel: 'Chim & Côn trùng', label: '🦋 Chim & Côn trùng', emoji: '🦋', badgeClass: 'bg-pink-100 text-pink-900' },
+      };
+
+      const ANIMALS = [
+        /* ========== 1. QUANH NHÀ & NÔNG TRẠI (15) ========== */
+        { id: 'dog', category: 'farm', vi: 'Con chó', en: 'Dog', sound: 'Gâu gâu', hasSound: true, desc: 'Bạn nhỏ trung thành, thích vẫy đuôi và chạy chơi cùng bé.', emoji: '🐶', wikiTitle: 'Golden Retriever', commonsQuery: 'golden retriever dog portrait' },
+        { id: 'cat', category: 'farm', vi: 'Con mèo', en: 'Cat', sound: 'Meo meo', hasSound: true, desc: 'Bộ lông mềm mượt, mắt sáng tròn và thích cuộn tròn ngủ trưa.', emoji: '🐱', wikiTitle: 'British Shorthair', commonsQuery: 'cute domestic cat close up' },
+        { id: 'chick', category: 'farm', vi: 'Gà con', en: 'Chick', sound: 'Chiếp chiếp', hasSound: true, desc: 'Bộ lông vàng óng mềm mịn, chạy lon ton theo mẹ kiếm ăn.', emoji: '🐥', wikiTitle: '', commonsQuery: 'yellow baby chick fluff' },
+        { id: 'rooster', category: 'farm', vi: 'Gà trống', en: 'Rooster', sound: 'Ò ó o', hasSound: true, desc: 'Có chiếc mào đỏ chót trên đầu, gáy vang gọi bình minh mỗi sáng.', emoji: '🐓', wikiTitle: 'Rooster', commonsQuery: 'rooster farm chicken' },
+        { id: 'hen', category: 'farm', vi: 'Gà mái', en: 'Hen', sound: 'Cục ta cục tác', hasSound: true, desc: 'Mẹ gà hiền lành, ấp trứng và chăm sóc đàn gà con.', emoji: '🐔', wikiTitle: 'Rhode Island Red', commonsQuery: 'domestic hen chicken' },
+        { id: 'duck', category: 'farm', vi: 'Con vịt', en: 'Duck', sound: 'Cạp cạp', hasSound: true, desc: 'Dáng đi lạch bạch dễ thương, rất thích bơi lội dưới ao.', emoji: '🦆', wikiTitle: 'American Pekin', commonsQuery: 'white pekin duck' },
+        { id: 'goose', category: 'farm', vi: 'Con ngỗng', en: 'Goose', sound: 'Cạc cạc', hasSound: true, desc: 'Chiếc cổ dài thanh thoát, bước đi hiên ngang quanh sân vườn.', emoji: '🪿', wikiTitle: 'Domestic goose', commonsQuery: 'white domestic goose' },
+        { id: 'pig', category: 'farm', vi: 'Con heo', en: 'Pig', sound: 'Ụt ịt', hasSound: true, desc: 'Chiếc mũi tròn màu hồng, ăn khỏe và rất thích đùa nghịch.', emoji: '🐷', wikiTitle: 'Domestic pig', commonsQuery: 'pink piglet farm' },
+        { id: 'cow', category: 'farm', vi: 'Con bò sữa', en: 'Cow', sound: 'Ụm bò', hasSound: true, desc: 'Bộ lông khoang đen trắng, gặm cỏ xanh và cho sữa thơm ngon.', emoji: '🐮', wikiTitle: 'Holstein Friesian', commonsQuery: 'holstein dairy cow' },
+        { id: 'buffalo', category: 'farm', vi: 'Con trâu', en: 'Water buffalo', sound: 'Nghé ọ', hasSound: true, desc: 'Người bạn khỏe mạnh trên cánh đồng với cặp sừng cong vút.', emoji: '🐃', wikiTitle: 'Water buffalo', commonsQuery: 'water buffalo animal' },
+        { id: 'sheep', category: 'farm', vi: 'Con cừu', en: 'Sheep', sound: 'Be be', hasSound: true, desc: 'Khoác chiếc áo lông trắng xoăn xù mềm mịn như đám mây.', emoji: '🐑', wikiTitle: 'Sheep', commonsQuery: 'white fluffy sheep' },
+        { id: 'goat', category: 'farm', vi: 'Con dê', en: 'Goat', sound: 'Be he', hasSound: true, desc: 'Có chòm râu nhỏ dưới cằm, thích ăn lá cây và leo trèo giỏi.', emoji: '🐐', wikiTitle: 'Goat', commonsQuery: 'domestic goat portrait' },
+        { id: 'horse', category: 'farm', vi: 'Con ngựa', en: 'Horse', sound: 'Hí hí', hasSound: true, desc: 'Bốn chân cao khỏe khoắn, phi nước đại rất nhanh.', emoji: '🐴', wikiTitle: 'Horse', commonsQuery: 'brown horse field' },
+        { id: 'rabbit', category: 'farm', vi: 'Con thỏ', en: 'Rabbit', sound: 'Nhảy tưng tưng', hasSound: false, desc: 'Đôi tai dài vểnh lên, bộ lông êm ái và thích gặm cà rốt.', emoji: '🐰', wikiTitle: 'Domestic rabbit', commonsQuery: 'cute rabbit bunny' },
+        { id: 'hamster', category: 'farm', vi: 'Chuột hamster', en: 'Hamster', sound: 'Chít chít', hasSound: true, desc: 'Bé xíu tròn vo, có hai chiếc má phính hay giấu hạt thức ăn.', emoji: '🐹', wikiTitle: 'Golden hamster', commonsQuery: 'cute golden hamster' },
+
+        /* ========== 2. RỪNG & THẢO NGUYÊN (18) ========== */
+        { id: 'lion', category: 'forest', vi: 'Sư tử', en: 'Lion', sound: 'Gầm vang', hasSound: true, desc: 'Có bờm lông xù oai vệ quanh cổ, là chúa tể của thảo nguyên.', emoji: '🦁', wikiTitle: 'Lion', commonsQuery: 'male african lion portrait' },
+        { id: 'tiger', category: 'forest', vi: 'Con hổ', en: 'Tiger', sound: 'Gầm gừ', hasSound: true, desc: 'Bộ lông màu cam có những vằn đen dũng mãnh, bước đi rất êm.', emoji: '🐯', wikiTitle: 'Bengal tiger', commonsQuery: 'bengal tiger portrait' },
+        { id: 'elephant', category: 'forest', vi: 'Con voi', en: 'Elephant', sound: 'Vòi phun nước', hasSound: false, desc: 'Chiếc vòi dài linh hoạt để hút nước và đôi tai to như chiếc quạt.', emoji: '🐘', wikiTitle: 'African bush elephant', commonsQuery: 'african elephant wildlife' },
+        { id: 'monkey', category: 'forest', vi: 'Con khỉ', en: 'Monkey', sound: 'Khẹc khẹc', hasSound: true, desc: 'Rất tinh nghịch, thông minh, leo trèo giỏi và thích ăn chuối.', emoji: '🐒', wikiTitle: 'Rhesus macaque', commonsQuery: 'monkey primate tree' },
+        { id: 'giraffe', category: 'forest', vi: 'Hươu cao cổ', en: 'Giraffe', sound: 'Cổ vươn cao', hasSound: false, desc: 'Bạn cao nhất thảo nguyên với chiếc cổ dài vươn tới ngọn cây.', emoji: '🦒', wikiTitle: 'Giraffe', commonsQuery: 'giraffe wildlife portrait' },
+        { id: 'bear', category: 'forest', vi: 'Con gấu', en: 'Bear', sound: 'Gừ gừ', hasSound: true, desc: 'Thân hình to lớn mũm mĩm, bộ lông dày và rất mê mật ong.', emoji: '🐻', wikiTitle: 'Brown bear', commonsQuery: 'brown bear wildlife' },
+        { id: 'panda', category: 'forest', vi: 'Gấu trúc', en: 'Panda', sound: 'Gặm lá trúc', hasSound: false, desc: 'Bộ lông trắng đen nổi bật, tròn trịa và cực kỳ thích ăn lá trúc.', emoji: '🐼', wikiTitle: 'Giant panda', commonsQuery: 'giant panda bamboo' },
+        { id: 'zebra', category: 'forest', vi: 'Ngựa vằn', en: 'Zebra', sound: 'Hí hí', hasSound: true, desc: 'Mặc bộ áo sọc trắng đen độc đáo, chạy thành đàn trên đồng cỏ.', emoji: '🦓', wikiTitle: 'Plains zebra', commonsQuery: 'plains zebra wildlife' },
+        { id: 'frog', category: 'forest', vi: 'Con ếch', en: 'Frog', sound: 'Ộp ộp', hasSound: true, desc: 'Làn da xanh lá mát mắt, ngồi trên lá sen và bật nhảy rất xa.', emoji: '🐸', wikiTitle: 'Red-eyed tree frog', commonsQuery: 'green tree frog' },
+        { id: 'hippo', category: 'forest', vi: 'Hà mã', en: 'Hippopotamus', sound: 'Ngâm mình dưới sông', hasSound: false, desc: 'Thân hình tròn to, chiếc miệng rộng và rất thích ngâm mình dưới sông.', emoji: '🦛', wikiTitle: 'Hippopotamus', commonsQuery: 'hippopotamus wildlife' },
+        { id: 'rhino', category: 'forest', vi: 'Tê giác', en: 'Rhinoceros', sound: 'Sừng trên mũi', hasSound: false, desc: 'Lớp da dày như áo giáp và chiếc sừng cứng nổi bật trên mũi.', emoji: '🦏', wikiTitle: 'White rhinoceros', commonsQuery: 'white rhinoceros wildlife' },
+        { id: 'crocodile', category: 'forest', vi: 'Cá sấu', en: 'Crocodile', sound: 'Nằm phơi nắng', hasSound: false, desc: 'Làn da sần sùi, hàm răng chắc khỏe, vừa bơi giỏi vừa thích phơi nắng.', emoji: '🐊', wikiTitle: 'Nile crocodile', commonsQuery: 'nile crocodile wildlife' },
+        { id: 'kangaroo', category: 'forest', vi: 'Chuột túi', en: 'Kangaroo', sound: 'Nhảy tưng tưng', hasSound: false, desc: 'Đôi chân sau cực khỏe giúp nhảy rất xa, có chiếc túi trước bụng địu con.', emoji: '🦘', wikiTitle: 'Red kangaroo', commonsQuery: 'red kangaroo australia' },
+        { id: 'koala', category: 'forest', vi: 'Gấu túi Koala', en: 'Koala', sound: 'Ôm cành cây', hasSound: false, desc: 'Đôi tai xù tròn xoe, thích ôm chặt thân cây khuynh diệp và ngủ nướng.', emoji: '🐨', wikiTitle: 'Koala', commonsQuery: 'koala eucalyptus tree' },
+        { id: 'deer', category: 'forest', vi: 'Con hươu', en: 'Deer', sound: 'Bước nhẹ nhàng', hasSound: false, desc: 'Đôi mắt to hiền lành, chạy rất nhanh trong khu rừng xanh mát.', emoji: '🦌', wikiTitle: 'Sika deer', commonsQuery: 'sika deer spotted' },
+        { id: 'fox', category: 'forest', vi: 'Con cáo', en: 'Fox', sound: 'Đuôi xù cam', hasSound: false, desc: 'Bộ lông cam rực rỡ cùng chiếc đuôi xù dài mềm mại.', emoji: '🦊', wikiTitle: 'Red fox', commonsQuery: 'red fox wildlife' },
+        { id: 'squirrel', category: 'forest', vi: 'Con sóc', en: 'Squirrel', sound: 'Chít chít', hasSound: true, desc: 'Bé nhỏ nhanh nhẹn, đuôi xù cong vút, thích ôm hạt dẻ trên cây.', emoji: '🐿️', wikiTitle: 'Red squirrel', commonsQuery: 'red squirrel nut' },
+        { id: 'camel', category: 'forest', vi: 'Lạc đà', en: 'Camel', sound: 'Đi trên sa mạc', hasSound: false, desc: 'Sống ở sa mạc nắng vàng, có chiếc bướu cao trên lưng và đi bộ rất bền.', emoji: '🐪', wikiTitle: 'Dromedary', commonsQuery: 'dromedary camel desert' },
+
+        /* ========== 3. BIỂN & DƯỚI NƯỚC (13) ========== */
+        { id: 'goldfish', category: 'water', vi: 'Cá vàng', en: 'Goldfish', sound: 'Bơi tung tăng', hasSound: false, desc: 'Bộ vây cam óng ánh mềm mại như dải lụa, bơi lượn tung tăng.', emoji: '🐠', wikiTitle: 'Goldfish', commonsQuery: 'orange goldfish swimming' },
+        { id: 'clownfish', category: 'water', vi: 'Cá hề', en: 'Clownfish', sound: 'Sống ở san hô', hasSound: false, desc: 'Màu cam tươi có sọc trắng xinh xắn, hay trốn trong hải quỳ dưới biển.', emoji: '🐟', wikiTitle: 'Ocellaris clownfish', commonsQuery: 'clownfish anemone' },
+        { id: 'dolphin', category: 'water', vi: 'Cá heo', en: 'Dolphin', sound: 'Huýt sáo vui', hasSound: true, desc: 'Rất thông minh, thân thiện và hay nhảy vọt cao lên mặt sóng biển.', emoji: '🐬', wikiTitle: 'Common bottlenose dolphin', commonsQuery: 'bottlenose dolphin jumping' },
+        { id: 'whale', category: 'water', vi: 'Cá voi', en: 'Whale', sound: 'Phun cột nước', hasSound: false, desc: 'Bạn khổng lồ hiền lành nhất đại dương, hay phun cột nước cao vút.', emoji: '🐳', wikiTitle: 'Humpback whale', commonsQuery: 'humpback whale ocean' },
+        { id: 'shark', category: 'water', vi: 'Cá mập', en: 'Shark', sound: 'Bơi lướt nhanh', hasSound: false, desc: 'Có chiếc vây lưng cao đặc trưng và bơi lội cực nhanh dưới đại dương.', emoji: '🦈', wikiTitle: 'Great white shark', commonsQuery: 'great white shark underwater' },
+        { id: 'octopus', category: 'water', vi: 'Bạch tuộc', en: 'Octopus', sound: '8 xúc tu mềm', hasSound: false, desc: 'Rất thông minh, có tới 8 chiếc xúc tu mềm mại và biết đổi màu.', emoji: '🐙', wikiTitle: 'Common octopus', commonsQuery: 'octopus underwater' },
+        { id: 'crab', category: 'water', vi: 'Con cua', en: 'Crab', sound: 'Bò ngang', hasSound: false, desc: 'Có hai chiếc càng kẹp to khỏe và đặc biệt là luôn bò ngang.', emoji: '🦀', wikiTitle: 'Edible crab', commonsQuery: 'sea crab beach' },
+        { id: 'shrimp', category: 'water', vi: 'Con tôm', en: 'Shrimp', sound: 'Bơi lùi nhanh', hasSound: false, desc: 'Chiếc râu dài mảnh mai, bơi lùi rất nhanh dưới làn nước trong.', emoji: '🦐', wikiTitle: 'Pandalus borealis', commonsQuery: 'shrimp prawn underwater' },
+        { id: 'seaturtle', category: 'water', vi: 'Con rùa biển', en: 'Sea turtle', sound: 'Bơi chầm chậm', hasSound: false, desc: 'Cõng chiếc mai hoa văn cứng cáp, sải vây bơi nhẹ nhàng khắp biển xanh.', emoji: '🐢', wikiTitle: 'Green sea turtle', commonsQuery: 'green sea turtle swimming' },
+        { id: 'penguin', category: 'water', vi: 'Chim cánh cụt', en: 'Penguin', sound: 'Đi lạch bạch', hasSound: false, desc: 'Mặc áo đen trắng lịch lãm, sống ở xứ băng tuyết và đi lạch bạch.', emoji: '🐧', wikiTitle: 'Emperor penguin', commonsQuery: 'emperor penguin snow' },
+        { id: 'seal', category: 'water', vi: 'Hải cẩu', en: 'Seal', sound: 'Nằm phơi nắng', hasSound: false, desc: 'Đôi mắt đen lay láy, bộ ria đáng yêu, bơi giỏi và thích nằm phơi nắng.', emoji: '🦭', wikiTitle: 'Harbor seal', commonsQuery: 'harbor seal cute' },
+        { id: 'starfish', category: 'water', vi: 'Sao biển', en: 'Starfish', sound: '5 cánh rực rỡ', hasSound: false, desc: 'Hình dáng như ngôi sao 5 cánh rực rỡ sắc màu dưới đáy đại dương.', emoji: '⭐', wikiTitle: 'Starfish', commonsQuery: 'orange starfish ocean' },
+        { id: 'seahorse', category: 'water', vi: 'Cá ngựa', en: 'Seahorse', sound: 'Bơi thẳng đứng', hasSound: false, desc: 'Có chiếc đầu nhỏ giống chú ngựa và đuôi cuộn tròn bám vào rong biển.', emoji: '🌊', wikiTitle: 'Lined seahorse', commonsQuery: 'seahorse underwater' },
+
+        /* ========== 4. CHIM CHÓC & CÔN TRÙNG (12) ========== */
+        { id: 'sparrow', category: 'garden', vi: 'Chim sẻ', en: 'Sparrow', sound: 'Chíp chíp', hasSound: true, desc: 'Nhỏ nhắn xinh xắn, hay nhảy nhót trên cành cây và hót líu lo mỗi sáng.', emoji: '🐦', wikiTitle: 'House sparrow', commonsQuery: 'house sparrow bird' },
+        { id: 'owl', category: 'garden', vi: 'Chim cú mèo', en: 'Owl', sound: 'Mắt to tròn', hasSound: false, desc: 'Đôi mắt to tròn tinh anh, thường thức vào ban đêm và bay rất êm.', emoji: '🦉', wikiTitle: 'Barn owl', commonsQuery: 'barn owl bird' },
+        { id: 'parrot', category: 'garden', vi: 'Con vẹt', en: 'Parrot', sound: 'Líu lo', hasSound: true, desc: 'Bộ lông sặc sỡ đủ sắc cầu vồng và có thể học bắt chước tiếng người nói.', emoji: '🦜', wikiTitle: 'Scarlet macaw', commonsQuery: 'scarlet macaw parrot' },
+        { id: 'peacock', category: 'garden', vi: 'Chim công', en: 'Peacock', sound: 'Đuôi xòe quạt', hasSound: false, desc: 'Sở hữu bộ đuôi xanh biếc lộng lẫy, xòe rộng ra như chiếc quạt khổng lồ.', emoji: '🦚', wikiTitle: 'Indian peafowl', commonsQuery: 'indian peacock feathers' },
+        { id: 'flamingo', category: 'garden', vi: 'Chim hồng hạc', en: 'Flamingo', sound: 'Đứng một chân', hasSound: false, desc: 'Bộ lông màu hồng phấn dịu dàng, hay đứng một chân dưới mặt hồ.', emoji: '🦩', wikiTitle: 'Greater flamingo', commonsQuery: 'pink flamingo bird' },
+        { id: 'pigeon', category: 'garden', vi: 'Chim bồ câu', en: 'Pigeon', sound: 'Gù gù', hasSound: true, desc: 'Hiền lành thân thiện, hay sà xuống công viên tìm hạt ăn.', emoji: '🕊️', wikiTitle: 'Rock dove', commonsQuery: 'white dove pigeon' },
+        { id: 'butterfly', category: 'garden', vi: 'Con bướm', en: 'Butterfly', sound: 'Bay dập dờn', hasSound: false, desc: 'Đôi cánh rực rỡ hoa văn, nhẹ nhàng bay lượn quanh những bông hoa.', emoji: '🦋', wikiTitle: 'Monarch butterfly', commonsQuery: 'monarch butterfly flower' },
+        { id: 'bee', category: 'garden', vi: 'Con ong', en: 'Bee', sound: 'Vo ve', hasSound: true, desc: 'Khoác áo sọc vàng đen, chăm chỉ đi tìm hoa để làm mật ngọt.', emoji: '🐝', wikiTitle: 'Western honey bee', commonsQuery: 'honey bee flower' },
+        { id: 'ladybug', category: 'garden', vi: 'Bọ rùa', en: 'Ladybug', sound: 'Chấm tròn xinh', hasSound: false, desc: 'Nhỏ xíu đáng yêu với đôi cánh đỏ tươi điểm những chấm tròn màu đen.', emoji: '🐞', wikiTitle: 'Coccinella septempunctata', commonsQuery: 'red ladybug leaf' },
+        { id: 'snail', category: 'garden', vi: 'Ốc sên', en: 'Snail', sound: 'Bò chầm chậm', hasSound: false, desc: 'Mang ngôi nhà xoắn ốc trên lưng và có hai chiếc râu nhỏ xinh.', emoji: '🐌', wikiTitle: 'Garden snail', commonsQuery: 'garden snail shell' },
+        { id: 'dragonfly', category: 'garden', vi: 'Chuồn chuồn', en: 'Dragonfly', sound: '4 cánh mỏng', hasSound: false, desc: 'Có bốn chiếc cánh mỏng trong suốt, bay lướt rất nhanh trên mặt ao.', emoji: '🌿', wikiTitle: 'Dragonfly', commonsQuery: 'dragonfly insect macro' },
+        { id: 'ant', category: 'garden', vi: 'Con kiến', en: 'Ant', sound: 'Đi thành hàng', hasSound: false, desc: 'Bé xíu nhưng siêu khỏe và đoàn kết, luôn nối đuôi nhau tha mồi về tổ.', emoji: '🐜', wikiTitle: 'Black garden ant', commonsQuery: 'ant insect macro' },
+      ];
+
+      const ANIMAL_MAP = new Map(ANIMALS.map((a) => [a.id, a]));
+      const STORAGE_KEY = 'montessori_real_animal_photos_v2';
+
+      const state = {
+        mode: 'explore',
+        activeCategory: 'all',
+        searchOpen: false,
+        searchQuery: '',
+        soundEnabled: true,
+
+        modalOpen: false,
+        modalList: ANIMALS,
+        modalIndex: 0,
+        photoFit: 'contain',
+        autoPlay: false,
+        autoPlayTimer: null,
+        isCyclingPhoto: false,
+
+        quizCategory: 'all',
+        quizScore: 0,
+        quizStreak: 0,
+        quizTarget: null,
+        quizOptions: [],
+        quizQuestionText: '',
+        quizAnswered: false,
+
+        deferredInstallPrompt: null,
+      };
+
+      let photoCache = loadPhotoCache();
+      const commonsFetchingSet = new Set();
+
+      function loadPhotoCache() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function savePhotoCache() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(photoCache));
+        } catch (err) {}
+      }
+
+      function getAnimalPhotoUrl(animalId) {
+        const entry = photoCache[animalId];
+        return entry && entry.url ? entry.url : '';
+      }
+
+      function setAnimalPhotoUrl(animalId, url, alternatives = null, selectedIdx = 0) {
+        const prev = photoCache[animalId] || { url: '', alternatives: [], selectedIdx: 0 };
+        const mergedAlts = Array.isArray(alternatives) && alternatives.length
+          ? alternatives
+          : prev.alternatives && prev.alternatives.length
+            ? prev.alternatives
+            : [url];
+
+        photoCache[animalId] = {
+          url,
+          alternatives: mergedAlts,
+          selectedIdx,
+        };
+        savePhotoCache();
+      }
+
+      /* ---------------------------------------------------------
+         TẢI ẢNH SIÊU NHẸ (360PX) THEO LÔ ƯU TIÊN ĐỂ MỞ TRANG TỨC THÌ
+         --------------------------------------------------------- */
+      const BAD_FILENAME_REGEX = /(map|range|distribution|skeleton|skull|diagram|drawing|illustration|stamp|coin|logo|icon|flag|coat_of_arms|chart|fossil|anatomy|tracks|footprint|sign|poster|book|museum|taxidermy|\.svg|\.tif|\.tiff|\.pdf)/i;
+
+      async function fetchWikipediaBatch(animalsChunk) {
+        const titles = animalsChunk.map((a) => a.wikiTitle).filter(Boolean);
+        if (!titles.length) return;
+
+        // Kích thước 360px nhẹ hơn 3-4 lần so với 640px nhưng vẫn sắc nét trên màn Retina điện thoại/iPad
+        const endpoint =
+          `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=360&redirects=1&format=json&origin=*&titles=${encodeURIComponent(titles.join('|'))}`;
+
+        try {
+          const res = await fetch(endpoint);
+          if (!res.ok) throw new Error('Wikipedia API error');
+          const data = await res.json();
+          const query = data.query || {};
+
+          const normMap = new Map();
+          (query.normalized || []).forEach((item) => normMap.set(item.from, item.to));
+          const redirMap = new Map();
+          (query.redirects || []).forEach((item) => redirMap.set(item.from, item.to));
+
+          const pagesByTitle = new Map();
+          Object.values(query.pages || {}).forEach((page) => {
+            if (page && page.title) pagesByTitle.set(page.title, page);
+          });
+
+          const missingForCommons = [];
+
+          animalsChunk.forEach((animal) => {
+            let resolvedTitle = animal.wikiTitle;
+            if (normMap.has(resolvedTitle)) resolvedTitle = normMap.get(resolvedTitle);
+            if (redirMap.has(resolvedTitle)) resolvedTitle = redirMap.get(resolvedTitle);
+            if (redirMap.has(resolvedTitle)) resolvedTitle = redirMap.get(resolvedTitle);
+
+            const page = pagesByTitle.get(resolvedTitle);
+            const thumbUrl = page && page.thumbnail && page.thumbnail.source;
+
+            if (thumbUrl) {
+              setAnimalPhotoUrl(animal.id, thumbUrl, [thumbUrl], 0);
+              applyResolvedPhotoToDOM(animal.id, thumbUrl);
+            } else {
+              missingForCommons.push(animal);
+            }
+          });
+
+          for (const missingAnimal of missingForCommons) {
+            await fetchCommonsForAnimal(missingAnimal, false);
+          }
+        } catch (err) {
+          animalsChunk.forEach((animal) => {
+            if (!getAnimalPhotoUrl(animal.id)) {
+              markPhotoOfflineInDOM(animal.id);
+            }
+          });
+        }
+      }
+
+      async function fetchCommonsForAnimal(animal, forceFetchAll = false) {
+        if (!animal) return [];
+        if (commonsFetchingSet.has(animal.id) && !forceFetchAll) {
+          return (photoCache[animal.id] && photoCache[animal.id].alternatives) || [];
+        }
+        commonsFetchingSet.add(animal.id);
+
+        const endpoint =
+          `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=filetype:bitmap+${encodeURIComponent(animal.commonsQuery)}&prop=imageinfo&iiprop=url|mime&iiurlwidth=400&format=json&origin=*`;
+
+        try {
+          const res = await fetch(endpoint);
+          if (!res.ok) throw new Error('Commons API error');
+          const data = await res.json();
+          const pages = Object.values((data.query && data.query.pages) || {});
+
+          const validMime = new Set(['image/jpeg', 'image/png', 'image/webp']);
+          const strictUrls = [];
+          const relaxedUrls = [];
+
+          pages.forEach((p) => {
+            const info = p.imageinfo && p.imageinfo[0];
+            if (!info || !validMime.has(info.mime)) return;
+            const imgUrl = info.thumburl || info.url;
+            if (!imgUrl) return;
+
+            relaxedUrls.push(imgUrl);
+            const titleText = p.title || imgUrl;
+            if (!BAD_FILENAME_REGEX.test(titleText)) {
+              strictUrls.push(imgUrl);
+            }
+          });
+
+          const chosenList = strictUrls.length ? strictUrls : relaxedUrls;
+          const existing = photoCache[animal.id];
+          const combined = [];
+          if (existing && existing.url) combined.push(existing.url);
+          chosenList.forEach((u) => {
+            if (!combined.includes(u)) combined.push(u);
+          });
+
+          if (combined.length > 0) {
+            const nextUrl = existing && existing.url ? existing.url : combined[0];
+            const idx = combined.indexOf(nextUrl);
+            setAnimalPhotoUrl(animal.id, nextUrl, combined, idx >= 0 ? idx : 0);
+            applyResolvedPhotoToDOM(animal.id, nextUrl);
+            return combined;
+          } else {
+            if (!getAnimalPhotoUrl(animal.id)) markPhotoOfflineInDOM(animal.id);
+            return [];
+          }
+        } catch (err) {
+          if (!getAnimalPhotoUrl(animal.id)) markPhotoOfflineInDOM(animal.id);
+          return [];
+        } finally {
+          commonsFetchingSet.delete(animal.id);
+        }
+      }
+
+      async function preloadAllAnimalPhotos() {
+        // Ưu tiên tải 20 bạn đầu tiên trước để màn hình hiện ảnh siêu nhanh
+        const uncached = ANIMALS.filter((a) => !getAnimalPhotoUrl(a.id));
+        if (!uncached.length) return;
+
+        const priorityList = uncached.slice(0, 20);
+        const restList = uncached.slice(20);
+
+        const loadGroup = async (list) => {
+          const wikiGroup = list.filter((a) => a.wikiTitle);
+          const commonsGroup = list.filter((a) => !a.wikiTitle);
+          const tasks = [];
+          for (let i = 0; i < wikiGroup.length; i += 25) {
+            tasks.push(fetchWikipediaBatch(wikiGroup.slice(i, i + 25)));
+          }
+          commonsGroup.forEach((a) => tasks.push(fetchCommonsForAnimal(a, false)));
+          await Promise.allSettled(tasks);
+        };
+
+        await loadGroup(priorityList);
+        if (restList.length) {
+          setTimeout(() => loadGroup(restList), 180);
+        }
+      }
+
+      function applyResolvedPhotoToDOM(animalId, url) {
+        if (!url) return;
+        const imgs = document.querySelectorAll(`img[data-animal-img="${animalId}"]`);
+        imgs.forEach((img) => {
+          if (img.dataset.loadedUrl === url && !img.classList.contains('opacity-0')) return;
+          const wrap = img.closest('[data-photo-frame]');
+          if (wrap) {
+            const fallback = wrap.querySelector('[data-photo-fallback]');
+            const skeleton = wrap.querySelector('[data-photo-skeleton]');
+            if (fallback) fallback.classList.add('hidden');
+            if (skeleton) skeleton.classList.remove('hidden');
+          }
+          img.classList.add('opacity-0');
+          img.dataset.loadedUrl = url;
+          img.src = url;
+        });
+
+        if (state.modalOpen) {
+          const current = state.modalList[state.modalIndex];
+          if (current && current.id === animalId && els.modalPhotoImg.dataset.loadedUrl !== url) {
+            loadModalPhoto(current);
+          }
+        }
+      }
+
+      function markPhotoOfflineInDOM(animalId) {
+        const frames = document.querySelectorAll(`[data-photo-frame="${animalId}"]`);
+        frames.forEach((frame) => {
+          const skeleton = frame.querySelector('[data-photo-skeleton]');
+          const fallback = frame.querySelector('[data-photo-fallback]');
+          if (skeleton) skeleton.classList.add('hidden');
+          if (fallback) fallback.classList.remove('hidden');
+        });
+      }
+
+      async function retryLoadAnimalPhoto(animalId) {
+        const animal = ANIMAL_MAP.get(animalId);
+        if (!animal) return;
+        document.querySelectorAll(`[data-photo-frame="${animalId}"]`).forEach((frame) => {
+          const sk = frame.querySelector('[data-photo-skeleton]');
+          const fb = frame.querySelector('[data-photo-fallback]');
+          if (sk) sk.classList.remove('hidden');
+          if (fb) fb.classList.add('hidden');
+        });
+        showToast(`Đang tải lại ảnh ${animal.vi}...`);
+        if (animal.wikiTitle) await fetchWikipediaBatch([animal]);
+        else await fetchCommonsForAnimal(animal, true);
+      }
+
+      /* ---------------------------------------------------------
+         ÂM THANH ÊM ÁI & GIỌNG ĐỌC TỰ NHIÊN (KHÔNG ĐỌC TIẾNG KÊU GIẢ)
+         --------------------------------------------------------- */
+      function normalizeVietnamese(str) {
+        return (str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .trim();
+      }
+
+      let audioCtx = null;
+      let cachedVoices = [];
+
+      function ensureAudioContext() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {}
+      }
+
+      /**
+       * Chuông gỗ kalimba êm dịu, ấm áp (không chói tai, không méo tiếng)
+       */
+      function playChime(type = 'tap') {
+        if (!state.soundEnabled) return;
+        try {
+          ensureAudioContext();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+
+          const playNote = (freq, startOffset, duration, peakGain = 0.08) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + startOffset);
+            gain.gain.setValueAtTime(0.0001, now + startOffset);
+            gain.gain.linearRampToValueAtTime(peakGain, now + startOffset + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + startOffset);
+            osc.stop(now + startOffset + duration + 0.02);
+          };
+
+          if (type === 'tap') {
+            playNote(587.33, 0, 0.14, 0.07); // D5 êm nhẹ
+          } else if (type === 'pop') {
+            playNote(523.25, 0, 0.16, 0.075);    // C5
+            playNote(659.25, 0.055, 0.2, 0.075); // E5
+          } else if (type === 'success') {
+            playNote(523.25, 0, 0.22, 0.09);     // C5
+            playNote(659.25, 0.07, 0.24, 0.09);  // E5
+            playNote(783.99, 0.14, 0.30, 0.10);  // G5
+          } else if (type === 'gentle') {
+            playNote(392.0, 0, 0.18, 0.065);     // G4 nhẹ nhàng
+          }
+        } catch (err) {}
+      }
+
+      function refreshVoices() {
+        try {
+          if ('speechSynthesis' in window) {
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+          }
+        } catch (err) {
+          cachedVoices = [];
+        }
+      }
+      if ('speechSynthesis' in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      function stopSpeech() {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (err) {}
+      }
+
+      function pickNaturalVoice(langPrefix) {
+        const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis ? window.speechSynthesis.getVoices() : []);
+        const matching = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+        if (!matching.length) return null;
+
+        // Ưu tiên giọng tự nhiên trên iOS/Android (Linh, HoaiMy, Google Tiếng Việt, Samantha...)
+        const preferred = matching.find((v) =>
+          /(linh|hoaimy|namminh|google|natural|enhanced|premium|samantha)/i.test(v.name)
+        );
+        return preferred || matching[0];
+      }
+
+      function speakText(text, lang = 'vi-VN') {
+        if (!state.soundEnabled) return;
+        try {
+          if (!('speechSynthesis' in window)) {
+            playChime('pop');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = lang;
+          utter.rate = 0.92;
+          utter.pitch = 1.0; // Cao độ chuẩn 1.0 để giọng tự nhiên, không bị méo hay ghê
+
+          const voice = pickNaturalVoice(lang.slice(0, 2).toLowerCase());
+          if (voice) utter.voice = voice;
+
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          playChime('pop');
+        }
+      }
+
+      /**
+       * Chỉ đọc rõ ràng tên con vật (không dùng TTS đọc "Gâu gâu / Grào / Ộp ộp" tránh gây khó nghe)
+       */
+      function speakAnimalVi(animal) {
+        if (!animal) return;
+        const cleanName = animal.vi.replace(/\s*\([^)]*\)/g, '').trim();
+        speakText(cleanName, 'vi-VN');
+      }
+
+      /* ---------------------------------------------------------
+         PHÁO SAO & TOAST
+         --------------------------------------------------------- */
+      function burstParticles(x, y, count = 12) {
+        const shapes = ['⭐', '✨', '💛', '🌟'];
+        for (let i = 0; i < count; i++) {
+          const node = document.createElement('div');
+          node.className = 'burst-particle text-base sm:text-lg select-none';
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const dist = 42 + Math.random() * 80;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist - 22;
+          const rot = Math.round((Math.random() - 0.5) * 240);
+
+          node.style.left = `${x - 8}px`;
+          node.style.top = `${y - 8}px`;
+          node.style.setProperty('--tx', `${tx}px`);
+          node.style.setProperty('--ty', `${ty}px`);
+          node.style.setProperty('--rot', `${rot}deg`);
+          node.textContent = shapes[i % shapes.length];
+
+          document.body.appendChild(node);
+          setTimeout(() => node.remove(), 880);
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        if (!els.toastEl) return;
+        els.toastEl.textContent = message;
+        els.toastEl.classList.remove('opacity-0', 'translate-y-3');
+        els.toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastEl.classList.remove('opacity-100', 'translate-y-0');
+          els.toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, 2300);
+      }
+
+      /* ---------------------------------------------------------
+         THAM CHIẾU DOM
+         --------------------------------------------------------- */
+      const els = {
+        modeExploreBtn: document.getElementById('modeExploreBtn'),
+        modeQuizBtn: document.getElementById('modeQuizBtn'),
+        toggleSearchBtn: document.getElementById('toggleSearchBtn'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        installGuideBtn: document.getElementById('installGuideBtn'),
+        searchBarWrap: document.getElementById('searchBarWrap'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        exploreControls: document.getElementById('exploreControls'),
+        categoryFilterBar: document.getElementById('categoryFilterBar'),
+
+        exploreSection: document.getElementById('exploreSection'),
+        animalGrid: document.getElementById('animalGrid'),
+        emptySearchState: document.getElementById('emptySearchState'),
+        resetFilterBtn: document.getElementById('resetFilterBtn'),
+
+        quizSection: document.getElementById('quizSection'),
+        quizScoreText: document.getElementById('quizScoreText'),
+        quizStreakText: document.getElementById('quizStreakText'),
+        quizSkipBtn: document.getElementById('quizSkipBtn'),
+        quizCategoryBar: document.getElementById('quizCategoryBar'),
+        quizQuestionTitle: document.getElementById('quizQuestionTitle'),
+        quizHintPill: document.getElementById('quizHintPill'),
+        quizReadQuestionBtn: document.getElementById('quizReadQuestionBtn'),
+        quizFeedbackBox: document.getElementById('quizFeedbackBox'),
+        quizOptionsGrid: document.getElementById('quizOptionsGrid'),
+        quizNextContainer: document.getElementById('quizNextContainer'),
+        quizNextBtn: document.getElementById('quizNextBtn'),
+
+        flashcardModal: document.getElementById('flashcardModal'),
+        flashcardBox: document.getElementById('flashcardBox'),
+        modalSlideContainer: document.getElementById('modalSlideContainer'),
+        autoPlayBarWrap: document.getElementById('autoPlayBarWrap'),
+        autoPlayBar: document.getElementById('autoPlayBar'),
+        modalCategoryBadge: document.getElementById('modalCategoryBadge'),
+        modalCounterText: document.getElementById('modalCounterText'),
+        autoPlayBtn: document.getElementById('autoPlayBtn'),
+        autoPlayIcon: document.getElementById('autoPlayIcon'),
+        autoPlayLabel: document.getElementById('autoPlayLabel'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        modalPhotoStage: document.getElementById('modalPhotoStage'),
+        modalPhotoSkeleton: document.getElementById('modalPhotoSkeleton'),
+        modalPhotoImg: document.getElementById('modalPhotoImg'),
+        modalPhotoFallback: document.getElementById('modalPhotoFallback'),
+        modalFallbackEmoji: document.getElementById('modalFallbackEmoji'),
+        modalRetryPhotoBtn: document.getElementById('modalRetryPhotoBtn'),
+        toggleFitBtn: document.getElementById('toggleFitBtn'),
+        toggleFitLabel: document.getElementById('toggleFitLabel'),
+        cyclePhotoBtn: document.getElementById('cyclePhotoBtn'),
+        cyclePhotoIcon: document.getElementById('cyclePhotoIcon'),
+        cyclePhotoLabel: document.getElementById('cyclePhotoLabel'),
+        modalTitleVi: document.getElementById('modalTitleVi'),
+        modalTitleEn: document.getElementById('modalTitleEn'),
+        modalSoundPill: document.getElementById('modalSoundPill'),
+        modalDescText: document.getElementById('modalDescText'),
+        modalSpeakViBtn: document.getElementById('modalSpeakViBtn'),
+        modalSpeakEnBtn: document.getElementById('modalSpeakEnBtn'),
+        modalSpeakEnLabel: document.getElementById('modalSpeakEnLabel'),
+        modalPrevBtn: document.getElementById('modalPrevBtn'),
+        modalNextBtn: document.getElementById('modalNextBtn'),
+
+        installModal: document.getElementById('installModal'),
+        closeInstallModalBtn: document.getElementById('closeInstallModalBtn'),
+        doneInstallModalBtn: document.getElementById('doneInstallModalBtn'),
+        nativeInstallBtn: document.getElementById('nativeInstallBtn'),
+
+        toastEl: document.getElementById('toastEl'),
+      };
+
+      /* ---------------------------------------------------------
+         RENDER HEADER, LỌC NHÓM & LƯỚI THẺ ẢNH CĂN GIỮA CHUẨN
+         --------------------------------------------------------- */
+      function getFilteredAnimals() {
+        const q = normalizeVietnamese(state.searchQuery);
+        return ANIMALS.filter((a) => {
+          const matchCat = state.activeCategory === 'all' || a.category === state.activeCategory;
+          if (!matchCat) return false;
+          if (!q) return true;
+          const haystack = normalizeVietnamese(`${a.vi} ${a.en} ${a.sound} ${a.desc}`);
+          return haystack.includes(q);
+        });
+      }
+
+      function renderTopModeButtons() {
+        const exploreActive = state.mode === 'explore';
+        els.modeExploreBtn.className = `tap-btn min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer ${
+          exploreActive ? 'bg-white text-ink shadow-sm' : 'text-muted'
+        }`;
+        els.modeQuizBtn.className = `tap-btn min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer ${
+          !exploreActive
+            ? 'bg-gradient-to-r from-amber-400 to-orange-400 text-white shadow-sm'
+            : 'text-muted'
+        }`;
+        els.soundToggleBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
+        els.exploreControls.classList.toggle('hidden', !exploreActive);
+        els.toggleSearchBtn.classList.toggle('hidden', !exploreActive);
+        if (!exploreActive) els.searchBarWrap.classList.add('hidden');
+      }
+
+      function renderCategoryFilters() {
+        const order = ['all', 'farm', 'forest', 'water', 'garden'];
+        els.categoryFilterBar.innerHTML = order
+          .map((catId) => {
+            const cat = CATEGORIES[catId];
+            const active = state.activeCategory === catId;
+            return `
+              <button
+                type="button"
+                data-cat="${catId}"
+                class="tap-btn min-h-[38px] flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer border ${
+                  active
+                    ? 'bg-ink text-white border-ink shadow-sm'
+                    : 'bg-white text-ink border-stone-200/90'
+                }"
+              >
+                <span>${cat.label}</span>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      /**
+       * Khung ảnh 4:3 căn trọng tâm phần đầu/mặt con vật (object-[center_22%]) để không bao giờ bị lệch mặt
+       */
+      function buildPhotoFrameHtml(animal, priority = false) {
+        const cachedUrl = getAnimalPhotoUrl(animal.id);
+        const srcAttrs = cachedUrl
+          ? `src="${cachedUrl}" data-loaded-url="${cachedUrl}"`
+          : '';
+        const loadAttr = priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+        return `
+          <div data-photo-frame="${animal.id}" class="relative w-full aspect-[4/3] overflow-hidden bg-photoBg">
+            <div data-photo-skeleton class="absolute inset-0 skeleton-shimmer"></div>
+            <img
+              data-animal-img="${animal.id}"
+              ${srcAttrs}
+              alt="${animal.vi}"
+              ${loadAttr}
+              decoding="async"
+              class="w-full h-full object-cover object-[center_22%] opacity-0 transition-opacity duration-200"
+            />
+            <div data-photo-fallback class="hidden absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-3 bg-amber-50/90 text-center">
+              <span class="text-4xl">${animal.emoji}</span>
+              <button
+                type="button"
+                data-retry-id="${animal.id}"
+                class="tap-btn px-3 py-1 rounded-xl bg-amber-400 text-ink text-[11px] font-extrabold shadow-sm cursor-pointer"
+              >
+                🔄 Tải ảnh
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindPhotoLoadHandlers(containerEl) {
+        const imgs = containerEl.querySelectorAll('img[data-animal-img]');
+        imgs.forEach((img) => {
+          const animalId = img.dataset.animalImg;
+          const frame = img.closest('[data-photo-frame]');
+          const skeleton = frame ? frame.querySelector('[data-photo-skeleton]') : null;
+          const fallback = frame ? frame.querySelector('[data-photo-fallback]') : null;
+
+          const markLoaded = () => {
+            img.classList.remove('opacity-0');
+            if (skeleton) skeleton.classList.add('hidden');
+            if (fallback) fallback.classList.add('hidden');
+          };
+
+          img.addEventListener('load', markLoaded);
+          img.addEventListener('error', async () => {
+            if (!img.getAttribute('src')) return;
+            if (!img.dataset.triedFallback) {
+              img.dataset.triedFallback = '1';
+              const animal = ANIMAL_MAP.get(animalId);
+              const alts = await fetchCommonsForAnimal(animal, true);
+              const altUrl = alts.find((u) => u !== img.src);
+              if (altUrl) {
+                setAnimalPhotoUrl(animalId, altUrl, alts, alts.indexOf(altUrl));
+                img.dataset.loadedUrl = altUrl;
+                img.src = altUrl;
+                return;
+              }
+            }
+            if (skeleton) skeleton.classList.add('hidden');
+            if (fallback) fallback.classList.remove('hidden');
+          });
+
+          if (img.complete && img.naturalWidth > 0) {
+            markLoaded();
+          }
+        });
+      }
+
+      function renderExploreGrid() {
+        const list = getFilteredAnimals();
+
+        if (list.length === 0) {
+          els.animalGrid.innerHTML = '';
+          els.emptySearchState.classList.remove('hidden');
+          return;
+        }
+
+        els.emptySearchState.classList.add('hidden');
+        els.animalGrid.innerHTML = list
+          .map((animal, idx) => {
+            const soundPill = animal.hasSound
+              ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100/90 text-amber-900 text-[11px] font-extrabold truncate max-w-full">💬 ${animal.sound}</span>`
+              : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-stone-100 text-muted text-[11px] font-bold truncate max-w-full">✨ ${animal.sound}</span>`;
+
+            return `
+              <article
+                data-card-index="${idx}"
+                role="button"
+                tabindex="0"
+                class="photo-card rounded-[22px] overflow-hidden flex flex-col cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-300"
+              >
+                <div class="relative">
+                  ${buildPhotoFrameHtml(animal, idx < 8)}
+                  <button
+                    type="button"
+                    data-quick-speak="${animal.id}"
+                    aria-label="Nghe đọc ${animal.vi}"
+                    class="tap-btn absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-white text-sm flex items-center justify-center cursor-pointer z-10"
+                  >
+                    🔊
+                  </button>
+                </div>
+
+                <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-1.5 bg-white">
+                  <div>
+                    <h3 class="font-display text-base sm:text-lg font-black text-ink leading-tight truncate">
+                      ${animal.vi}
+                    </h3>
+                    <p class="text-xs font-semibold text-muted truncate">
+                      ${animal.en}
+                    </p>
+                  </div>
+                  <div>
+                    ${soundPill}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        bindPhotoLoadHandlers(els.animalGrid);
+      }
+
+      /* ---------------------------------------------------------
+         MODAL THẺ PHÓNG TO & HIỆU ỨNG TRƯỢT CHUYỂN CON VẬT MƯỢT MÀ
+         --------------------------------------------------------- */
+      function openFlashcard(index) {
+        state.modalList = getFilteredAnimals();
+        if (!state.modalList.length) return;
+        state.modalIndex = Math.max(0, Math.min(index, state.modalList.length - 1));
+        state.modalOpen = true;
+
+        updateModalContent(true, 0);
+        els.flashcardModal.classList.remove('hidden');
+        els.flashcardModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeFlashcard() {
+        stopAutoPlay();
+        stopSpeech();
+        state.modalOpen = false;
+        els.flashcardModal.classList.add('hidden');
+        els.flashcardModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function updatePhotoFitUI() {
+        if (state.photoFit === 'cover') {
+          els.modalPhotoImg.classList.remove('object-contain', 'rounded-xl');
+          els.modalPhotoImg.classList.add('object-cover', 'object-[center_22%]');
+          els.modalPhotoStage.classList.remove('p-2');
+          els.toggleFitLabel.textContent = 'Xem trọn ảnh';
+        } else {
+          els.modalPhotoImg.classList.remove('object-cover', 'object-[center_22%]');
+          els.modalPhotoImg.classList.add('object-contain', 'rounded-xl');
+          els.modalPhotoStage.classList.add('p-2');
+          els.toggleFitLabel.textContent = 'Phóng đầy khung';
+        }
+      }
+
+      function loadModalPhoto(animal) {
+        const url = getAnimalPhotoUrl(animal.id);
+        els.modalFallbackEmoji.textContent = animal.emoji;
+        els.modalPhotoFallback.classList.add('hidden');
+        els.modalPhotoSkeleton.classList.remove('hidden');
+        els.modalPhotoImg.classList.add('opacity-0');
+
+        if (url) {
+          els.modalPhotoImg.alt = animal.vi;
+          els.modalPhotoImg.dataset.loadedUrl = url;
+          els.modalPhotoImg.src = url;
+          if (els.modalPhotoImg.complete && els.modalPhotoImg.naturalWidth > 0) {
+            els.modalPhotoImg.classList.remove('opacity-0');
+            els.modalPhotoSkeleton.classList.add('hidden');
+          }
+        } else {
+          els.modalPhotoImg.removeAttribute('src');
+          els.modalPhotoImg.dataset.loadedUrl = '';
+          if (animal.wikiTitle) fetchWikipediaBatch([animal]);
+          else fetchCommonsForAnimal(animal, false);
+        }
+      }
+
+      function triggerSlideAnimation(direction) {
+        els.modalSlideContainer.classList.remove('animate-slide-right', 'animate-slide-left');
+        void els.modalSlideContainer.offsetWidth;
+        if (direction > 0) {
+          els.modalSlideContainer.classList.add('animate-slide-right');
+        } else if (direction < 0) {
+          els.modalSlideContainer.classList.add('animate-slide-left');
+        }
+      }
+
+      function updateModalContent(autoSpeak = false, direction = 0) {
+        const animal = state.modalList[state.modalIndex];
+        if (!animal) return;
+        const cat = CATEGORIES[animal.category];
+
+        if (direction !== 0) {
+          triggerSlideAnimation(direction);
+        }
+
+        els.modalCategoryBadge.textContent = `${cat.emoji} ${cat.shortLabel}`;
+        els.modalCategoryBadge.className = `px-2.5 py-1 rounded-full text-xs font-extrabold truncate ${cat.badgeClass}`;
+        els.modalCounterText.textContent = `${state.modalIndex + 1} / ${state.modalList.length}`;
+
+        els.modalTitleVi.textContent = animal.vi;
+        els.modalTitleEn.textContent = animal.en;
+        els.modalDescText.textContent = animal.desc;
+        els.modalSpeakEnLabel.textContent = animal.en;
+
+        if (animal.hasSound) {
+          els.modalSoundPill.textContent = `💬 Bé tập kêu: “${animal.sound}”`;
+          els.modalSoundPill.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold';
+        } else {
+          els.modalSoundPill.textContent = `✨ ${animal.sound}`;
+          els.modalSoundPill.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-stone-100 text-muted text-xs sm:text-sm font-bold';
+        }
+
+        const cacheEntry = photoCache[animal.id];
+        if (cacheEntry && cacheEntry.alternatives && cacheEntry.alternatives.length > 1) {
+          els.cyclePhotoLabel.textContent = `Đổi ảnh (${cacheEntry.selectedIdx + 1}/${cacheEntry.alternatives.length})`;
+        } else {
+          els.cyclePhotoLabel.textContent = 'Đổi ảnh khác';
+        }
+
+        updatePhotoFitUI();
+        loadModalPhoto(animal);
+
+        if (autoSpeak) {
+          playChime('pop');
+          speakAnimalVi(animal);
+        }
+
+        if (state.autoPlay) {
+          restartAutoPlayCycle();
+        }
+      }
+
+      function navigateModal(delta) {
+        if (!state.modalList.length) return;
+        const total = state.modalList.length;
+        state.modalIndex = (state.modalIndex + delta + total) % total;
+        updateModalContent(true, delta);
+      }
+
+      async function cycleAlternativePhoto() {
+        const animal = state.modalList[state.modalIndex];
+        if (!animal || state.isCyclingPhoto) return;
+
+        state.isCyclingPhoto = true;
+        els.cyclePhotoIcon.classList.add('animate-spin');
+        els.cyclePhotoLabel.textContent = 'Đang tìm...';
+
+        try {
+          let entry = photoCache[animal.id];
+          let alts = entry && Array.isArray(entry.alternatives) ? entry.alternatives : [];
+
+          if (alts.length <= 1) {
+            alts = await fetchCommonsForAnimal(animal, true);
+          }
+
+          if (alts.length > 1) {
+            entry = photoCache[animal.id];
+            const nextIdx = ((entry ? entry.selectedIdx : 0) + 1) % alts.length;
+            const nextUrl = alts[nextIdx];
+            setAnimalPhotoUrl(animal.id, nextUrl, alts, nextIdx);
+            applyResolvedPhotoToDOM(animal.id, nextUrl);
+            loadModalPhoto(animal);
+            els.cyclePhotoLabel.textContent = `Đổi ảnh (${nextIdx + 1}/${alts.length})`;
+            playChime('tap');
+          } else {
+            els.cyclePhotoLabel.textContent = 'Đổi ảnh khác';
+            showToast('Chưa có thêm ảnh khác cho bạn này.');
+          }
+        } finally {
+          state.isCyclingPhoto = false;
+          els.cyclePhotoIcon.classList.remove('animate-spin');
+        }
+      }
+
+      function restartAutoPlayCycle() {
+        clearTimeout(state.autoPlayTimer);
+        els.autoPlayBarWrap.classList.remove('hidden');
+        els.autoPlayBar.classList.remove('animate-auto-progress');
+        void els.autoPlayBar.offsetWidth;
+        els.autoPlayBar.classList.add('animate-auto-progress');
+
+        state.autoPlayTimer = setTimeout(() => {
+          if (state.modalOpen && state.autoPlay) {
+            navigateModal(1);
+          }
+        }, 5000);
+      }
+
+      function toggleAutoPlay() {
+        state.autoPlay = !state.autoPlay;
+        if (state.autoPlay) {
+          els.autoPlayIcon.textContent = '⏸';
+          els.autoPlayLabel.textContent = 'Đang lật';
+          els.autoPlayBtn.className = 'tap-btn min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 text-ink text-xs font-extrabold cursor-pointer shadow-sm';
+          showToast('Tự động lật thẻ mỗi 5 giây');
+          restartAutoPlayCycle();
+        } else {
+          stopAutoPlay();
+        }
+      }
+
+      function stopAutoPlay() {
+        state.autoPlay = false;
+        clearTimeout(state.autoPlayTimer);
+        els.autoPlayBarWrap.classList.add('hidden');
+        els.autoPlayBar.classList.remove('animate-auto-progress');
+        els.autoPlayIcon.textContent = '▶';
+        els.autoPlayLabel.textContent = 'Tự lật';
+        els.autoPlayBtn.className = 'tap-btn min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-amber-100 text-ink text-xs font-extrabold cursor-pointer';
+      }
+
+      /* ---------------------------------------------------------
+         CHẾ ĐỘ ĐỐ VUI ẢNH THẬT
+         --------------------------------------------------------- */
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function renderQuizCategoryBar() {
+        const order = ['all', 'farm', 'forest', 'water', 'garden'];
+        els.quizCategoryBar.innerHTML = order
+          .map((catId) => {
+            const cat = CATEGORIES[catId];
+            const active = state.quizCategory === catId;
+            return `
+              <button
+                type="button"
+                data-quiz-cat="${catId}"
+                class="tap-btn min-h-[36px] px-3 py-1 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer border ${
+                  active ? 'bg-ink text-white border-ink shadow-sm' : 'bg-white text-ink border-stone-200'
+                }"
+              >
+                ${cat.emoji} ${cat.shortLabel}
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function startQuizRound(shouldSpeak = true) {
+        state.quizAnswered = false;
+        els.quizNextContainer.classList.add('hidden');
+        els.quizFeedbackBox.innerHTML = `<p class="text-xs sm:text-sm font-semibold text-muted">Bé hãy chạm vào bức ảnh đúng nhé!</p>`;
+
+        const pool =
+          state.quizCategory === 'all'
+            ? ANIMALS
+            : ANIMALS.filter((a) => a.category === state.quizCategory);
+
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        const distractors = shuffle(pool.filter((a) => a.id !== target.id)).slice(0, 2);
+
+        state.quizTarget = target;
+        state.quizOptions = shuffle([target, ...distractors]);
+
+        const cleanName = target.vi.replace(/\s*\([^)]*\)/g, '').trim();
+        state.quizQuestionText = `Đố bé đâu là bạn ${cleanName}?`;
+        els.quizQuestionTitle.textContent = state.quizQuestionText;
+
+        if (target.hasSound) {
+          els.quizHintPill.textContent = `💬 Gợi ý tiếng kêu: “${target.sound}”`;
+        } else {
+          els.quizHintPill.textContent = `✨ Gợi ý: ${target.sound}`;
+        }
+
+        els.quizOptionsGrid.innerHTML = state.quizOptions
+          .map((animal) => {
+            return `
+              <button
+                type="button"
+                data-quiz-choice="${animal.id}"
+                class="photo-card rounded-[22px] overflow-hidden flex flex-col text-left cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-300"
+              >
+                ${buildPhotoFrameHtml(animal, true)}
+                <div class="quiz-answer-meta px-3 py-2 bg-white text-center opacity-0 transition-opacity duration-200">
+                  <p class="font-display text-base font-black text-ink">${animal.vi}</p>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        bindPhotoLoadHandlers(els.quizOptionsGrid);
+
+        state.quizOptions.forEach((opt) => {
+          if (!getAnimalPhotoUrl(opt.id)) {
+            if (opt.wikiTitle) fetchWikipediaBatch([opt]);
+            else fetchCommonsForAnimal(opt, false);
+          }
+        });
+
+        if (shouldSpeak) {
+          speakText(state.quizQuestionText, 'vi-VN');
+        }
+      }
+
+      function handleQuizTap(animalId, cardEl) {
+        if (state.quizAnswered) return;
+
+        if (animalId === state.quizTarget.id) {
+          state.quizAnswered = true;
+          state.quizScore += 1;
+          state.quizStreak += 1;
+          els.quizScoreText.textContent = state.quizScore;
+          els.quizStreakText.textContent = state.quizStreak;
+
+          playChime('success');
+          const rect = cardEl.getBoundingClientRect();
+          burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+
+          cardEl.classList.add('ring-4', 'ring-emerald-400', 'animate-photo-pop');
+          els.quizOptionsGrid.querySelectorAll('.quiz-answer-meta').forEach((m) => {
+            m.classList.remove('opacity-0');
+          });
+
+          const cleanName = state.quizTarget.vi.replace(/\s*\([^)]*\)/g, '').trim();
+          els.quizFeedbackBox.innerHTML = `
+            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-extrabold">
+              🎉 Hoan hô bé giỏi quá! Đúng là ${cleanName}!
+            </div>
+          `;
+          els.quizNextContainer.classList.remove('hidden');
+          speakText(`Hoan hô bé giỏi quá! Đúng là ${cleanName}!`, 'vi-VN');
+        } else {
+          state.quizStreak = 0;
+          els.quizStreakText.textContent = state.quizStreak;
+
+          playChime('gentle');
+          cardEl.classList.remove('animate-gentle-shake');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('animate-gentle-shake');
+
+          const picked = ANIMAL_MAP.get(animalId);
+          const pickedName = picked ? picked.vi.replace(/\s*\([^)]*\)/g, '').trim() : 'bạn khác';
+          els.quizFeedbackBox.innerHTML = `
+            <p class="text-xs sm:text-sm font-bold text-amber-800">
+              💛 Bạn này là ${pickedName} rồi! Bé chọn lại nhé!
+            </p>
+          `;
+          speakText(`Bạn này là ${pickedName} rồi!`, 'vi-VN');
+        }
+      }
+
+      /* ---------------------------------------------------------
+         PWA INSTALLATION & HOME SCREEN GUIDE
+         --------------------------------------------------------- */
+      function isRunningStandalone() {
+        return (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true
+        );
+      }
+
+      if (isRunningStandalone() && els.installGuideBtn) {
+        els.installGuideBtn.classList.add('hidden');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+        if (els.nativeInstallBtn) {
+          els.nativeInstallBtn.classList.remove('hidden');
+        }
+      });
+
+      els.installGuideBtn.addEventListener('click', () => {
+        playChime('tap');
+        els.installModal.classList.remove('hidden');
+        els.installModal.classList.add('flex');
+      });
+
+      const closeInstallModal = () => {
+        els.installModal.classList.add('hidden');
+        els.installModal.classList.remove('flex');
+      };
+
+      els.closeInstallModalBtn.addEventListener('click', closeInstallModal);
+      els.doneInstallModalBtn.addEventListener('click', closeInstallModal);
+      els.installModal.addEventListener('click', (e) => {
+        if (e.target === els.installModal) closeInstallModal();
+      });
+
+      els.nativeInstallBtn.addEventListener('click', async () => {
+        if (!state.deferredInstallPrompt) return;
+        state.deferredInstallPrompt.prompt();
+        const result = await state.deferredInstallPrompt.userChoice;
+        if (result && result.outcome === 'accepted') {
+          closeInstallModal();
+          els.installGuideBtn.classList.add('hidden');
+        }
+        state.deferredInstallPrompt = null;
+      });
+
+      /* ---------------------------------------------------------
+         GẮN SỰ KIỆN TƯƠNG TÁC
+         --------------------------------------------------------- */
+      function setAppMode(newMode) {
+        if (state.modalOpen) closeFlashcard();
+        stopSpeech();
+        state.mode = newMode;
+        renderTopModeButtons();
+
+        if (newMode === 'quiz') {
+          els.exploreSection.classList.add('hidden');
+          els.quizSection.classList.remove('hidden');
+          renderQuizCategoryBar();
+          startQuizRound(true);
+        } else {
+          els.quizSection.classList.add('hidden');
+          els.exploreSection.classList.remove('hidden');
+          renderExploreGrid();
+        }
+      }
+
+      els.modeExploreBtn.addEventListener('click', () => {
+        playChime('tap');
+        setAppMode('explore');
+      });
+
+      els.modeQuizBtn.addEventListener('click', () => {
+        playChime('tap');
+        setAppMode('quiz');
+      });
+
+      els.toggleSearchBtn.addEventListener('click', () => {
+        playChime('tap');
+        state.searchOpen = !state.searchOpen;
+        els.searchBarWrap.classList.toggle('hidden', !state.searchOpen);
+        if (state.searchOpen) {
+          setTimeout(() => els.searchInput.focus(), 60);
+        } else if (state.searchQuery) {
+          state.searchQuery = '';
+          els.searchInput.value = '';
+          els.clearSearchBtn.classList.add('hidden');
+          renderExploreGrid();
+        }
+      });
+
+      els.soundToggleBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        els.soundToggleBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
+        if (state.soundEnabled) {
+          playChime('tap');
+          showToast('Đã bật giọng đọc');
+        } else {
+          stopSpeech();
+          showToast('Đã tắt giọng đọc');
+        }
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery.length);
+        renderExploreGrid();
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        renderExploreGrid();
+        els.searchInput.focus();
+      });
+
+      els.resetFilterBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        state.activeCategory = 'all';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        renderCategoryFilters();
+        renderExploreGrid();
+      });
+
+      els.categoryFilterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        playChime('tap');
+        state.activeCategory = btn.dataset.cat;
+        renderCategoryFilters();
+        renderExploreGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      els.animalGrid.addEventListener('click', (e) => {
+        const retryBtn = e.target.closest('button[data-retry-id]');
+        if (retryBtn) {
+          e.stopPropagation();
+          retryLoadAnimalPhoto(retryBtn.dataset.retryId);
+          return;
+        }
+
+        const speakBtn = e.target.closest('button[data-quick-speak]');
+        if (speakBtn) {
+          e.stopPropagation();
+          const animal = ANIMAL_MAP.get(speakBtn.dataset.quickSpeak);
+          playChime('pop');
+          speakAnimalVi(animal);
+          return;
+        }
+
+        const card = e.target.closest('[data-card-index]');
+        if (card) {
+          openFlashcard(Number(card.dataset.cardIndex));
+        }
+      });
+
+      els.modalPhotoImg.addEventListener('load', () => {
+        els.modalPhotoImg.classList.remove('opacity-0');
+        els.modalPhotoSkeleton.classList.add('hidden');
+        els.modalPhotoFallback.classList.add('hidden');
+      });
+
+      els.modalPhotoImg.addEventListener('error', () => {
+        if (!els.modalPhotoImg.getAttribute('src')) return;
+        els.modalPhotoSkeleton.classList.add('hidden');
+        els.modalPhotoFallback.classList.remove('hidden');
+      });
+
+      els.modalRetryPhotoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const animal = state.modalList[state.modalIndex];
+        if (animal) retryLoadAnimalPhoto(animal.id);
+      });
+
+      function triggerModalPhotoPlay(e) {
+        if (e && e.target.closest('button')) return;
+        const animal = state.modalList[state.modalIndex];
+        if (!animal) return;
+        els.modalPhotoImg.classList.remove('animate-photo-pop');
+        void els.modalPhotoImg.offsetWidth;
+        els.modalPhotoImg.classList.add('animate-photo-pop');
+
+        const rect = els.modalPhotoStage.getBoundingClientRect();
+        burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+        playChime('pop');
+        speakAnimalVi(animal);
+      }
+
+      els.modalPhotoStage.addEventListener('click', triggerModalPhotoPlay);
+
+      els.toggleFitBtn.addEventListener('click', () => {
+        playChime('tap');
+        state.photoFit = state.photoFit === 'contain' ? 'cover' : 'contain';
+        updatePhotoFitUI();
+      });
+
+      els.cyclePhotoBtn.addEventListener('click', () => {
+        cycleAlternativePhoto();
+      });
+
+      els.autoPlayBtn.addEventListener('click', () => {
+        playChime('tap');
+        toggleAutoPlay();
+      });
+
+      els.modalSpeakViBtn.addEventListener('click', () => {
+        const animal = state.modalList[state.modalIndex];
+        if (!animal) return;
+        playChime('tap');
+        speakAnimalVi(animal);
+      });
+
+      els.modalSpeakEnBtn.addEventListener('click', () => {
+        const animal = state.modalList[state.modalIndex];
+        if (!animal) return;
+        playChime('tap');
+        speakText(animal.en, 'en-US');
+      });
+
+      els.modalPrevBtn.addEventListener('click', () => navigateModal(-1));
+      els.modalNextBtn.addEventListener('click', () => navigateModal(1));
+      els.closeModalBtn.addEventListener('click', closeFlashcard);
+      els.flashcardModal.addEventListener('click', (e) => {
+        if (e.target === els.flashcardModal) closeFlashcard();
+      });
+
+      // Vuốt trái / phải trên iPad & Điện thoại trong Modal
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      els.flashcardBox.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length === 1) {
+            swipeStartX = e.touches[0].clientX;
+            swipeStartY = e.touches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+
+      els.flashcardBox.addEventListener(
+        'touchend',
+        (e) => {
+          if (!state.modalOpen || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - swipeStartX;
+          const dy = e.changedTouches[0].clientY - swipeStartY;
+          if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            navigateModal(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('keydown', (e) => {
+        if (!state.modalOpen) return;
+        if (e.key === 'Escape') closeFlashcard();
+        if (e.key === 'ArrowRight') navigateModal(1);
+        if (e.key === 'ArrowLeft') navigateModal(-1);
+      });
+
+      els.quizCategoryBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-quiz-cat]');
+        if (!btn) return;
+        playChime('tap');
+        state.quizCategory = btn.dataset.quizCat;
+        renderQuizCategoryBar();
+        startQuizRound(true);
+      });
+
+      els.quizReadQuestionBtn.addEventListener('click', () => {
+        playChime('tap');
+        speakText(state.quizQuestionText, 'vi-VN');
+      });
+
+      els.quizSkipBtn.addEventListener('click', () => {
+        playChime('tap');
+        startQuizRound(true);
+      });
+
+      els.quizNextBtn.addEventListener('click', () => {
+        playChime('tap');
+        startQuizRound(true);
+      });
+
+      els.quizOptionsGrid.addEventListener('click', (e) => {
+        const retryBtn = e.target.closest('button[data-retry-id]');
+        if (retryBtn) {
+          e.stopPropagation();
+          retryLoadAnimalPhoto(retryBtn.dataset.retryId);
+          return;
+        }
+        const card = e.target.closest('button[data-quiz-choice]');
+        if (!card) return;
+        handleQuizTap(card.dataset.quizChoice, card);
+      });
+
+      // Đăng ký Service Worker hỗ trợ ghim App ra màn hình chính Chrome Android & Safari
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Khởi chạy giao diện
+      renderTopModeButtons();
+      renderCategoryFilters();
+      renderExploreGrid();
+      preloadAllAnimalPhotos();
+    })();
+  </script>
+</body>
+</html>
