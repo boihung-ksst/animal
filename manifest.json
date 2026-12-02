@@ -1,13 +1,13 @@
 {
-  "name": "Thế Giới Động Vật Cho Bé",
-  "short_name": "Động Vật Bé",
-  "description": "Thẻ ảnh thật Montessori và trò chơi đố vui động vật dành cho bé trên điện thoại và iPad",
+  "name": "Thế Giới Động Vật & Học Đếm Cho Bé",
+  "short_name": "Bé Học Vui",
+  "description": "Thẻ học động vật, làm quen chữ số và tập đếm cho bé trên điện thoại và iPad",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#FAF8F4",
-  "theme_color": "#F59E0B",
+  "theme_color": "#FAF8F4",
   "lang": "vi",
   "icons": [
     {
