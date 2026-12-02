@@ -3,9 +3,10 @@ HƯỚNG DẪN ĐƯA WEB LÊN MẠNG & GHIM RA MÀN HÌNH CHÍNH
 ============================================================
 
 1. DANH SÁCH FILE TRONG THƯ MỤC:
-- index.html             : Trang ứng dụng chính (đã tối ưu iPad & điện thoại)
-- manifest.json          : File cấu hình ứng dụng PWA cho Google Chrome Android
-- sw.js                  : Service Worker giúp mở nhanh & chạy mượt như App thật
+- index.html             : Ứng dụng chính (Động vật, Học số, Tập đếm, Đố vui)
+- animals/               : Thư mục chứa trọn bộ 49 ảnh con vật đã cắt & làm nét
+- manifest.json          : Cấu hình ứng dụng PWA cho Google Chrome Android
+- sw.js                  : Service Worker giúp lưu offline toàn bộ 49 ảnh & chạy mượt
 - apple-touch-icon.png   : Biểu tượng ứng dụng (180x180) cho Safari iPhone / iPad
 - icon-192.png           : Biểu tượng ứng dụng (192x192) cho Chrome Android
 - icon-512.png           : Biểu tượng ứng dụng độ nét cao (512x512)
@@ -13,17 +14,17 @@ HƯỚNG DẪN ĐƯA WEB LÊN MẠNG & GHIM RA MÀN HÌNH CHÍNH
 - favicon.png            : Biểu tượng nhỏ trên tab trình duyệt
 
 2. CÁCH ĐƯA LÊN MẠNG MIỄN PHÍ (BẮT BUỘC CÓ HTTPS ĐỂ GHIM APP):
-- Giải nén file ZIP này thành một thư mục.
+- Giải nén file ZIP này thành một thư mục (giữ nguyên thư mục con animals/).
 - Truy cập https://app.netlify.com/drop (hoặc Vercel / GitHub Pages).
-- Kéo thả toàn bộ thư mục vừa giải nén vào trang đó -> Bạn sẽ nhận được ngay 1 đường link dạng https://...
+- Kéo thả toàn bộ thư mục vừa giải nén vào trang đó -> Nhận ngay đường link https://...
 
 3. CÁCH GHIM RA MÀN HÌNH CHÍNH TRÊN ĐIỆN THOẠI & IPAD:
-- Trên iPhone / iPad (Mở bằng trình duyệt Safari):
+- Trên iPhone / iPad (Safari):
   1. Mở đường link web trên Safari.
-  2. Bấm vào nút Chia sẻ (biểu tượng ô vuông có mũi tên chỉ lên ở thanh công cụ).
-  3. Kéo xuống chọn "Thêm vào MH chính" (Add to Home Screen) -> Bấm "Thêm".
+  2. Bấm vào nút Chia sẻ (Share ⬆️) ở thanh công cụ.
+  3. Chọn "Thêm vào MH chính" (Add to Home Screen) -> Bấm "Thêm".
 
-- Trên Điện thoại Android (Mở bằng trình duyệt Google Chrome):
+- Trên Điện thoại Android (Google Chrome):
   1. Mở đường link web trên Google Chrome.
-  2. Bấm vào biểu tượng 3 chấm (⋮) ở góc trên bên phải.
-  3. Chọn "Thêm vào Màn hình chính" (Add to Home screen) hoặc "Cài đặt ứng dụng" (Install app).
+  2. Bấm biểu tượng 3 chấm (⋮) ở góc trên bên phải.
+  3. Chọn "Thêm vào Màn hình chính" hoặc "Cài đặt ứng dụng".
