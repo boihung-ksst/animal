@@ -1,4 +1,4 @@
-const CACHE_NAME = 'be-hoc-vui-v3';
+﻿const CACHE_NAME = 'be-hoc-vui-v6';
 const CORE_ASSETS = [
   "./",
   "./index.html",

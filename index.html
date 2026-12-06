@@ -213,7 +213,7 @@
               Bé Học Vui
             </h1>
             <p class="text-[11px] sm:text-xs font-semibold text-muted truncate">
-              Động vật • Chữ số • Tập đếm
+              Động vật • Chữ số • Tập đếm • Màu sắc
             </p>
           </div>
         </div>
@@ -253,8 +253,8 @@
         </div>
       </div>
 
-      <!-- Hàng 2: 3 Chế độ học chính (Động vật / Số & Đếm / Đố vui) -->
-      <div class="grid grid-cols-3 gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/70">
+      <!-- Hàng 2: 3 Chế độ học chính (Động vật [Xem thẻ + Đố vui] / Số & Đếm / Màu sắc) -->
+      <div class="grid grid-cols-3 gap-1 sm:gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/70">
         <button
           id="modeAnimalsBtn"
           type="button"
@@ -274,12 +274,12 @@
         </button>
 
         <button
-          id="modeQuizBtn"
+          id="modeColorsBtn"
           type="button"
           class="tap-btn min-h-[40px] px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-1"
         >
-          <span>🎮</span>
-          <span>Đố vui</span>
+          <span>🎨</span>
+          <span>Màu sắc</span>
         </button>
       </div>
 
@@ -322,6 +322,16 @@
        NỘI DUNG CHÍNH
        ========================================================= -->
   <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 pt-2 pb-12 safe-bottom">
+
+    <!-- Thanh chọn trong tab Động vật: Xem thẻ / Đố vui -->
+    <div id="animalSubTabs" class="grid grid-cols-2 gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/70 max-w-md mx-auto mb-3.5">
+      <button id="animalSubCardsBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer">
+        🃏 Xem thẻ con vật
+      </button>
+      <button id="modeQuizBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer">
+        🎮 Đố vui con vật
+      </button>
+    </div>
 
     <!-- ==================== 1. CHẾ ĐỘ XEM THẺ ĐỘNG VẬT (49 CON) ==================== -->
     <section id="animalsSection" class="space-y-3.5">
@@ -575,6 +585,61 @@
       </div>
     </section>
 
+    <!-- ==================== 4. CHẾ ĐỘ NHẬN BIẾT MÀU SẮC ==================== -->
+    <section id="colorsSection" class="hidden max-w-4xl mx-auto space-y-4">
+      <div class="grid grid-cols-2 gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/70 max-w-md mx-auto">
+        <button id="colorSubLearnBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer">
+          🌈 Học màu sắc
+        </button>
+        <button id="colorSubQuizBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer">
+          🎯 Đố bé tìm màu
+        </button>
+      </div>
+
+      <!-- 4A. HỌC MÀU -->
+      <div id="colorLearnView" class="space-y-3">
+        <p class="text-center text-xs sm:text-sm font-semibold text-muted">Chạm vào mỗi màu để nghe đọc &amp; xem các đồ vật cùng màu</p>
+        <div id="colorGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- 4B. ĐỐ MÀU -->
+      <div id="colorQuizView" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold">
+              ⭐ Điểm: <strong id="colorScoreText">0</strong>
+            </span>
+            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-2xl bg-rose-100 text-rose-800 text-xs sm:text-sm font-extrabold">
+              🔥 Chuỗi: <strong id="colorStreakText">0</strong>
+            </span>
+          </div>
+          <button id="colorSkipBtn" type="button" class="tap-btn min-h-[38px] px-3.5 py-1.5 rounded-2xl bg-white border border-stone-200 text-xs sm:text-sm font-extrabold text-ink shadow-sm cursor-pointer">
+            🔄 Câu khác
+          </button>
+        </div>
+
+        <div class="rounded-[24px] bg-white border border-stone-200/80 shadow-sm p-4 sm:p-6 text-center space-y-3">
+          <h2 id="colorQuestionTitle" class="font-display text-xl sm:text-3xl font-black text-ink leading-snug">
+            Đâu là màu đỏ?
+          </h2>
+          <div class="flex justify-center">
+            <button id="colorReadQuestionBtn" type="button" class="tap-btn min-h-[46px] inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-white font-extrabold text-sm sm:text-base shadow-md shadow-orange-200/60 cursor-pointer">
+              🔊 Nghe lại câu hỏi
+            </button>
+          </div>
+          <div id="colorFeedbackBox" class="min-h-[2rem] flex items-center justify-center">
+            <p class="text-xs sm:text-sm font-semibold text-muted">Bé hãy chạm vào màu đúng nhé!</p>
+          </div>
+        </div>
+
+        <div id="colorOptionsGrid" class="grid grid-cols-2 gap-3 sm:gap-5 max-w-xl mx-auto">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- =========================================================
@@ -715,33 +780,33 @@
   >
     <div
       id="numberModalBox"
-      class="animate-modal-in relative w-full max-w-md bg-white rounded-[30px] shadow-2xl border border-white overflow-hidden max-h-[94dvh] flex flex-col"
+      class="animate-modal-in relative w-full max-w-md md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-white rounded-[30px] lg:rounded-[36px] shadow-2xl border border-white overflow-hidden max-h-[94dvh] flex flex-col select-none"
     >
-      <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-stone-100 shrink-0">
-        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-900">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 md:px-6 md:py-4 border-b border-stone-100 shrink-0">
+        <span class="px-3 py-1 rounded-full text-xs md:text-sm lg:text-base font-extrabold bg-indigo-100 text-indigo-900">
           🔢 Học đếm số
         </span>
         <button
           id="closeNumberModalBtn"
           type="button"
           aria-label="Đóng thẻ số"
-          class="tap-btn w-10 h-10 rounded-xl bg-stone-100 hover:bg-rose-100 text-stone-700 font-extrabold text-base flex items-center justify-center cursor-pointer"
+          class="tap-btn w-10 h-10 md:w-12 md:h-12 md:text-lg rounded-xl bg-stone-100 hover:bg-rose-100 text-stone-700 font-extrabold text-base flex items-center justify-center cursor-pointer"
         >
           ✕
         </button>
       </div>
 
-      <div id="numberModalSlide" class="overflow-y-auto no-scrollbar p-4 sm:p-5 space-y-4 flex-1 text-center">
+      <div id="numberModalSlide" class="overflow-y-auto no-scrollbar p-4 sm:p-5 md:p-6 lg:p-8 space-y-4 md:space-y-5 lg:space-y-6 flex-1 text-center">
         <!-- Chữ số khổng lồ + Tên Việt & Anh -->
-        <div class="rounded-[24px] bg-cardCream border border-amber-200/70 p-4 space-y-2">
-          <div id="numModalBigDigit" class="font-display text-6xl sm:text-7xl font-black text-orange-500 leading-none">
+        <div class="rounded-[24px] bg-cardCream border border-amber-200/70 p-4 md:p-6 lg:p-8 space-y-2 md:space-y-3">
+          <div id="numModalBigDigit" class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-orange-500 leading-none">
             3
           </div>
           <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
-            <span id="numModalWordVi" class="font-display text-2xl sm:text-3xl font-black text-ink">
+            <span id="numModalWordVi" class="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-ink">
               Số ba
             </span>
-            <span id="numModalWordEn" class="px-3 py-0.5 rounded-xl bg-sky-100 text-sky-900 font-extrabold text-sm sm:text-base">
+            <span id="numModalWordEn" class="px-3 py-0.5 md:px-4 md:py-1 rounded-xl bg-sky-100 text-sky-900 font-extrabold text-sm sm:text-base md:text-xl lg:text-2xl">
               Three
             </span>
           </div>
@@ -749,21 +814,21 @@
 
         <!-- Khung các hình minh họa tương ứng với số lượng để bé chạm đếm -->
         <div class="space-y-1.5">
-          <p class="text-xs font-bold text-muted">👆 Bé chạm từng hình bên dưới để đếm nhé:</p>
+          <p class="text-xs md:text-sm lg:text-base font-bold text-muted">👆 Bé chạm từng hình bên dưới để đếm nhé:</p>
           <div
             id="numModalObjectsGrid"
-            class="rounded-[22px] bg-stone-50 border border-stone-200/70 p-3.5 min-h-[130px] flex flex-wrap items-center justify-center gap-2.5"
+            class="rounded-[22px] bg-stone-50 border border-stone-200/70 p-3.5 md:p-5 lg:p-6 min-h-[130px] md:min-h-[190px] lg:min-h-[230px] flex flex-wrap items-center justify-center gap-2.5 md:gap-3.5 lg:gap-4"
           >
             <!-- Render bằng JS -->
           </div>
         </div>
 
         <!-- 2 nút đọc song ngữ -->
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2.5 md:gap-4">
           <button
             id="numModalSpeakViBtn"
             type="button"
-            class="tap-btn min-h-[50px] flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-rose-400 text-white font-extrabold text-sm sm:text-base shadow-md shadow-rose-200/60 cursor-pointer"
+            class="tap-btn min-h-[50px] md:min-h-[60px] lg:min-h-[68px] flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-rose-400 text-white font-extrabold text-sm sm:text-base md:text-lg lg:text-xl shadow-md shadow-rose-200/60 cursor-pointer"
           >
             🔊 <span>Tiếng Việt</span>
           </button>
@@ -771,28 +836,102 @@
           <button
             id="numModalSpeakEnBtn"
             type="button"
-            class="tap-btn min-h-[50px] flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-md shadow-sky-200/60 cursor-pointer"
+            class="tap-btn min-h-[50px] md:min-h-[60px] lg:min-h-[68px] flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-extrabold text-sm sm:text-base md:text-lg lg:text-xl shadow-md shadow-sky-200/60 cursor-pointer"
           >
             🔤 <span id="numModalSpeakEnLabel">Three</span>
           </button>
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-stone-50 border-t border-stone-100 shrink-0">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-4 bg-stone-50 border-t border-stone-100 shrink-0">
         <button
           id="numModalPrevBtn"
           type="button"
-          class="tap-btn min-h-[48px] flex-1 max-w-[145px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-extrabold text-sm sm:text-base shadow-sm cursor-pointer"
+          class="tap-btn min-h-[48px] md:min-h-[56px] flex-1 max-w-[145px] md:max-w-[200px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-extrabold text-sm sm:text-base md:text-lg shadow-sm cursor-pointer"
         >
           ⬅️ <span>Số trước</span>
         </button>
 
+        <span class="text-[11px] md:text-sm font-semibold text-muted text-center">
+          Vuốt trái / phải
+        </span>
+
         <button
           id="numModalNextBtn"
           type="button"
-          class="tap-btn min-h-[48px] flex-1 max-w-[145px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-extrabold text-sm sm:text-base shadow-sm cursor-pointer"
+          class="tap-btn min-h-[48px] md:min-h-[56px] flex-1 max-w-[145px] md:max-w-[200px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-extrabold text-sm sm:text-base md:text-lg shadow-sm cursor-pointer"
         >
           <span>Số tiếp</span> ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL THẺ MÀU SẮC PHÓNG TO
+       ========================================================= -->
+  <div
+    id="colorModal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-stone-900/55 backdrop-blur-sm"
+  >
+    <div
+      id="colorModalBox"
+      class="animate-modal-in relative w-full max-w-md md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-white rounded-[30px] lg:rounded-[36px] shadow-2xl border border-white overflow-hidden max-h-[94dvh] flex flex-col select-none"
+    >
+      <div class="flex items-center justify-between gap-2 px-4 py-3 md:px-6 md:py-4 border-b border-stone-100 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs md:text-sm lg:text-base font-extrabold bg-pink-100 text-pink-900">🎨 Màu sắc</span>
+          <span id="colorModalCounter" class="px-2.5 py-1 rounded-full text-xs md:text-sm font-bold bg-stone-100 text-muted">1 / 11</span>
+        </div>
+        <button
+          id="closeColorModalBtn"
+          type="button"
+          aria-label="Đóng thẻ màu"
+          class="tap-btn w-10 h-10 md:w-12 md:h-12 md:text-lg rounded-xl bg-stone-100 hover:bg-rose-100 text-stone-700 font-extrabold text-base flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="colorModalSlide" class="overflow-y-auto no-scrollbar p-4 sm:p-5 md:p-6 lg:p-8 space-y-4 md:space-y-5 lg:space-y-6 flex-1 text-center">
+        <button
+          id="colorModalSwatch"
+          type="button"
+          aria-label="Chạm để nghe tên màu"
+          class="tap-btn mx-auto block w-36 h-36 sm:w-44 sm:h-44 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full shadow-xl border-[6px] border-white ring-1 ring-stone-200 cursor-pointer"
+        ></button>
+
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <span id="colorModalVi" class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-ink">Màu đỏ</span>
+          <span id="colorModalEn" class="px-3 py-0.5 md:px-4 md:py-1 rounded-xl bg-sky-100 text-sky-900 font-extrabold text-sm sm:text-base md:text-xl lg:text-2xl">Red</span>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-xs md:text-sm lg:text-base font-bold text-muted">👆 Chạm vào đồ vật cùng màu để nghe tên nhé:</p>
+          <div id="colorModalExamples" class="rounded-[22px] bg-stone-50 border border-stone-200/70 p-3.5 md:p-5 lg:p-6 grid grid-cols-4 gap-2.5 md:gap-4">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 md:gap-4">
+          <button id="colorModalSpeakViBtn" type="button" class="tap-btn min-h-[50px] md:min-h-[60px] lg:min-h-[68px] flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-rose-400 text-white font-extrabold text-sm sm:text-base md:text-lg lg:text-xl shadow-md shadow-rose-200/60 cursor-pointer">
+            🔊 <span>Tiếng Việt</span>
+          </button>
+          <button id="colorModalSpeakEnBtn" type="button" class="tap-btn min-h-[50px] md:min-h-[60px] lg:min-h-[68px] flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-extrabold text-sm sm:text-base md:text-lg lg:text-xl shadow-md shadow-sky-200/60 cursor-pointer">
+            🔤 <span id="colorModalSpeakEnLabel">Red</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-4 bg-stone-50 border-t border-stone-100 shrink-0">
+        <button id="colorModalPrevBtn" type="button" class="tap-btn min-h-[48px] md:min-h-[56px] flex-1 max-w-[145px] md:max-w-[200px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-extrabold text-sm sm:text-base md:text-lg shadow-sm cursor-pointer">
+          ⬅️ <span>Màu trước</span>
+        </button>
+        <span class="text-[11px] md:text-sm font-semibold text-muted text-center">Vuốt trái / phải</span>
+        <button id="colorModalNextBtn" type="button" class="tap-btn min-h-[48px] md:min-h-[56px] flex-1 max-w-[145px] md:max-w-[200px] flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-extrabold text-sm sm:text-base md:text-lg shadow-sm cursor-pointer">
+          <span>Màu tiếp</span> ➡️
         </button>
       </div>
     </div>
@@ -1025,7 +1164,7 @@
          3. TRẠNG THÁI ỨNG DỤNG
          --------------------------------------------------------- */
       const state = {
-        mode: 'animals',          // 'animals' | 'numbers' | 'quiz'
+        mode: 'animals',          // 'animals' | 'numbers' | 'colors' | 'quiz'
         activeCategory: 'all',
         searchOpen: false,
         searchQuery: '',
@@ -1348,12 +1487,18 @@
       }
 
       function renderTopModeButtons() {
-        const activeClass = 'tap-btn min-h-[40px] px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-1 bg-white text-ink shadow-sm';
-        const inactiveClass = 'tap-btn min-h-[40px] px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-1 text-muted';
+        const activeClass = 'tap-btn min-h-[40px] px-1 sm:px-2 py-1.5 rounded-xl text-[11px] sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-0.5 sm:gap-1 whitespace-nowrap bg-white text-ink shadow-sm';
+        const inactiveClass = 'tap-btn min-h-[40px] px-1 sm:px-2 py-1.5 rounded-xl text-[11px] sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-0.5 sm:gap-1 whitespace-nowrap text-muted';
 
-        els.modeAnimalsBtn.className = state.mode === 'animals' ? activeClass : inactiveClass;
+        els.modeAnimalsBtn.className = state.mode === 'animals' || state.mode === 'quiz' ? activeClass : inactiveClass;
         els.modeNumbersBtn.className = state.mode === 'numbers' ? activeClass : inactiveClass;
-        els.modeQuizBtn.className = state.mode === 'quiz' ? activeClass : inactiveClass;
+        const subOn = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm';
+        const subOff = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted';
+        const inAnimalTab = state.mode === 'animals' || state.mode === 'quiz';
+        document.getElementById('animalSubTabs').classList.toggle('hidden', !inAnimalTab);
+        document.getElementById('animalSubCardsBtn').className = state.mode === 'animals' ? subOn : subOff;
+        els.modeQuizBtn.className = state.mode === 'quiz' ? subOn : subOff;
+        document.getElementById('modeColorsBtn').className = state.mode === 'colors' ? activeClass : inactiveClass;
 
         els.soundToggleBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
 
@@ -1641,7 +1786,7 @@
         }
 
         els.numModalBigDigit.textContent = item.num;
-        els.numModalBigDigit.className = `font-display text-6xl sm:text-7xl font-black ${item.color} leading-none`;
+        els.numModalBigDigit.className = `font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black ${item.color} leading-none`;
         els.numModalWordVi.textContent = `Số ${item.vi.toLowerCase()}`;
         els.numModalWordEn.textContent = item.en;
         els.numModalSpeakEnLabel.textContent = item.en;
@@ -1654,16 +1799,16 @@
         els.numModalObjectsGrid.innerHTML = Array.from({ length: item.num })
           .map((_, idx) => {
             const visual = useFruit
-              ? `<div class="w-11 h-11 sm:w-12 sm:h-12">${fruit.svg}</div>`
-              : `<img src="${getAnimalImgSrc(animal.id)}" alt="${animal.vi}" class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-xl" />`;
+              ? `<div class="w-11 h-11 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20">${fruit.svg}</div>`
+              : `<img src="${getAnimalImgSrc(animal.id)}" alt="${animal.vi}" draggable="false" class="w-12 h-12 sm:w-14 sm:h-14 md:w-[72px] md:h-[72px] lg:w-[88px] lg:h-[88px] object-contain rounded-xl pointer-events-none" />`;
             return `
               <button
                 type="button"
                 data-num-modal-item="${idx + 1}"
-                class="tap-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center p-1 cursor-pointer"
+                class="tap-btn relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center p-1 cursor-pointer"
               >
                 ${visual}
-                <span class="num-tap-badge hidden absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 text-ink font-display font-black text-xs flex items-center justify-center shadow">
+                <span class="num-tap-badge hidden absolute -top-1.5 -right-1.5 w-6 h-6 md:w-8 md:h-8 rounded-full bg-amber-400 text-ink font-display font-black text-xs md:text-base flex items-center justify-center shadow">
                   ${idx + 1}
                 </span>
               </button>
@@ -2063,6 +2208,8 @@
       function setAppMode(newMode) {
         if (state.modalOpen) closeFlashcard();
         if (state.numModalOpen) closeNumberModal();
+        if (colorState.modalOpen) closeColorModal();
+        clearTimeout(colorState.nextTimer);
         stopSpeech();
         state.mode = newMode;
         renderTopModeButtons();
@@ -2070,11 +2217,14 @@
         els.animalsSection.classList.toggle('hidden', newMode !== 'animals');
         els.numbersSection.classList.toggle('hidden', newMode !== 'numbers');
         els.quizSection.classList.toggle('hidden', newMode !== 'quiz');
+        document.getElementById('colorsSection').classList.toggle('hidden', newMode !== 'colors');
 
         if (newMode === 'animals') {
           renderExploreGrid();
         } else if (newMode === 'numbers') {
           renderNumbersSubTabs();
+        } else if (newMode === 'colors') {
+          renderColorSubTabs();
         } else if (newMode === 'quiz') {
           renderQuizCategoryBar();
           startQuizRound(true);
@@ -2082,6 +2232,11 @@
       }
 
       els.modeAnimalsBtn.addEventListener('click', () => {
+        playChime('tap');
+        setAppMode('animals');
+      });
+
+      document.getElementById('animalSubCardsBtn').addEventListener('click', () => {
         playChime('tap');
         setAppMode('animals');
       });
@@ -2307,6 +2462,72 @@
         if (e.target === els.numberModal) closeNumberModal();
       });
 
+      /* Vuốt trái / phải để chuyển số (cảm ứng + kéo chuột trên máy tính) */
+      let numSwipeStartX = 0;
+      let numSwipeStartY = 0;
+      let numMouseDown = false;
+      let numSuppressClick = false;
+      const handleNumSwipe = (dx, dy) => {
+        if (!state.numModalOpen) return false;
+        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          navigateNumberModal(dx < 0 ? 1 : -1);
+          return true;
+        }
+        return false;
+      };
+
+      els.numberModalBox.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length === 1) {
+            numSwipeStartX = e.touches[0].clientX;
+            numSwipeStartY = e.touches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+
+      els.numberModalBox.addEventListener(
+        'touchend',
+        (e) => {
+          if (e.changedTouches.length !== 1) return;
+          handleNumSwipe(
+            e.changedTouches[0].clientX - numSwipeStartX,
+            e.changedTouches[0].clientY - numSwipeStartY
+          );
+        },
+        { passive: true }
+      );
+
+      els.numberModalBox.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        numMouseDown = true;
+        numSwipeStartX = e.clientX;
+        numSwipeStartY = e.clientY;
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!numMouseDown) return;
+        numMouseDown = false;
+        if (handleNumSwipe(e.clientX - numSwipeStartX, e.clientY - numSwipeStartY)) {
+          numSuppressClick = true;
+          setTimeout(() => (numSuppressClick = false), 0);
+        }
+      });
+
+      // Chặn cú click phát sinh sau khi kéo chuột để không chạm nhầm vào hình/nút
+      els.numberModalBox.addEventListener(
+        'click',
+        (e) => {
+          if (numSuppressClick) {
+            e.stopPropagation();
+            e.preventDefault();
+            numSuppressClick = false;
+          }
+        },
+        true
+      );
+
       /* Sự kiện Trò chơi Tập đếm */
       document.querySelectorAll('button[data-count-theme]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2389,6 +2610,313 @@
         handleQuizTap(card.dataset.quizChoice, card);
       });
 
+      /* ---------------------------------------------------------
+         13. CHẾ ĐỘ NHẬN BIẾT MÀU SẮC
+         --------------------------------------------------------- */
+      const COLORS = [
+        { id: 'red', vi: 'đỏ', en: 'Red', hex: '#EF4444', ex: [['🍎', 'Quả táo'], ['🍓', 'Quả dâu'], ['🌹', 'Hoa hồng'], ['🚒', 'Xe cứu hỏa']] },
+        { id: 'orange', vi: 'cam', en: 'Orange', hex: '#F97316', ex: [['🍊', 'Quả cam'], ['🥕', 'Cà rốt'], ['🎃', 'Quả bí'], ['🦊', 'Con cáo']] },
+        { id: 'yellow', vi: 'vàng', en: 'Yellow', hex: '#FACC15', ex: [['🍌', 'Quả chuối'], ['🌻', 'Hoa hướng dương'], ['⭐', 'Ngôi sao'], ['🐥', 'Gà con']] },
+        { id: 'green', vi: 'xanh lá', en: 'Green', hex: '#22C55E', ex: [['🍀', 'Cỏ ba lá'], ['🥦', 'Bông cải'], ['🐸', 'Con ếch'], ['🥒', 'Quả dưa leo']] },
+        { id: 'blue', vi: 'xanh dương', en: 'Blue', hex: '#3B82F6', ex: [['🐳', 'Cá voi'], ['💧', 'Giọt nước'], ['🫧', 'Quả việt quất'], ['🦋', 'Con bướm']] },
+        { id: 'purple', vi: 'tím', en: 'Purple', hex: '#A855F7', ex: [['🍇', 'Chùm nho'], ['🍆', 'Quả cà tím'], ['☂️', 'Cái ô'], ['💜', 'Trái tim']] },
+        { id: 'pink', vi: 'hồng', en: 'Pink', hex: '#EC4899', ex: [['🌸', 'Hoa anh đào'], ['🐷', 'Con heo'], ['🎀', 'Cái nơ'], ['🦩', 'Chim hồng hạc']] },
+        { id: 'brown', vi: 'nâu', en: 'Brown', hex: '#92400E', ex: [['🐻', 'Con gấu'], ['🍫', 'Sô cô la'], ['🌰', 'Hạt dẻ'], ['🪵', 'Khúc gỗ']] },
+        { id: 'black', vi: 'đen', en: 'Black', hex: '#1C1917', ex: [['🐈‍⬛', 'Mèo đen'], ['🎱', 'Quả bi'], ['🕷️', 'Con nhện'], ['🎩', 'Cái mũ']] },
+        { id: 'white', vi: 'trắng', en: 'White', hex: '#FFFFFF', ex: [['☁️', 'Đám mây'], ['🐑', 'Con cừu'], ['🥚', 'Quả trứng'], ['⛄', 'Người tuyết']] },
+        { id: 'gray', vi: 'xám', en: 'Gray', hex: '#9CA3AF', ex: [['🐘', 'Con voi'], ['🐭', 'Con chuột'], ['🐨', 'Gấu túi'], ['🪨', 'Hòn đá']] },
+      ];
+
+      const colorEls = {
+        section: document.getElementById('colorsSection'),
+        modeBtn: document.getElementById('modeColorsBtn'),
+        subLearnBtn: document.getElementById('colorSubLearnBtn'),
+        subQuizBtn: document.getElementById('colorSubQuizBtn'),
+        learnView: document.getElementById('colorLearnView'),
+        quizView: document.getElementById('colorQuizView'),
+        grid: document.getElementById('colorGrid'),
+        modal: document.getElementById('colorModal'),
+        modalBox: document.getElementById('colorModalBox'),
+        modalSlide: document.getElementById('colorModalSlide'),
+        modalCounter: document.getElementById('colorModalCounter'),
+        modalSwatch: document.getElementById('colorModalSwatch'),
+        modalVi: document.getElementById('colorModalVi'),
+        modalEn: document.getElementById('colorModalEn'),
+        modalExamples: document.getElementById('colorModalExamples'),
+        modalSpeakViBtn: document.getElementById('colorModalSpeakViBtn'),
+        modalSpeakEnBtn: document.getElementById('colorModalSpeakEnBtn'),
+        modalSpeakEnLabel: document.getElementById('colorModalSpeakEnLabel'),
+        modalPrevBtn: document.getElementById('colorModalPrevBtn'),
+        modalNextBtn: document.getElementById('colorModalNextBtn'),
+        closeModalBtn: document.getElementById('closeColorModalBtn'),
+        scoreText: document.getElementById('colorScoreText'),
+        streakText: document.getElementById('colorStreakText'),
+        skipBtn: document.getElementById('colorSkipBtn'),
+        questionTitle: document.getElementById('colorQuestionTitle'),
+        readQuestionBtn: document.getElementById('colorReadQuestionBtn'),
+        feedbackBox: document.getElementById('colorFeedbackBox'),
+        optionsGrid: document.getElementById('colorOptionsGrid'),
+      };
+
+      const colorState = {
+        subTab: 'learn',
+        modalOpen: false,
+        modalIndex: 0,
+        score: 0,
+        streak: 0,
+        target: null,
+        answered: false,
+        nextTimer: null,
+      };
+
+      const colorName = (c) => `Màu ${c.vi}`;
+      const swatchBorder = (c) => (c.id === 'white' ? 'border-stone-300' : 'border-white');
+
+      function renderColorSubTabs() {
+        const on = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm';
+        const off = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted';
+        const isLearn = colorState.subTab === 'learn';
+        colorEls.subLearnBtn.className = isLearn ? on : off;
+        colorEls.subQuizBtn.className = isLearn ? off : on;
+        colorEls.learnView.classList.toggle('hidden', !isLearn);
+        colorEls.quizView.classList.toggle('hidden', isLearn);
+        if (isLearn) renderColorGrid();
+        else startColorRound();
+      }
+
+      function renderColorGrid() {
+        colorEls.grid.innerHTML = COLORS.map(
+          (c, idx) => `
+            <button type="button" data-color-card="${idx}"
+              class="montessori-card tap-btn rounded-[24px] p-4 sm:p-5 flex flex-col items-center gap-2.5 cursor-pointer">
+              <span class="block w-20 h-20 sm:w-24 sm:h-24 rounded-full shadow-md border-4 ${swatchBorder(c)}" style="background:${c.hex}"></span>
+              <span class="font-display text-lg sm:text-xl font-black text-ink capitalize">${colorName(c)}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-900 text-xs sm:text-sm font-extrabold">${c.en}</span>
+              <span class="text-xl sm:text-2xl leading-none">${c.ex.map((e) => e[0]).join(' ')}</span>
+            </button>`
+        ).join('');
+      }
+
+      function openColorModal(idx) {
+        colorState.modalIndex = idx;
+        colorState.modalOpen = true;
+        updateColorModal(0);
+        colorEls.modal.classList.remove('hidden');
+        colorEls.modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeColorModal() {
+        stopSpeech();
+        colorState.modalOpen = false;
+        colorEls.modal.classList.add('hidden');
+        colorEls.modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function updateColorModal(direction) {
+        const c = COLORS[colorState.modalIndex];
+        if (direction !== 0) triggerSlideAnimation(colorEls.modalSlide, direction);
+        colorEls.modalCounter.textContent = `${colorState.modalIndex + 1} / ${COLORS.length}`;
+        colorEls.modalSwatch.style.background = c.hex;
+        colorEls.modalSwatch.classList.toggle('border-white', c.id !== 'white');
+        colorEls.modalSwatch.classList.toggle('border-stone-300', c.id === 'white');
+        colorEls.modalVi.textContent = colorName(c);
+        colorEls.modalEn.textContent = c.en;
+        colorEls.modalSpeakEnLabel.textContent = c.en;
+        colorEls.modalExamples.innerHTML = c.ex
+          .map(
+            ([emoji, name], i) => `
+            <button type="button" data-color-ex="${i}"
+              class="tap-btn flex flex-col items-center gap-1 rounded-2xl bg-white border border-stone-200/80 shadow-sm p-2 md:p-3 cursor-pointer">
+              <span class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-none">${emoji}</span>
+              <span class="text-[11px] sm:text-xs md:text-sm font-bold text-ink leading-tight">${name}</span>
+            </button>`
+          )
+          .join('');
+        playChime('pop');
+        speakText(colorName(c), 'vi-VN');
+      }
+
+      function navigateColorModal(delta) {
+        const total = COLORS.length;
+        colorState.modalIndex = (colorState.modalIndex + delta + total) % total;
+        updateColorModal(delta);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function startColorRound() {
+        clearTimeout(colorState.nextTimer);
+        colorState.answered = false;
+        let target;
+        do {
+          target = COLORS[Math.floor(Math.random() * COLORS.length)];
+        } while (colorState.target && target.id === colorState.target.id);
+        colorState.target = target;
+        const others = shuffle(COLORS.filter((c) => c.id !== target.id)).slice(0, 3);
+        const options = shuffle([target, ...others]);
+
+        colorEls.scoreText.textContent = colorState.score;
+        colorEls.streakText.textContent = colorState.streak;
+        colorEls.questionTitle.textContent = `Đâu là màu ${target.vi}?`;
+        colorEls.feedbackBox.innerHTML = '<p class="text-xs sm:text-sm font-semibold text-muted">Bé hãy chạm vào màu đúng nhé!</p>';
+        colorEls.optionsGrid.innerHTML = options
+          .map(
+            (c) => `
+            <button type="button" data-color-choice="${c.id}" aria-label="${colorName(c)}"
+              class="montessori-card tap-btn rounded-[26px] p-4 sm:p-6 flex items-center justify-center cursor-pointer">
+              <span class="block w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full shadow-md border-4 ${swatchBorder(c)}" style="background:${c.hex}"></span>
+            </button>`
+          )
+          .join('');
+        speakText(`Đâu là màu ${target.vi}?`, 'vi-VN');
+      }
+
+      function handleColorChoice(id, btn) {
+        if (colorState.answered) return;
+        const picked = COLORS.find((c) => c.id === id);
+        if (id === colorState.target.id) {
+          colorState.answered = true;
+          colorState.score += 1;
+          colorState.streak += 1;
+          colorEls.scoreText.textContent = colorState.score;
+          colorEls.streakText.textContent = colorState.streak;
+          btn.classList.add('ring-4', 'ring-emerald-400');
+          btn.classList.remove('animate-pop-bounce');
+          void btn.offsetWidth;
+          btn.classList.add('animate-pop-bounce');
+          const rect = btn.getBoundingClientRect();
+          burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+          playChime('success');
+          colorEls.feedbackBox.innerHTML = `<p class="text-sm sm:text-base font-extrabold text-emerald-600">🎉 Giỏi quá! Đúng là màu ${picked.vi} rồi!</p>`;
+          speakText(`Đúng rồi! Màu ${picked.vi}`, 'vi-VN');
+          colorState.nextTimer = setTimeout(() => {
+            if (state.mode === 'colors' && colorState.subTab === 'quiz') startColorRound();
+          }, 2200);
+        } else {
+          colorState.streak = 0;
+          colorEls.streakText.textContent = 0;
+          btn.classList.remove('animate-gentle-shake');
+          void btn.offsetWidth;
+          btn.classList.add('animate-gentle-shake');
+          playChime('gentle');
+          colorEls.feedbackBox.innerHTML = `<p class="text-sm sm:text-base font-bold text-rose-600">💛 Đây là màu ${picked.vi}. Bé thử lại nhé!</p>`;
+          speakText(`Đây là màu ${picked.vi}. Bé thử lại nhé!`, 'vi-VN');
+        }
+      }
+
+      /* Vuốt (cảm ứng + kéo chuột) dùng chung */
+      function attachSwipe(box, isOpen, onSwipe) {
+        let sx = 0, sy = 0, mouseDown = false, suppress = false;
+        const check = (dx, dy) => {
+          if (!isOpen()) return false;
+          if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            onSwipe(dx < 0 ? 1 : -1);
+            return true;
+          }
+          return false;
+        };
+        box.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+        }, { passive: true });
+        box.addEventListener('touchend', (e) => {
+          if (e.changedTouches.length === 1) check(e.changedTouches[0].clientX - sx, e.changedTouches[0].clientY - sy);
+        }, { passive: true });
+        box.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          mouseDown = true; sx = e.clientX; sy = e.clientY;
+        });
+        window.addEventListener('mouseup', (e) => {
+          if (!mouseDown) return;
+          mouseDown = false;
+          if (check(e.clientX - sx, e.clientY - sy)) {
+            suppress = true;
+            setTimeout(() => (suppress = false), 0);
+          }
+        });
+        box.addEventListener('click', (e) => {
+          if (suppress) { e.stopPropagation(); e.preventDefault(); suppress = false; }
+        }, true);
+      }
+
+      colorEls.modeBtn.addEventListener('click', () => {
+        playChime('tap');
+        setAppMode('colors');
+      });
+      colorEls.subLearnBtn.addEventListener('click', () => {
+        playChime('tap');
+        colorState.subTab = 'learn';
+        clearTimeout(colorState.nextTimer);
+        renderColorSubTabs();
+      });
+      colorEls.subQuizBtn.addEventListener('click', () => {
+        playChime('tap');
+        colorState.subTab = 'quiz';
+        renderColorSubTabs();
+      });
+      colorEls.grid.addEventListener('click', (e) => {
+        const card = e.target.closest('button[data-color-card]');
+        if (card) openColorModal(Number(card.dataset.colorCard));
+      });
+      colorEls.modalSwatch.addEventListener('click', () => {
+        const c = COLORS[colorState.modalIndex];
+        colorEls.modalSwatch.classList.remove('animate-pop-bounce');
+        void colorEls.modalSwatch.offsetWidth;
+        colorEls.modalSwatch.classList.add('animate-pop-bounce');
+        const rect = colorEls.modalSwatch.getBoundingClientRect();
+        burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+        playChime('pop');
+        speakText(colorName(c), 'vi-VN');
+      });
+      colorEls.modalExamples.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-color-ex]');
+        if (!b) return;
+        const c = COLORS[colorState.modalIndex];
+        const [, name] = c.ex[Number(b.dataset.colorEx)];
+        b.classList.remove('animate-pop-bounce');
+        void b.offsetWidth;
+        b.classList.add('animate-pop-bounce');
+        playChime('tap');
+        speakText(`${name} màu ${c.vi}`, 'vi-VN');
+      });
+      colorEls.modalSpeakViBtn.addEventListener('click', () => {
+        playChime('tap');
+        speakText(colorName(COLORS[colorState.modalIndex]), 'vi-VN');
+      });
+      colorEls.modalSpeakEnBtn.addEventListener('click', () => {
+        playChime('tap');
+        speakText(COLORS[colorState.modalIndex].en, 'en-US');
+      });
+      colorEls.modalPrevBtn.addEventListener('click', () => navigateColorModal(-1));
+      colorEls.modalNextBtn.addEventListener('click', () => navigateColorModal(1));
+      colorEls.closeModalBtn.addEventListener('click', closeColorModal);
+      colorEls.modal.addEventListener('click', (e) => {
+        if (e.target === colorEls.modal) closeColorModal();
+      });
+      attachSwipe(colorEls.modalBox, () => colorState.modalOpen, navigateColorModal);
+
+      colorEls.skipBtn.addEventListener('click', () => {
+        playChime('tap');
+        colorState.streak = 0;
+        startColorRound();
+      });
+      colorEls.readQuestionBtn.addEventListener('click', () => {
+        playChime('tap');
+        speakText(colorEls.questionTitle.textContent, 'vi-VN');
+      });
+      colorEls.optionsGrid.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-color-choice]');
+        if (b) handleColorChoice(b.dataset.colorChoice, b);
+      });
+
       /* Phím tắt bàn phím */
       document.addEventListener('keydown', (e) => {
         if (state.modalOpen) {
@@ -2399,6 +2927,10 @@
           if (e.key === 'Escape') closeNumberModal();
           if (e.key === 'ArrowRight') navigateNumberModal(1);
           if (e.key === 'ArrowLeft') navigateNumberModal(-1);
+        } else if (colorState.modalOpen) {
+          if (e.key === 'Escape') closeColorModal();
+          if (e.key === 'ArrowRight') navigateColorModal(1);
+          if (e.key === 'ArrowLeft') navigateColorModal(-1);
         }
       });
 
