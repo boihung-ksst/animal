@@ -932,10 +932,6 @@
           </div>
         </div>
 
-        <p id="shelfModeHint" class="text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50/90 border border-amber-200/70 rounded-2xl px-4 py-2.5">
-          Giọng nữ Miền Tây truyền cảm sẽ tự động kể chuyện và lật từng trang sách cho bé nghe.
-        </p>
-
         <!-- Lưới 2 quyển truyện tranh bìa cứng -->
         <div id="storyBooksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Render bằng JS -->
@@ -3690,7 +3686,6 @@
         booksGrid: document.getElementById('storyBooksGrid'),
         shelfModeAutoBtn: document.getElementById('shelfModeAutoBtn'),
         shelfModeSilentBtn: document.getElementById('shelfModeSilentBtn'),
-        shelfModeHint: document.getElementById('shelfModeHint'),
         readerModeAutoBtn: document.getElementById('readerModeAutoBtn'),
         readerModeSilentBtn: document.getElementById('readerModeSilentBtn'),
         backBtn: document.getElementById('storyBackBtn'),
@@ -3764,10 +3759,6 @@
         storyEls.shelfModeSilentBtn.className = isAuto ? off : on;
         storyEls.readerModeAutoBtn.className = isAuto ? rOn : rOff;
         storyEls.readerModeSilentBtn.className = isAuto ? rOff : rOn;
-
-        storyEls.shelfModeHint.textContent = isAuto
-          ? 'Giọng nữ Miền Tây truyền cảm sẽ tự động kể hết từng trang rồi tự lật sang trang kế tiếp cho bé.'
-          : 'Chế độ yên tĩnh chỉ hiển thị tranh minh họa và chữ rõ nét để ba mẹ tự kể hoặc bé tự lật sách.';
 
         storyEls.autoControls.classList.toggle('hidden', !isAuto);
         storyEls.progressWrap.classList.toggle('hidden', !isAuto);
