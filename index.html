@@ -82,11 +82,17 @@
     }
 
     .liquid-glass {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.98);
       box-shadow: 0 8px 24px -10px rgba(41, 37, 36, 0.10);
+    }
+
+    @media (min-width: 768px) {
+      .liquid-glass {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -261,7 +267,6 @@
       transform-style: preserve-3d;
       transform-origin: left center;
       border-radius: 24px;
-      will-change: transform;
     }
 
     .book-flip-face {
@@ -290,30 +295,24 @@
     @keyframes bookFlipForward {
       0% {
         transform: rotateY(0deg) scale(1);
-        box-shadow: 0 0 0 rgba(41, 37, 36, 0);
       }
       45% {
         transform: rotateY(-88deg) scale(1.015);
-        box-shadow: -22px 14px 36px rgba(41, 37, 36, 0.24);
       }
       100% {
         transform: rotateY(-180deg) scale(1);
-        box-shadow: 0 4px 12px rgba(41, 37, 36, 0.08);
       }
     }
 
     @keyframes bookFlipBackward {
       0% {
         transform: rotateY(-180deg) scale(1);
-        box-shadow: 0 4px 12px rgba(41, 37, 36, 0.08);
       }
       55% {
         transform: rotateY(-88deg) scale(1.015);
-        box-shadow: 22px 14px 36px rgba(41, 37, 36, 0.24);
       }
       100% {
         transform: rotateY(0deg) scale(1);
-        box-shadow: 0 0 0 rgba(41, 37, 36, 0);
       }
     }
 
@@ -324,14 +323,16 @@
     }
 
     .book-flip-leaf.flip-forward {
-      animation: bookFlipForward 0.72s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+      will-change: transform;
+      animation: bookFlipForward 0.68s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
     }
     .book-flip-leaf.flip-backward {
-      animation: bookFlipBackward 0.72s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+      will-change: transform;
+      animation: bookFlipBackward 0.68s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
     }
     .book-flip-leaf.flip-forward .book-flip-shade,
     .book-flip-leaf.flip-backward .book-flip-shade {
-      animation: bookFoldShade 0.72s ease-in-out forwards;
+      animation: bookFoldShade 0.68s ease-in-out forwards;
     }
 
     @keyframes storyWave {
@@ -1746,6 +1747,7 @@
       storyAudio.preload = 'auto';
       const storyPreloadAudio = new Audio();
       storyPreloadAudio.preload = 'auto';
+      storyPreloadAudio.muted = true;
       let speechToken = 0;
 
       function stopSpeech() {
@@ -2081,7 +2083,7 @@
                     type="button"
                     data-quick-speak="${animal.id}"
                     aria-label="Nghe đọc ${animal.vi}"
-                    class="tap-btn absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-amber-100 text-sm flex items-center justify-center cursor-pointer z-10"
+                    class="tap-btn absolute top-2 right-2 w-9 h-9 rounded-full bg-white/95 shadow-sm border border-amber-100 text-sm flex items-center justify-center cursor-pointer z-10"
                   >
                     🔊
                   </button>
@@ -3569,57 +3571,57 @@
       /* ---------------------------------------------------------
          14. CHẾ ĐỘ ĐỌC TRUYỆN TRANH 3D CHO BÉ (GIỌNG MIỀN TÂY TRUYỀN CẢM)
          --------------------------------------------------------- */
-      const STORY_AUDIO_VER = 'v2';
+      const STORY_AUDIO_VER = 'v3';
       const STORIES = [
         {
           id: 'bunny',
           title: 'Chú Thỏ Con Chia Cà Rốt',
           theme: 'Chia sẻ & tình bạn',
           durationText: '~2 phút',
-          cover: './src/assets/images/story_bunny_one_1796909970744.jpg',
+          cover: './src/assets/images/story_bunny_one_1796909970744.webp',
           accentBg: 'from-amber-100 to-orange-50',
           summary: 'Thỏ Con nhổ được củ cà rốt to ơi là to ngoài vườn cỏ rồi rủ Sóc Nâu, Hươu Con ra suối rửa sạch và mở tiệc chia sẻ thật vui.',
           pages: [
             {
               heading: 'Sáng sớm ngoài vườn cỏ',
-              image: './src/assets/images/story_bunny_one_1796909970744.jpg',
+              image: './src/assets/images/story_bunny_one_1796909970744.webp',
               alt: 'Thỏ Con quàng khăn xanh tìm thấy củ cà rốt to ngoài bãi cỏ sáng sớm',
-              audioId: 's_bunny_0',
+              audioId: 's2_bunny_0',
               text: 'Một buổi sáng nắng ấm, Thỏ Con quàng chiếc khăn xanh đi dạo ngoài bãi cỏ. Bỗng nhiên, Thỏ Con nhìn thấy một chùm lá xanh rì nhô lên khỏi mặt đất. Chạy lại gần xem, hóa ra là một củ cà rốt to ơi là to, màu cam tươi rói! Thỏ Con tròn xoe mắt reo lên: “Ôi chao, củ cà rốt này đẹp quá trời luôn!”',
             },
             {
               heading: 'Kéo cà rốt cùng Thỏ Con',
-              image: './src/assets/images/story_bunny_pull_1796911243859.jpg',
+              image: './src/assets/images/story_bunny_pull_1796911243859.webp',
               alt: 'Thỏ Con nắm chặt lá xanh kéo mạnh củ cà rốt khổng lồ bật lên khỏi đất',
-              audioId: 's_bunny_1',
+              audioId: 's2_bunny_1',
               text: 'Thỏ Con nắm chặt chùm lá xanh, nhổ mãi mà củ cà rốt cứ nằm im re. Thỏ Con hít một hơi thật sâu rồi kéo mạnh: “Hò dô ta… một, hai, ba… bật lên nào!” Củ cà rốt bật phóc ra khỏi đất, làm Thỏ Con té ngồi cái bịch xuống bãi cỏ mà cười khúc khích thích thú.',
             },
             {
               heading: 'Gặp bạn trên đường hoa',
-              image: './src/assets/images/story_bunny_two_1796909970219.jpg',
+              image: './src/assets/images/story_bunny_two_1796909970219.webp',
               alt: 'Thỏ Con ôm củ cà rốt gặp Sóc Nâu và Hươu Con trên đường đầy hoa vàng',
-              audioId: 's_bunny_2',
+              audioId: 's2_bunny_2',
               text: 'Thỏ Con ôm củ cà rốt bự chảng, nhảy lon ton trên con đường đầy hoa vàng. Đi được một đoạn, Thỏ Con gặp bạn Sóc Nâu đuôi xù và bạn Hươu Con đốm trắng đang đi chơi cùng nhau. Thỏ Con liền mỉm cười vẫy tay gọi: “Sóc Nâu ơi, Hươu Con ơi! Mình mới tìm được củ cà rốt ngon lắm nè, lại ăn chung nha!”',
             },
             {
               heading: 'Rửa cà rốt bên dòng suối mát',
-              image: './src/assets/images/story_bunny_wash_1796911246807.jpg',
+              image: './src/assets/images/story_bunny_wash_1796911246807.webp',
               alt: 'Thỏ Con, Sóc Nâu và Hươu Con cùng rửa củ cà rốt bên con suối trong veo',
-              audioId: 's_bunny_3',
+              audioId: 's2_bunny_3',
               text: 'Ba người bạn cùng mang củ cà rốt ra con suối nhỏ trong veo giữa rừng. Thỏ Con và Sóc Nâu nhẹ tay kỳ cọ từng chút đất cát, còn Hươu Con thì cúi đầu cổ vũ. Nước suối bắn lên mát rượi, chẳng mấy chốc củ cà rốt đã sạch bong, bóng loáng dưới ánh nắng mai.',
             },
             {
               heading: 'Bữa tiệc nhỏ dưới tán hoa',
-              image: './src/assets/images/story_bunny_three_1796909971034.jpg',
+              image: './src/assets/images/story_bunny_three_1796909971034.webp',
               alt: 'Thỏ Con, Sóc Nâu và Hươu Con cùng ngồi trên khăn trải cỏ chia nhau cà rốt',
-              audioId: 's_bunny_4',
+              audioId: 's2_bunny_4',
               text: 'Cả ba trải chiếc khăn ca rô dưới gốc cây nở đầy hoa trắng. Thỏ Con chia đều những khoanh cà rốt giòn rụm, ngọt lịm cho Sóc Nâu và Hươu Con. Ba bạn vừa nhâm nhi rộp rộp, vừa kể chuyện cười giòn tan, thấy món cà rốt hôm nay sao mà ngon đến lạ!',
             },
             {
               heading: 'Đường về ngập nắng vàng',
-              image: './src/assets/images/story_bunny_sunset_1796911247195.jpg',
+              image: './src/assets/images/story_bunny_sunset_1796911247195.webp',
               alt: 'Ba người bạn nắm tay nhau tung tăng về nhà giữa chiều nắng vàng bay hoa bồ công anh',
-              audioId: 's_bunny_5',
+              audioId: 's2_bunny_5',
               isMoral: true,
               moralLine: 'Chia sẻ món ngon cùng bạn bè, niềm vui sẽ nhân lên gấp đôi đó nghen!',
               text: 'Nắng chiều ngả vàng dịu nhẹ, những bông bồ công anh bay lơ lửng trong gió. Thỏ Con, Sóc Nâu và Hươu Con nắm tay nhau tung tăng đi về nhà. Bé ơi, khi mình biết chia sẻ món ngon với bạn bè, niềm vui sẽ nhân lên gấp đôi đó nghen! Bé thật là ngoan quá hà!',
@@ -3631,50 +3633,50 @@
           title: 'Bé Vịt Vàng Tập Bơi',
           theme: 'Tự tin & dũng cảm',
           durationText: '~2 phút',
-          cover: './src/assets/images/story_duck_one_1796909970725.jpg',
+          cover: './src/assets/images/story_duck_one_1796909970725.webp',
           accentBg: 'from-sky-100 to-teal-50',
           summary: 'Bên ao sen quê nhà, Bé Vịt Vàng được Mẹ Vịt và các bạn cổ vũ nên đã mạnh dạn xuống nước, tung tăng tập bơi thật giỏi.',
           pages: [
             {
               heading: 'Bên bờ ao sen quê nhà',
-              image: './src/assets/images/story_duck_one_1796909970725.jpg',
+              image: './src/assets/images/story_duck_one_1796909970725.webp',
               alt: 'Bé Vịt Vàng nhúng chân xuống ao sen bên cạnh Mẹ Vịt dịu hiền',
-              audioId: 's_duck_0',
+              audioId: 's2_duck_0',
               text: 'Sáng sớm bên ao sen nở đầy hoa hồng thắm, Mẹ Vịt dẫn Bé Vịt Vàng ra bờ cỏ xanh tập bơi. Vịt Vàng khẽ nhúng một bàn chân nhỏ xíu xuống mặt nước mát lạnh rồi vội rụt lại, có chút ngại ngùng. Bé khe khẽ hỏi mẹ: “Mẹ ơi, xuống nước có sâu không ạ?”',
             },
             {
               heading: 'Mẹ Vịt và các bạn cổ vũ',
-              image: './src/assets/images/story_duck_encourage_1796911248402.jpg',
+              image: './src/assets/images/story_duck_encourage_1796911248402.webp',
               alt: 'Mẹ Vịt dang cánh gọi con xuống ao sen cùng Ếch Xanh và Chuồn Chuồn Đỏ cổ vũ',
-              audioId: 's_duck_1',
+              audioId: 's2_duck_1',
               text: 'Mẹ Vịt cười hiền, nhẹ nhàng bơi xuống trước làm mẫu rồi dang đôi cánh trắng gọi con: “Không sao đâu con ơi, nước mát lắm, có mẹ ở ngay bên cạnh nè!” Trên lá sen xanh, bạn Ếch Xanh gật gù cười tươi, còn chị Chuồn Chuồn Đỏ thì bay vù qua vẫy cánh cổ vũ Vịt Vàng.',
             },
             {
               heading: 'Lần đầu nổi trên mặt nước',
-              image: './src/assets/images/story_duck_two_1796909975694.jpg',
+              image: './src/assets/images/story_duck_two_1796909975694.webp',
               alt: 'Bé Vịt Vàng nổi trên mặt nước xanh cùng Ếch Xanh và Rùa Con cổ vũ',
-              audioId: 's_duck_2',
+              audioId: 's2_duck_2',
               text: 'Nghe lời mẹ, Vịt Vàng hít một hơi thật sâu, khép nhẹ đôi cánh rồi thả mình xuống làn nước trong veo. Ồ, kỳ diệu quá! Thì ra mình nổi bồng bềnh lên được rồi nè! Bạn Ếch Xanh vỗ tay reo hò, còn bạn Rùa Con thì bơi lại khen: “Vịt Vàng giỏi quá trời luôn!”',
             },
             {
               heading: 'Tung tăng đuổi theo cá nhỏ',
-              image: './src/assets/images/story_duck_splash_1796911249744.jpg',
+              image: './src/assets/images/story_duck_splash_1796911249744.webp',
               alt: 'Bé Vịt Vàng đạp chân bắn bọt nước lấp lánh và ngắm chú cá nhỏ màu cam dưới ao',
-              audioId: 's_duck_3',
+              audioId: 's2_duck_3',
               text: 'Hết sợ rồi, Vịt Vàng hào hứng đạp hai chân nhỏ lạch bạch, tạo nên bao nhiêu là vòng sóng lăn tăn. Những giọt nước trong vắt bắn lên lấp lánh dưới nắng mai. Phía dưới làn nước, một chú cá nhỏ màu cam khẽ ngoe nguẩy đuôi bơi ngang, làm Vịt Vàng thích chí cười rộn rã.',
             },
             {
               heading: 'Vui đùa cùng bạn dưới nắng chiều',
-              image: './src/assets/images/story_duck_three_1796909972827.jpg',
+              image: './src/assets/images/story_duck_three_1796909972827.webp',
               alt: 'Bé Vịt Vàng bơi vui vẻ cùng Mẹ Vịt, Ếch Xanh và Rùa Con dưới nắng chiều vàng óng',
-              audioId: 's_duck_4',
+              audioId: 's2_duck_4',
               text: 'Chẳng mấy chốc, Vịt Vàng đã bơi thật êm và vững vàng bên cạnh Mẹ Vịt, bạn Ếch Xanh và bạn Rùa Con. Ánh nắng chiều vàng óng trải dài trên mặt ao sen, mấy chú chuồn chuồn bay lượn vui vẻ khắp nơi. Vịt Vàng cười tít mắt vì hôm nay mình đã tự biết bơi rồi!',
             },
             {
               heading: 'Nép vào cánh mẹ lúc hoàng hôn',
-              image: './src/assets/images/story_duck_hug_1796911245061.jpg',
+              image: './src/assets/images/story_duck_hug_1796911245061.webp',
               alt: 'Bé Vịt Vàng rúc đầu vào đôi cánh trắng ấm áp của Mẹ Vịt giữa hoàng hôn có đom đóm',
-              audioId: 's_duck_5',
+              audioId: 's2_duck_5',
               isMoral: true,
               moralLine: 'Mạnh dạn thử từng chút một, bé nhất định sẽ làm được thôi nha!',
               text: 'Hoàng hôn buông xuống dịu êm, vài chú đom đóm nhỏ bắt đầu lấp lánh quanh khóm sen. Bé Vịt Vàng bơi lại rúc đầu thật êm vào đôi cánh trắng ấm áp của Mẹ Vịt. Bé ơi, việc gì mới ban đầu cũng hơi bỡ ngỡ, nhưng chỉ cần mạnh dạn thử từng chút một, bé nhất định sẽ làm được thôi nha!',
@@ -3744,11 +3746,20 @@
       function preloadNextStoryPageAudio(story, currentIdx) {
         if (!story || currentIdx + 1 >= story.pages.length) return;
         const nextPage = story.pages[currentIdx + 1];
-        if (!nextPage || !nextPage.audioId) return;
-        try {
-          storyPreloadAudio.src = `./audio/${nextPage.audioId}.mp3?v=${STORY_AUDIO_VER}`;
-          storyPreloadAudio.load();
-        } catch (err) {}
+        if (!nextPage) return;
+        if (nextPage.image) {
+          try {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = nextPage.image;
+          } catch (err) {}
+        }
+        if (storyState.readMode === 'auto' && nextPage.audioId) {
+          try {
+            storyPreloadAudio.src = `./audio/${nextPage.audioId}.mp3?v=${STORY_AUDIO_VER}`;
+            storyPreloadAudio.load();
+          } catch (err) {}
+        }
       }
 
       function renderStoryModeToggles() {
@@ -3828,6 +3839,8 @@
                 <img
                   src="${story.cover}"
                   alt="${story.title}"
+                  loading="lazy"
+                  decoding="async"
                   referrerpolicy="no-referrer"
                   onerror="this.style.display='none'"
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -3875,6 +3888,8 @@
                 <img
                   src="${page.image}"
                   alt="${page.alt}"
+                  decoding="async"
+                  fetchpriority="high"
                   referrerpolicy="no-referrer"
                   onerror="this.style.display='none'"
                   class="w-full h-full object-cover"
@@ -4056,14 +4071,15 @@
           if (storyAudio.duration && isFinite(storyAudio.duration) && storyAudio.duration > 0.5) {
             const pct = Math.min(100, (storyAudio.currentTime / storyAudio.duration) * 100);
             if (storyEls.progressBar) storyEls.progressBar.style.width = `${pct.toFixed(1)}%`;
-            if (storyAudio.currentTime >= storyAudio.duration - 0.08) {
-              handleFinished();
-            }
           }
         };
 
+        try {
+          storyAudio.pause();
+        } catch (err) {}
         storyAudio.src = `./audio/${page.audioId}.mp3?v=${STORY_AUDIO_VER}`;
         storyAudio.currentTime = 0;
+        storyAudio.load();
         const p = storyAudio.play();
         if (p && typeof p.catch === 'function') p.catch(handlePlayBlocked);
       }
@@ -4092,6 +4108,8 @@
             renderTopModeButtons();
           }
           narrateCurrentStoryPage();
+        } else {
+          preloadNextStoryPageAudio(story, 0);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -4120,7 +4138,11 @@
           renderStorySpreadHtml(storyEls.currentSpread, story, nextIdx);
           updateStoryNavBar();
           storyState.isFlipping = false;
-          if (storyState.readMode === 'auto' && !storyState.autoPaused) narrateCurrentStoryPage();
+          if (storyState.readMode === 'auto' && !storyState.autoPaused) {
+            narrateCurrentStoryPage();
+          } else {
+            preloadNextStoryPageAudio(story, nextIdx);
+          }
           return;
         }
 
@@ -4152,8 +4174,10 @@
           storyState.isFlipping = false;
           if (storyState.readMode === 'auto' && !storyState.autoPaused) {
             narrateCurrentStoryPage();
+          } else {
+            preloadNextStoryPageAudio(story, nextIdx);
           }
-        }, 720);
+        }, 680);
       }
 
       /* Gắn sự kiện Truyện tranh */
