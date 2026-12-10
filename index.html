@@ -189,43 +189,221 @@
     .animate-auto-progress {
       animation: autoProgress 4.5s linear forwards;
     }
+
+    /* =========================================================
+       MENU TRƯỢT BÊN TRÁI (SLIDE-OUT LEFT DRAWER)
+       ========================================================= */
+    .drawer-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .drawer-overlay.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* =========================================================
+       SÁCH TRANH 3D & HIỆU ỨNG LẬT TRANG THẬT (3D PAGE FLIP)
+       ========================================================= */
+    .book-stage {
+      perspective: 1800px;
+      perspective-origin: 50% 45%;
+    }
+
+    .book-shell {
+      position: relative;
+      background: #FFFDF8;
+      border: 1.5px solid #E7DFD1;
+      border-radius: 26px;
+      box-shadow:
+        0 22px 46px -20px rgba(41, 37, 36, 0.22),
+        0 4px 0 #F2EADF,
+        0 8px 0 #E6DAC8,
+        0 10px 24px rgba(41, 37, 36, 0.12);
+      transform-style: preserve-3d;
+    }
+
+    .book-spine-crease {
+      background: linear-gradient(
+        90deg,
+        rgba(41, 37, 36, 0) 0%,
+        rgba(41, 37, 36, 0.08) 42%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(41, 37, 36, 0.10) 58%,
+        rgba(41, 37, 36, 0) 100%
+      );
+    }
+
+    .book-card-spine {
+      background: linear-gradient(
+        90deg,
+        rgba(41, 37, 36, 0.18) 0%,
+        rgba(255, 255, 255, 0.35) 38%,
+        rgba(41, 37, 36, 0.08) 65%,
+        transparent 100%
+      );
+    }
+
+    .book-flip-leaf {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      transform-origin: left center;
+      border-radius: 24px;
+      will-change: transform;
+    }
+
+    .book-flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #FFFDF8;
+    }
+
+    .book-flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #FAF5EB 0%, #F1E8D8 100%);
+    }
+
+    .book-flip-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(41, 37, 36, 0.22) 0%, rgba(41, 37, 36, 0.06) 35%, transparent 70%);
+    }
+
+    @keyframes bookFlipForward {
+      0% {
+        transform: rotateY(0deg) scale(1);
+        box-shadow: 0 0 0 rgba(41, 37, 36, 0);
+      }
+      45% {
+        transform: rotateY(-88deg) scale(1.015);
+        box-shadow: -22px 14px 36px rgba(41, 37, 36, 0.24);
+      }
+      100% {
+        transform: rotateY(-180deg) scale(1);
+        box-shadow: 0 4px 12px rgba(41, 37, 36, 0.08);
+      }
+    }
+
+    @keyframes bookFlipBackward {
+      0% {
+        transform: rotateY(-180deg) scale(1);
+        box-shadow: 0 4px 12px rgba(41, 37, 36, 0.08);
+      }
+      55% {
+        transform: rotateY(-88deg) scale(1.015);
+        box-shadow: 22px 14px 36px rgba(41, 37, 36, 0.24);
+      }
+      100% {
+        transform: rotateY(0deg) scale(1);
+        box-shadow: 0 0 0 rgba(41, 37, 36, 0);
+      }
+    }
+
+    @keyframes bookFoldShade {
+      0% { opacity: 0; }
+      45% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .book-flip-leaf.flip-forward {
+      animation: bookFlipForward 0.72s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+    .book-flip-leaf.flip-backward {
+      animation: bookFlipBackward 0.72s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+    .book-flip-leaf.flip-forward .book-flip-shade,
+    .book-flip-leaf.flip-backward .book-flip-shade {
+      animation: bookFoldShade 0.72s ease-in-out forwards;
+    }
+
+    @keyframes storyWave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    .story-wave-bar {
+      width: 3px;
+      height: 14px;
+      border-radius: 999px;
+      background: currentColor;
+      transform-origin: center bottom;
+      animation: storyWave 0.9s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drawer-overlay, .drawer-panel { transition: none; }
+      .book-flip-leaf.flip-forward,
+      .book-flip-leaf.flip-backward { animation-duration: 0.01ms; }
+      .story-wave-bar { animation: none; }
+    }
   </style>
 </head>
 
 <body class="montessori-bg min-h-screen flex flex-col selection:bg-amber-200 selection:text-ink">
 
   <!-- =========================================================
-       HEADER GỌN NHẸ DÀNH CHO ĐIỆN THOẠI & IPAD
+       HEADER GỌN NHẸ + NÚT MỞ MENU TRƯỢT BÊN TRÁI
        ========================================================= -->
-  <header class="sticky top-0 z-30 w-full px-3 safe-top pb-2 sm:px-5">
-    <div class="liquid-glass max-w-5xl mx-auto rounded-[22px] px-3 py-2.5 sm:px-4 sm:py-3 space-y-2.5">
+  <header class="sticky top-0 z-30 w-full px-2.5 safe-top pb-2 sm:px-5">
+    <div class="liquid-glass max-w-6xl mx-auto rounded-[22px] px-2.5 py-2 sm:px-4 sm:py-2.5 space-y-2">
 
-      <!-- Hàng 1: Logo + Tên App + Nút tiện ích -->
+      <!-- Hàng duy nhất gọn gàng: Nút Danh mục bên trái + Logo/Tên mục + Nút tiện ích bên phải -->
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <button
+            id="openDrawerBtn"
+            type="button"
+            aria-label="Mở danh mục học"
+            aria-controls="navDrawerPanel"
+            aria-expanded="false"
+            class="tap-btn min-h-[44px] px-3 sm:px-4 rounded-2xl bg-ink hover:bg-stone-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h12" />
+            </svg>
+            <span>Danh mục</span>
+          </button>
+
           <img
             src="./icon-192.png"
             alt="Bé Học Vui"
-            class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl shadow-sm border border-amber-200/80 shrink-0 object-cover"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl shadow-sm border border-amber-200/80 shrink-0 object-cover"
           />
           <div class="min-w-0">
-            <h1 class="font-display text-base sm:text-xl font-black text-ink tracking-tight leading-tight truncate">
+            <h1 class="font-display text-sm sm:text-lg font-black text-ink tracking-tight leading-tight truncate">
               Bé Học Vui
             </h1>
-            <p class="text-[11px] sm:text-xs font-semibold text-muted truncate">
-              Động vật • Chữ số • Tập đếm • Màu sắc
+            <p id="currentModeSubtitle" class="text-[11px] sm:text-xs font-semibold text-muted truncate">
+              Động vật
             </p>
           </div>
         </div>
 
-        <!-- Cụm nút chức năng phải: Tìm kiếm, Loa, Cài App -->
+        <!-- Cụm nút phải: Tìm kiếm (chỉ ở Động vật), Loa -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             id="toggleSearchBtn"
             type="button"
             aria-label="Tìm kiếm con vật"
             title="Tìm tên con vật"
-            class="tap-btn w-10 h-10 rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
+            class="tap-btn min-w-[44px] min-h-[44px] rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
           >
             🔍
           </button>
@@ -235,52 +413,11 @@
             type="button"
             aria-label="Bật hoặc tắt giọng đọc"
             title="Bật / tắt giọng đọc"
-            class="tap-btn w-10 h-10 rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
+            class="tap-btn min-w-[44px] min-h-[44px] rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
           >
             🔊
           </button>
-
-          <button
-            id="installGuideBtn"
-            type="button"
-            aria-label="Ghim ứng dụng ra màn hình chính"
-            title="Ghim ra màn hình chính"
-            class="tap-btn h-10 px-2.5 sm:px-3 rounded-2xl bg-amber-100 hover:bg-amber-200/80 border border-amber-200 text-amber-900 text-xs font-extrabold flex items-center gap-1 cursor-pointer shrink-0"
-          >
-            <span>📲</span>
-            <span class="hidden sm:inline">Cài App</span>
-          </button>
         </div>
-      </div>
-
-      <!-- Hàng 2: 3 Chế độ học chính (Động vật [Xem thẻ + Đố vui] / Số & Đếm / Màu sắc) -->
-      <div class="grid grid-cols-3 gap-1 sm:gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/70">
-        <button
-          id="modeAnimalsBtn"
-          type="button"
-          class="tap-btn min-h-[40px] px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-1"
-        >
-          <span>🐾</span>
-          <span>Động vật</span>
-        </button>
-
-        <button
-          id="modeNumbersBtn"
-          type="button"
-          class="tap-btn min-h-[40px] px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-1"
-        >
-          <span>🔢</span>
-          <span>Số &amp; Đếm</span>
-        </button>
-
-        <button
-          id="modeColorsBtn"
-          type="button"
-          class="tap-btn min-h-[40px] px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-1"
-        >
-          <span>🎨</span>
-          <span>Màu sắc</span>
-        </button>
       </div>
 
       <!-- Thanh tìm kiếm gọn gàng (chỉ hiện khi bấm kính lúp ở tab Động vật) -->
@@ -317,6 +454,127 @@
 
     </div>
   </header>
+
+  <!-- Nút kéo nhanh gắn sát cạnh trái màn hình (desktop / iPad ngang) -->
+  <button
+    id="leftEdgeDrawerTab"
+    type="button"
+    aria-label="Mở danh mục từ cạnh trái"
+    title="Mở danh mục học"
+    class="tap-btn hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-30 items-center gap-1.5 pl-2.5 pr-3 py-3.5 rounded-r-2xl bg-ink/95 hover:bg-stone-800 text-white shadow-lg border border-l-0 border-white/15 cursor-pointer"
+  >
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M4 7h16M4 12h16M4 17h12" />
+    </svg>
+    <span class="text-xs font-extrabold tracking-wide whitespace-nowrap">Danh mục</span>
+  </button>
+
+  <!-- =========================================================
+       MENU TRƯỢT ẨN HIỆN BÊN TRÁI (LEFT SLIDE-OUT DRAWER)
+       ========================================================= -->
+  <div
+    id="navDrawerOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="navDrawerTitle"
+    aria-hidden="true"
+    class="drawer-overlay fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-sm flex justify-start"
+  >
+    <aside
+      id="navDrawerPanel"
+      class="drawer-panel relative w-[300px] sm:w-[330px] max-w-[86vw] h-full bg-[#FAF8F4] border-r border-stone-200/90 shadow-2xl flex flex-col safe-top safe-bottom"
+    >
+      <!-- Đầu Drawer -->
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-stone-200/70">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="./icon-192.png"
+            alt="Bé Học Vui"
+            class="w-9 h-9 rounded-xl border border-amber-200/80 object-cover shrink-0"
+          />
+          <div class="min-w-0">
+            <h2 id="navDrawerTitle" class="font-display text-lg font-black text-ink leading-tight truncate">
+              Danh mục học
+            </h2>
+            <p class="text-xs font-medium text-muted truncate">Chọn hoạt động cho bé</p>
+          </div>
+        </div>
+
+        <button
+          id="closeDrawerBtn"
+          type="button"
+          aria-label="Đóng danh mục"
+          class="tap-btn min-w-[44px] min-h-[44px] rounded-2xl bg-white border border-stone-200/80 text-ink text-base font-bold flex items-center justify-center shadow-sm cursor-pointer hover:bg-stone-100 shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Danh sách mục học -->
+      <nav class="flex-1 overflow-y-auto px-4 py-4 space-y-2.5" aria-label="Điều hướng chính">
+        <button
+          id="modeAnimalsBtn"
+          type="button"
+          class="tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border transition-colors"
+        >
+          <span class="w-10 h-10 rounded-xl bg-amber-100 text-xl flex items-center justify-center shrink-0">🐾</span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-display text-base font-black leading-tight">Động vật</span>
+            <span class="block text-xs font-medium opacity-75 truncate mt-0.5">49 bạn động vật &amp; đố vui</span>
+          </span>
+        </button>
+
+        <button
+          id="modeNumbersBtn"
+          type="button"
+          class="tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border transition-colors"
+        >
+          <span class="w-10 h-10 rounded-xl bg-sky-100 text-xl flex items-center justify-center shrink-0">🔢</span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-display text-base font-black leading-tight">Số &amp; Đếm</span>
+            <span class="block text-xs font-medium opacity-75 truncate mt-0.5">Học số 1–20 &amp; tập đếm</span>
+          </span>
+        </button>
+
+        <button
+          id="modeColorsBtn"
+          type="button"
+          class="tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border transition-colors"
+        >
+          <span class="w-10 h-10 rounded-xl bg-rose-100 text-xl flex items-center justify-center shrink-0">🎨</span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-display text-base font-black leading-tight">Màu sắc</span>
+            <span class="block text-xs font-medium opacity-75 truncate mt-0.5">11 màu sắc &amp; đố tìm màu</span>
+          </span>
+        </button>
+
+        <button
+          id="modeStoriesBtn"
+          type="button"
+          class="tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border transition-colors"
+        >
+          <span class="w-10 h-10 rounded-xl bg-emerald-100 text-xl flex items-center justify-center shrink-0">📖</span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-display text-base font-black leading-tight">Truyện tranh</span>
+            <span class="block text-xs font-medium opacity-75 truncate mt-0.5">2 truyện 6 trang · giọng Miền Tây</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Chân Drawer: Cài App -->
+      <div class="px-4 py-4 border-t border-stone-200/70 space-y-2">
+        <button
+          id="installGuideBtn"
+          type="button"
+          aria-label="Ghim ứng dụng ra màn hình chính"
+          class="tap-btn w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200/80 border border-amber-200 text-amber-900 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>📲</span>
+          <span>Cài App ra màn hình chính</span>
+        </button>
+      </div>
+    </aside>
+  </div>
 
   <!-- =========================================================
        NỘI DUNG CHÍNH
@@ -636,6 +894,167 @@
 
         <div id="colorOptionsGrid" class="grid grid-cols-2 gap-3 sm:gap-5 max-w-xl mx-auto">
           <!-- Render bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CHẾ ĐỘ ĐỌC TRUYỆN TRANH CHO BÉ ==================== -->
+    <section id="storiesSection" class="hidden max-w-5xl mx-auto space-y-5">
+
+      <!-- 5A. KỆ TRUYỆN TRANH -->
+      <div id="storyShelfView" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pt-1">
+          <div class="space-y-1">
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-ink tracking-tight" style="text-wrap: balance;">
+              Kệ truyện tranh của bé
+            </h2>
+            <p class="text-sm font-medium text-muted">
+              Chọn chế độ đọc rồi mở một quyển sách để lật trang cùng bé nhé
+            </p>
+          </div>
+
+          <!-- Chọn chế độ đọc: Tự động đọc giọng Miền Tây / Chỉ xem hình & chữ -->
+          <div class="grid grid-cols-2 gap-1 bg-stone-100 p-1 rounded-2xl border border-stone-200/80 shrink-0">
+            <button
+              id="shelfModeAutoBtn"
+              type="button"
+              class="tap-btn min-h-[42px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap"
+            >
+              🎙️ Tự động đọc
+            </button>
+            <button
+              id="shelfModeSilentBtn"
+              type="button"
+              class="tap-btn min-h-[42px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap"
+            >
+              📖 Chỉ hình &amp; chữ
+            </button>
+          </div>
+        </div>
+
+        <p id="shelfModeHint" class="text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50/90 border border-amber-200/70 rounded-2xl px-4 py-2.5">
+          Giọng nữ Miền Tây truyền cảm sẽ tự động kể chuyện và lật từng trang sách cho bé nghe.
+        </p>
+
+        <!-- Lưới 2 quyển truyện tranh bìa cứng -->
+        <div id="storyBooksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- 5B. TRÌNH ĐỌC SÁCH 3D LẬT TRANG -->
+      <div id="storyReaderView" class="hidden space-y-4">
+        <!-- Thanh điều khiển trên đầu sách -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <button
+            id="storyBackBtn"
+            type="button"
+            class="tap-btn min-h-[44px] px-4 py-2 rounded-2xl bg-white border border-stone-200/90 text-ink text-sm font-extrabold flex items-center gap-1.5 shadow-sm cursor-pointer hover:bg-stone-50 whitespace-nowrap"
+          >
+            <span>←</span>
+            <span>Kệ truyện</span>
+          </button>
+
+          <div class="flex items-center gap-2 min-w-0">
+            <h2 id="storyReaderTitle" class="font-display text-base sm:text-lg font-black text-ink truncate">
+              Chú Thỏ Con Chia Cà Rốt
+            </h2>
+            <span aria-hidden="true" class="text-stone-300">·</span>
+            <span id="storyPageCounter" class="text-xs sm:text-sm font-bold text-muted whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+              Trang 1 / 6
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1 bg-stone-100 p-1 rounded-2xl border border-stone-200/80 shrink-0">
+            <button
+              id="readerModeAutoBtn"
+              type="button"
+              class="tap-btn min-h-[38px] px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap"
+            >
+              🎙️ Tự động đọc
+            </button>
+            <button
+              id="readerModeSilentBtn"
+              type="button"
+              class="tap-btn min-h-[38px] px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap"
+            >
+              📖 Hình &amp; chữ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sân khấu sách 3D -->
+        <div class="book-stage">
+          <div id="storyBookShell" class="book-shell overflow-hidden select-none">
+            <!-- Trang hiện tại (Spread 2 trang trên desktop/iPad, dọc gọn trên điện thoại) -->
+            <div id="storyCurrentSpread" class="relative z-10">
+              <!-- Render bằng JS -->
+            </div>
+
+            <!-- Gáy sách giữa (chỉ hiện trên md+) -->
+            <div class="hidden md:block pointer-events-none absolute top-0 bottom-0 left-[58.333%] -translate-x-1/2 w-8 z-20 book-spine-crease"></div>
+
+            <!-- Tờ giấy 3D lật trang động -->
+            <div id="storyFlipLeaf" class="book-flip-leaf hidden">
+              <div id="storyFlipFront" class="book-flip-face"></div>
+              <div id="storyFlipBack" class="book-flip-face book-flip-back"></div>
+              <div class="book-flip-shade"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh tiến trình đọc trang (chỉ hiện ở chế độ Tự động đọc) -->
+        <div id="storyAudioProgressWrap" class="hidden w-full h-1.5 rounded-full bg-stone-200/80 overflow-hidden">
+          <div id="storyAudioProgressBar" class="h-full bg-amber-500 rounded-full transition-[width] duration-150 ease-linear" style="width: 0%;"></div>
+        </div>
+
+        <!-- Thanh điều khiển lật trang dưới cùng (vùng ngón cái) -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <button
+            id="storyPrevBtn"
+            type="button"
+            class="tap-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-2xl bg-white border border-stone-200/90 text-ink text-sm font-extrabold flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+          >
+            <span>⬅️</span>
+            <span>Trang trước</span>
+          </button>
+
+          <!-- Nút giữa: Điều khiển giọng đọc (khi ở Tự động đọc) + Chấm trang -->
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <div id="storyAutoControls" class="flex items-center gap-2">
+              <button
+                id="storyPlayPauseBtn"
+                type="button"
+                class="tap-btn min-h-[48px] px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500/90 text-ink text-sm font-extrabold flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
+              >
+                <span id="storyPlayPauseIcon">⏸️</span>
+                <span id="storyPlayPauseLabel">Tạm dừng</span>
+              </button>
+              <button
+                id="storyReplayBtn"
+                type="button"
+                aria-label="Đọc lại trang này"
+                title="Đọc lại trang này"
+                class="tap-btn min-h-[48px] min-w-[48px] px-3 py-2.5 rounded-2xl bg-white border border-stone-200/90 text-ink text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer hover:bg-amber-50 whitespace-nowrap"
+              >
+                <span>🔊</span>
+                <span class="hidden sm:inline">Đọc lại</span>
+              </button>
+            </div>
+
+            <div id="storyPageDots" class="flex items-center gap-1.5 px-1" role="tablist" aria-label="Chọn trang sách">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+
+          <button
+            id="storyNextBtn"
+            type="button"
+            class="tap-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-white text-sm font-extrabold flex items-center gap-2 shadow-sm cursor-pointer whitespace-nowrap"
+          >
+            <span id="storyNextLabel">Trang sau</span>
+            <span id="storyNextIcon">➡️</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1287,8 +1706,47 @@
         window.speechSynthesis.onvoiceschanged = refreshVoices;
       }
 
+      function playPageTurnSound() {
+        if (!state.soundEnabled) return;
+        try {
+          ensureAudioContext();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const duration = 0.22;
+          const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            last = (last + 0.08 * white) / 1.08;
+            const env = Math.sin((i / bufferSize) * Math.PI);
+            data[i] = last * env * 0.45;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1100, now);
+          filter.frequency.exponentialRampToValueAtTime(2200, now + duration);
+          filter.Q.value = 1.2;
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(now);
+        } catch (err) {}
+      }
+
       const voiceAudio = new Audio();
       voiceAudio.preload = 'auto';
+      const storyAudio = new Audio();
+      storyAudio.preload = 'auto';
+      const storyPreloadAudio = new Audio();
+      storyPreloadAudio.preload = 'auto';
       let speechToken = 0;
 
       function stopSpeech() {
@@ -1296,8 +1754,16 @@
         try {
           voiceAudio.onended = null;
           voiceAudio.onerror = null;
+          voiceAudio.ontimeupdate = null;
           voiceAudio.pause();
           voiceAudio.currentTime = 0;
+        } catch (err) {}
+        try {
+          storyAudio.onended = null;
+          storyAudio.onerror = null;
+          storyAudio.ontimeupdate = null;
+          storyAudio.pause();
+          storyAudio.currentTime = 0;
         } catch (err) {}
         try {
           if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -1523,18 +1989,33 @@
       }
 
       function renderTopModeButtons() {
-        const activeClass = 'tap-btn min-h-[40px] px-1 sm:px-2 py-1.5 rounded-xl text-[11px] sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-0.5 sm:gap-1 whitespace-nowrap bg-white text-ink shadow-sm';
-        const inactiveClass = 'tap-btn min-h-[40px] px-1 sm:px-2 py-1.5 rounded-xl text-[11px] sm:text-sm font-extrabold cursor-pointer flex items-center justify-center gap-0.5 sm:gap-1 whitespace-nowrap text-muted';
+        const activeDrawer =
+          'tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border bg-ink text-white border-ink shadow-sm transition-colors';
+        const inactiveDrawer =
+          'tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border bg-white text-ink border-stone-200/80 hover:bg-amber-50/70 transition-colors';
 
-        els.modeAnimalsBtn.className = state.mode === 'animals' || state.mode === 'quiz' ? activeClass : inactiveClass;
-        els.modeNumbersBtn.className = state.mode === 'numbers' ? activeClass : inactiveClass;
+        els.modeAnimalsBtn.className = state.mode === 'animals' || state.mode === 'quiz' ? activeDrawer : inactiveDrawer;
+        els.modeNumbersBtn.className = state.mode === 'numbers' ? activeDrawer : inactiveDrawer;
+        document.getElementById('modeColorsBtn').className = state.mode === 'colors' ? activeDrawer : inactiveDrawer;
+        const storiesBtn = document.getElementById('modeStoriesBtn');
+        if (storiesBtn) storiesBtn.className = state.mode === 'stories' ? activeDrawer : inactiveDrawer;
+
         const subOn = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm';
         const subOff = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted';
         const inAnimalTab = state.mode === 'animals' || state.mode === 'quiz';
         document.getElementById('animalSubTabs').classList.toggle('hidden', !inAnimalTab);
         document.getElementById('animalSubCardsBtn').className = state.mode === 'animals' ? subOn : subOff;
         els.modeQuizBtn.className = state.mode === 'quiz' ? subOn : subOff;
-        document.getElementById('modeColorsBtn').className = state.mode === 'colors' ? activeClass : inactiveClass;
+
+        const modeTitles = {
+          animals: 'Động vật · 49 bạn',
+          quiz: 'Đố vui con vật',
+          numbers: 'Số & Tập đếm',
+          colors: 'Nhận biết màu sắc',
+          stories: 'Truyện tranh cho bé',
+        };
+        const subEl = document.getElementById('currentModeSubtitle');
+        if (subEl) subEl.textContent = modeTitles[state.mode] || 'Bé Học Vui';
 
         els.soundToggleBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
 
@@ -2224,6 +2705,7 @@
 
       els.installGuideBtn.addEventListener('click', () => {
         playChime('tap');
+        closeNavDrawer();
         els.installModal.classList.remove('hidden');
         els.installModal.classList.add('flex');
       });
@@ -2253,11 +2735,105 @@
       /* ---------------------------------------------------------
          12. GẮN TẤT CẢ SỰ KIỆN TƯƠNG TÁC
          --------------------------------------------------------- */
+      /* Điều khiển Menu trượt bên phải */
+      const drawerOverlay = document.getElementById('navDrawerOverlay');
+      const drawerPanel = document.getElementById('navDrawerPanel');
+      const openDrawerBtn = document.getElementById('openDrawerBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      let drawerOpen = false;
+
+      function openNavDrawer() {
+        drawerOpen = true;
+        drawerOverlay.classList.add('is-open');
+        drawerOverlay.setAttribute('aria-hidden', 'false');
+        openDrawerBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeNavDrawer() {
+        if (!drawerOpen) return;
+        drawerOpen = false;
+        drawerOverlay.classList.remove('is-open');
+        drawerOverlay.setAttribute('aria-hidden', 'true');
+        openDrawerBtn.setAttribute('aria-expanded', 'false');
+        if (!state.modalOpen && !state.numModalOpen && !colorState.modalOpen) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      openDrawerBtn.addEventListener('click', () => {
+        playChime('tap');
+        openNavDrawer();
+      });
+      const leftEdgeDrawerTab = document.getElementById('leftEdgeDrawerTab');
+      if (leftEdgeDrawerTab) {
+        leftEdgeDrawerTab.addEventListener('click', () => {
+          playChime('tap');
+          openNavDrawer();
+        });
+      }
+      closeDrawerBtn.addEventListener('click', () => {
+        playChime('tap');
+        closeNavDrawer();
+      });
+      drawerOverlay.addEventListener('click', (e) => {
+        if (e.target === drawerOverlay) closeNavDrawer();
+      });
+
+      /* Vuốt từ cạnh trái màn hình sang phải để mở Drawer, vuốt sang trái để đóng Drawer */
+      let drawerTouchX = 0;
+      drawerPanel.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length === 1) drawerTouchX = e.touches[0].clientX;
+        },
+        { passive: true }
+      );
+      drawerPanel.addEventListener(
+        'touchend',
+        (e) => {
+          if (e.changedTouches.length === 1 && drawerTouchX - e.changedTouches[0].clientX > 56) {
+            closeNavDrawer();
+          }
+        },
+        { passive: true }
+      );
+      let edgeStartX = -1;
+      let edgeStartY = 0;
+      document.addEventListener(
+        'touchstart',
+        (e) => {
+          if (drawerOpen || state.modalOpen || state.numModalOpen || colorState.modalOpen) return;
+          if (e.touches.length === 1 && e.touches[0].clientX <= 26) {
+            edgeStartX = e.touches[0].clientX;
+            edgeStartY = e.touches[0].clientY;
+          } else {
+            edgeStartX = -1;
+          }
+        },
+        { passive: true }
+      );
+      document.addEventListener(
+        'touchend',
+        (e) => {
+          if (edgeStartX < 0 || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - edgeStartX;
+          const dy = Math.abs(e.changedTouches[0].clientY - edgeStartY);
+          edgeStartX = -1;
+          if (dx > 64 && dx > dy * 1.4) {
+            openNavDrawer();
+          }
+        },
+        { passive: true }
+      );
+
       function setAppMode(newMode) {
+        closeNavDrawer();
         if (state.modalOpen) closeFlashcard();
         if (state.numModalOpen) closeNumberModal();
         if (colorState.modalOpen) closeColorModal();
         clearTimeout(colorState.nextTimer);
+        if (typeof stopStoryAutoPlayback === 'function') stopStoryAutoPlayback();
         stopSpeech();
         state.mode = newMode;
         renderTopModeButtons();
@@ -2266,6 +2842,7 @@
         els.numbersSection.classList.toggle('hidden', newMode !== 'numbers');
         els.quizSection.classList.toggle('hidden', newMode !== 'quiz');
         document.getElementById('colorsSection').classList.toggle('hidden', newMode !== 'colors');
+        document.getElementById('storiesSection').classList.toggle('hidden', newMode !== 'stories');
 
         if (newMode === 'animals') {
           renderExploreGrid();
@@ -2276,6 +2853,8 @@
         } else if (newMode === 'quiz') {
           renderQuizCategoryBar();
           startQuizRound(true);
+        } else if (newMode === 'stories') {
+          if (typeof renderStoryShelf === 'function') renderStoryShelf();
         }
       }
 
@@ -2299,6 +2878,11 @@
         setAppMode('quiz');
       });
 
+      document.getElementById('modeStoriesBtn').addEventListener('click', () => {
+        playChime('tap');
+        setAppMode('stories');
+      });
+
       els.toggleSearchBtn.addEventListener('click', () => {
         playChime('tap');
         state.searchOpen = !state.searchOpen;
@@ -2319,7 +2903,11 @@
         if (state.soundEnabled) {
           playChime('tap');
           showToast('Đã bật giọng đọc');
+          if (state.mode === 'stories' && storyState.isReading && storyState.readMode === 'auto' && !storyState.autoPaused) {
+            narrateCurrentStoryPage();
+          }
         } else {
+          if (typeof stopStoryAutoPlayback === 'function') stopStoryAutoPlayback();
           stopSpeech();
           showToast('Đã tắt giọng đọc');
         }
@@ -2979,8 +3567,693 @@
         if (b) handleColorChoice(b.dataset.colorChoice, b);
       });
 
+      /* ---------------------------------------------------------
+         14. CHẾ ĐỘ ĐỌC TRUYỆN TRANH 3D CHO BÉ (GIỌNG MIỀN TÂY TRUYỀN CẢM)
+         --------------------------------------------------------- */
+      const STORY_AUDIO_VER = 'v2';
+      const STORIES = [
+        {
+          id: 'bunny',
+          title: 'Chú Thỏ Con Chia Cà Rốt',
+          theme: 'Chia sẻ & tình bạn',
+          durationText: '~2 phút',
+          cover: '/src/assets/images/story_bunny_one_1796909970744.jpg',
+          accentBg: 'from-amber-100 to-orange-50',
+          summary: 'Thỏ Con nhổ được củ cà rốt to ơi là to ngoài vườn cỏ rồi rủ Sóc Nâu, Hươu Con ra suối rửa sạch và mở tiệc chia sẻ thật vui.',
+          pages: [
+            {
+              heading: 'Sáng sớm ngoài vườn cỏ',
+              image: '/src/assets/images/story_bunny_one_1796909970744.jpg',
+              alt: 'Thỏ Con quàng khăn xanh tìm thấy củ cà rốt to ngoài bãi cỏ sáng sớm',
+              audioId: 's_bunny_0',
+              text: 'Một buổi sáng nắng ấm, Thỏ Con quàng chiếc khăn xanh đi dạo ngoài bãi cỏ. Bỗng nhiên, Thỏ Con nhìn thấy một chùm lá xanh rì nhô lên khỏi mặt đất. Chạy lại gần xem, hóa ra là một củ cà rốt to ơi là to, màu cam tươi rói! Thỏ Con tròn xoe mắt reo lên: “Ôi chao, củ cà rốt này đẹp quá trời luôn!”',
+            },
+            {
+              heading: 'Kéo cà rốt cùng Thỏ Con',
+              image: '/src/assets/images/story_bunny_pull_1796911243859.jpg',
+              alt: 'Thỏ Con nắm chặt lá xanh kéo mạnh củ cà rốt khổng lồ bật lên khỏi đất',
+              audioId: 's_bunny_1',
+              text: 'Thỏ Con nắm chặt chùm lá xanh, nhổ mãi mà củ cà rốt cứ nằm im re. Thỏ Con hít một hơi thật sâu rồi kéo mạnh: “Hò dô ta… một, hai, ba… bật lên nào!” Củ cà rốt bật phóc ra khỏi đất, làm Thỏ Con té ngồi cái bịch xuống bãi cỏ mà cười khúc khích thích thú.',
+            },
+            {
+              heading: 'Gặp bạn trên đường hoa',
+              image: '/src/assets/images/story_bunny_two_1796909970219.jpg',
+              alt: 'Thỏ Con ôm củ cà rốt gặp Sóc Nâu và Hươu Con trên đường đầy hoa vàng',
+              audioId: 's_bunny_2',
+              text: 'Thỏ Con ôm củ cà rốt bự chảng, nhảy lon ton trên con đường đầy hoa vàng. Đi được một đoạn, Thỏ Con gặp bạn Sóc Nâu đuôi xù và bạn Hươu Con đốm trắng đang đi chơi cùng nhau. Thỏ Con liền mỉm cười vẫy tay gọi: “Sóc Nâu ơi, Hươu Con ơi! Mình mới tìm được củ cà rốt ngon lắm nè, lại ăn chung nha!”',
+            },
+            {
+              heading: 'Rửa cà rốt bên dòng suối mát',
+              image: '/src/assets/images/story_bunny_wash_1796911246807.jpg',
+              alt: 'Thỏ Con, Sóc Nâu và Hươu Con cùng rửa củ cà rốt bên con suối trong veo',
+              audioId: 's_bunny_3',
+              text: 'Ba người bạn cùng mang củ cà rốt ra con suối nhỏ trong veo giữa rừng. Thỏ Con và Sóc Nâu nhẹ tay kỳ cọ từng chút đất cát, còn Hươu Con thì cúi đầu cổ vũ. Nước suối bắn lên mát rượi, chẳng mấy chốc củ cà rốt đã sạch bong, bóng loáng dưới ánh nắng mai.',
+            },
+            {
+              heading: 'Bữa tiệc nhỏ dưới tán hoa',
+              image: '/src/assets/images/story_bunny_three_1796909971034.jpg',
+              alt: 'Thỏ Con, Sóc Nâu và Hươu Con cùng ngồi trên khăn trải cỏ chia nhau cà rốt',
+              audioId: 's_bunny_4',
+              text: 'Cả ba trải chiếc khăn ca rô dưới gốc cây nở đầy hoa trắng. Thỏ Con chia đều những khoanh cà rốt giòn rụm, ngọt lịm cho Sóc Nâu và Hươu Con. Ba bạn vừa nhâm nhi rộp rộp, vừa kể chuyện cười giòn tan, thấy món cà rốt hôm nay sao mà ngon đến lạ!',
+            },
+            {
+              heading: 'Đường về ngập nắng vàng',
+              image: '/src/assets/images/story_bunny_sunset_1796911247195.jpg',
+              alt: 'Ba người bạn nắm tay nhau tung tăng về nhà giữa chiều nắng vàng bay hoa bồ công anh',
+              audioId: 's_bunny_5',
+              isMoral: true,
+              moralLine: 'Chia sẻ món ngon cùng bạn bè, niềm vui sẽ nhân lên gấp đôi đó nghen!',
+              text: 'Nắng chiều ngả vàng dịu nhẹ, những bông bồ công anh bay lơ lửng trong gió. Thỏ Con, Sóc Nâu và Hươu Con nắm tay nhau tung tăng đi về nhà. Bé ơi, khi mình biết chia sẻ món ngon với bạn bè, niềm vui sẽ nhân lên gấp đôi đó nghen! Bé thật là ngoan quá hà!',
+            },
+          ],
+        },
+        {
+          id: 'duck',
+          title: 'Bé Vịt Vàng Tập Bơi',
+          theme: 'Tự tin & dũng cảm',
+          durationText: '~2 phút',
+          cover: '/src/assets/images/story_duck_one_1796909970725.jpg',
+          accentBg: 'from-sky-100 to-teal-50',
+          summary: 'Bên ao sen quê nhà, Bé Vịt Vàng được Mẹ Vịt và các bạn cổ vũ nên đã mạnh dạn xuống nước, tung tăng tập bơi thật giỏi.',
+          pages: [
+            {
+              heading: 'Bên bờ ao sen quê nhà',
+              image: '/src/assets/images/story_duck_one_1796909970725.jpg',
+              alt: 'Bé Vịt Vàng nhúng chân xuống ao sen bên cạnh Mẹ Vịt dịu hiền',
+              audioId: 's_duck_0',
+              text: 'Sáng sớm bên ao sen nở đầy hoa hồng thắm, Mẹ Vịt dẫn Bé Vịt Vàng ra bờ cỏ xanh tập bơi. Vịt Vàng khẽ nhúng một bàn chân nhỏ xíu xuống mặt nước mát lạnh rồi vội rụt lại, có chút ngại ngùng. Bé khe khẽ hỏi mẹ: “Mẹ ơi, xuống nước có sâu không ạ?”',
+            },
+            {
+              heading: 'Mẹ Vịt và các bạn cổ vũ',
+              image: '/src/assets/images/story_duck_encourage_1796911248402.jpg',
+              alt: 'Mẹ Vịt dang cánh gọi con xuống ao sen cùng Ếch Xanh và Chuồn Chuồn Đỏ cổ vũ',
+              audioId: 's_duck_1',
+              text: 'Mẹ Vịt cười hiền, nhẹ nhàng bơi xuống trước làm mẫu rồi dang đôi cánh trắng gọi con: “Không sao đâu con ơi, nước mát lắm, có mẹ ở ngay bên cạnh nè!” Trên lá sen xanh, bạn Ếch Xanh gật gù cười tươi, còn chị Chuồn Chuồn Đỏ thì bay vù qua vẫy cánh cổ vũ Vịt Vàng.',
+            },
+            {
+              heading: 'Lần đầu nổi trên mặt nước',
+              image: '/src/assets/images/story_duck_two_1796909975694.jpg',
+              alt: 'Bé Vịt Vàng nổi trên mặt nước xanh cùng Ếch Xanh và Rùa Con cổ vũ',
+              audioId: 's_duck_2',
+              text: 'Nghe lời mẹ, Vịt Vàng hít một hơi thật sâu, khép nhẹ đôi cánh rồi thả mình xuống làn nước trong veo. Ồ, kỳ diệu quá! Thì ra mình nổi bồng bềnh lên được rồi nè! Bạn Ếch Xanh vỗ tay reo hò, còn bạn Rùa Con thì bơi lại khen: “Vịt Vàng giỏi quá trời luôn!”',
+            },
+            {
+              heading: 'Tung tăng đuổi theo cá nhỏ',
+              image: '/src/assets/images/story_duck_splash_1796911249744.jpg',
+              alt: 'Bé Vịt Vàng đạp chân bắn bọt nước lấp lánh và ngắm chú cá nhỏ màu cam dưới ao',
+              audioId: 's_duck_3',
+              text: 'Hết sợ rồi, Vịt Vàng hào hứng đạp hai chân nhỏ lạch bạch, tạo nên bao nhiêu là vòng sóng lăn tăn. Những giọt nước trong vắt bắn lên lấp lánh dưới nắng mai. Phía dưới làn nước, một chú cá nhỏ màu cam khẽ ngoe nguẩy đuôi bơi ngang, làm Vịt Vàng thích chí cười rộn rã.',
+            },
+            {
+              heading: 'Vui đùa cùng bạn dưới nắng chiều',
+              image: '/src/assets/images/story_duck_three_1796909972827.jpg',
+              alt: 'Bé Vịt Vàng bơi vui vẻ cùng Mẹ Vịt, Ếch Xanh và Rùa Con dưới nắng chiều vàng óng',
+              audioId: 's_duck_4',
+              text: 'Chẳng mấy chốc, Vịt Vàng đã bơi thật êm và vững vàng bên cạnh Mẹ Vịt, bạn Ếch Xanh và bạn Rùa Con. Ánh nắng chiều vàng óng trải dài trên mặt ao sen, mấy chú chuồn chuồn bay lượn vui vẻ khắp nơi. Vịt Vàng cười tít mắt vì hôm nay mình đã tự biết bơi rồi!',
+            },
+            {
+              heading: 'Nép vào cánh mẹ lúc hoàng hôn',
+              image: '/src/assets/images/story_duck_hug_1796911245061.jpg',
+              alt: 'Bé Vịt Vàng rúc đầu vào đôi cánh trắng ấm áp của Mẹ Vịt giữa hoàng hôn có đom đóm',
+              audioId: 's_duck_5',
+              isMoral: true,
+              moralLine: 'Mạnh dạn thử từng chút một, bé nhất định sẽ làm được thôi nha!',
+              text: 'Hoàng hôn buông xuống dịu êm, vài chú đom đóm nhỏ bắt đầu lấp lánh quanh khóm sen. Bé Vịt Vàng bơi lại rúc đầu thật êm vào đôi cánh trắng ấm áp của Mẹ Vịt. Bé ơi, việc gì mới ban đầu cũng hơi bỡ ngỡ, nhưng chỉ cần mạnh dạn thử từng chút một, bé nhất định sẽ làm được thôi nha!',
+            },
+          ],
+        },
+      ];
+
+      const storyEls = {
+        shelfView: document.getElementById('storyShelfView'),
+        readerView: document.getElementById('storyReaderView'),
+        booksGrid: document.getElementById('storyBooksGrid'),
+        shelfModeAutoBtn: document.getElementById('shelfModeAutoBtn'),
+        shelfModeSilentBtn: document.getElementById('shelfModeSilentBtn'),
+        shelfModeHint: document.getElementById('shelfModeHint'),
+        readerModeAutoBtn: document.getElementById('readerModeAutoBtn'),
+        readerModeSilentBtn: document.getElementById('readerModeSilentBtn'),
+        backBtn: document.getElementById('storyBackBtn'),
+        readerTitle: document.getElementById('storyReaderTitle'),
+        pageCounter: document.getElementById('storyPageCounter'),
+        bookShell: document.getElementById('storyBookShell'),
+        currentSpread: document.getElementById('storyCurrentSpread'),
+        flipLeaf: document.getElementById('storyFlipLeaf'),
+        flipFront: document.getElementById('storyFlipFront'),
+        flipBack: document.getElementById('storyFlipBack'),
+        progressWrap: document.getElementById('storyAudioProgressWrap'),
+        progressBar: document.getElementById('storyAudioProgressBar'),
+        prevBtn: document.getElementById('storyPrevBtn'),
+        nextBtn: document.getElementById('storyNextBtn'),
+        nextLabel: document.getElementById('storyNextLabel'),
+        nextIcon: document.getElementById('storyNextIcon'),
+        autoControls: document.getElementById('storyAutoControls'),
+        playPauseBtn: document.getElementById('storyPlayPauseBtn'),
+        playPauseIcon: document.getElementById('storyPlayPauseIcon'),
+        playPauseLabel: document.getElementById('storyPlayPauseLabel'),
+        replayBtn: document.getElementById('storyReplayBtn'),
+        pageDots: document.getElementById('storyPageDots'),
+      };
+
+      const storyState = {
+        readMode: 'auto', // 'auto' (Tự động đọc Miền Tây & tự lật trang) | 'silent' (Chỉ hình & chữ)
+        activeStory: null,
+        pageIndex: 0,
+        isReading: false,
+        isFlipping: false,
+        autoPaused: false,
+        isSpeaking: false,
+        turningSoon: false,
+        autoNextTimer: null,
+        flipTimer: null,
+        narrateToken: 0,
+      };
+
+      function stopStoryAutoPlayback(keepFlipTimer = false) {
+        storyState.narrateToken += 1;
+        storyState.isSpeaking = false;
+        storyState.turningSoon = false;
+        clearTimeout(storyState.autoNextTimer);
+        if (!keepFlipTimer) {
+          clearTimeout(storyState.flipTimer);
+          storyState.isFlipping = false;
+        }
+        stopSpeech();
+        if (storyEls.progressBar) storyEls.progressBar.style.width = '0%';
+        updateStorySpeakingUI();
+      }
+
+      function preloadNextStoryPageAudio(story, currentIdx) {
+        if (!story || currentIdx + 1 >= story.pages.length) return;
+        const nextPage = story.pages[currentIdx + 1];
+        if (!nextPage || !nextPage.audioId) return;
+        try {
+          storyPreloadAudio.src = `./audio/${nextPage.audioId}.mp3?v=${STORY_AUDIO_VER}`;
+          storyPreloadAudio.load();
+        } catch (err) {}
+      }
+
+      function renderStoryModeToggles() {
+        const isAuto = storyState.readMode === 'auto';
+        const on = 'tap-btn min-h-[42px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap bg-white text-ink shadow-sm';
+        const off = 'tap-btn min-h-[42px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap text-muted';
+        const rOn = 'tap-btn min-h-[38px] px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap bg-white text-ink shadow-sm';
+        const rOff = 'tap-btn min-h-[38px] px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap text-muted';
+
+        storyEls.shelfModeAutoBtn.className = isAuto ? on : off;
+        storyEls.shelfModeSilentBtn.className = isAuto ? off : on;
+        storyEls.readerModeAutoBtn.className = isAuto ? rOn : rOff;
+        storyEls.readerModeSilentBtn.className = isAuto ? rOff : rOn;
+
+        storyEls.shelfModeHint.textContent = isAuto
+          ? 'Giọng nữ Miền Tây truyền cảm sẽ tự động kể hết từng trang rồi tự lật sang trang kế tiếp cho bé.'
+          : 'Chế độ yên tĩnh chỉ hiển thị tranh minh họa và chữ rõ nét để ba mẹ tự kể hoặc bé tự lật sách.';
+
+        storyEls.autoControls.classList.toggle('hidden', !isAuto);
+        storyEls.progressWrap.classList.toggle('hidden', !isAuto);
+      }
+
+      function setStoryReadMode(newMode) {
+        const changed = storyState.readMode !== newMode;
+        storyState.readMode = newMode;
+        storyState.autoPaused = false;
+        renderStoryModeToggles();
+        if (storyState.isReading && storyState.activeStory) {
+          if (newMode === 'auto') {
+            if (!state.soundEnabled) {
+              state.soundEnabled = true;
+              renderTopModeButtons();
+            }
+            if (changed || !storyState.isSpeaking) {
+              renderStorySpreadHtml(storyEls.currentSpread, storyState.activeStory, storyState.pageIndex);
+              narrateCurrentStoryPage();
+            }
+          } else {
+            stopStoryAutoPlayback();
+            renderStorySpreadHtml(storyEls.currentSpread, storyState.activeStory, storyState.pageIndex);
+          }
+        }
+      }
+
+      function updateStorySpeakingUI() {
+        if (!storyEls.playPauseIcon || !storyEls.playPauseLabel) return;
+        if (storyState.autoPaused) {
+          storyEls.playPauseIcon.textContent = '▶️';
+          storyEls.playPauseLabel.textContent = 'Tiếp tục đọc';
+        } else {
+          storyEls.playPauseIcon.textContent = '⏸️';
+          storyEls.playPauseLabel.textContent = 'Tạm dừng';
+        }
+        const waveEl = storyEls.currentSpread.querySelector('[data-story-wave]');
+        const waveLabel = storyEls.currentSpread.querySelector('[data-story-wave-label]');
+        if (waveEl) {
+          const show = storyState.readMode === 'auto' && (storyState.isSpeaking || storyState.turningSoon);
+          waveEl.classList.toggle('hidden', !show);
+        }
+        if (waveLabel) {
+          waveLabel.textContent = storyState.turningSoon ? 'Lật trang tiếp...' : 'Đang kể...';
+        }
+      }
+
+      function renderStoryShelf() {
+        storyState.isReading = false;
+        stopStoryAutoPlayback();
+        storyEls.shelfView.classList.remove('hidden');
+        storyEls.readerView.classList.add('hidden');
+        renderStoryModeToggles();
+
+        storyEls.booksGrid.innerHTML = STORIES.map(
+          (story) => `
+            <button
+              type="button"
+              data-open-story="${story.id}"
+              class="montessori-card tap-btn group relative rounded-[26px] overflow-hidden text-left flex flex-col cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-300"
+            >
+              <!-- Minh họa bìa sách với gáy sách bên trái -->
+              <div class="relative w-full aspect-[4/3] bg-gradient-to-br ${story.accentBg} overflow-hidden">
+                <img
+                  src="${story.cover}"
+                  alt="${story.title}"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-5 book-card-spine"></div>
+              </div>
+
+              <!-- Thông tin sách tối giản không dùng pill -->
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 bg-white">
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-2 text-xs font-semibold text-muted">
+                    <span>${story.pages.length} trang</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${story.theme}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${story.durationText}</span>
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl font-black text-ink leading-snug">
+                    ${story.title}
+                  </h3>
+                  <p class="text-sm font-medium text-muted leading-relaxed">
+                    ${story.summary}
+                  </p>
+                </div>
+
+                <div class="pt-1 flex items-center justify-between text-sm font-extrabold text-amber-800">
+                  <span>Mở sách đọc ngay</span>
+                  <span class="transition-transform group-hover:translate-x-1">→</span>
+                </div>
+              </div>
+            </button>
+          `
+        ).join('');
+      }
+
+      function buildStorySpreadMarkup(story, pageIdx) {
+        const page = story.pages[pageIdx];
+        const isAuto = storyState.readMode === 'auto';
+        const otherStory = STORIES.find((s) => s.id !== story.id);
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-12 items-stretch min-h-[420px] md:min-h-[460px]">
+            <!-- Trang trái: Tranh minh họa màu nước toàn khung -->
+            <div class="md:col-span-7 relative bg-[#F8F3E8] p-3 sm:p-4 md:p-5 flex items-center justify-center">
+              <div class="relative w-full aspect-[4/3] rounded-[20px] overflow-hidden bg-gradient-to-br ${story.accentBg} shadow-sm border border-stone-200/70">
+                <img
+                  src="${page.image}"
+                  alt="${page.alt}"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Vùng chạm mép trái để lật lại trang trước -->
+              ${
+                pageIdx > 0
+                  ? '<div data-book-edge="prev" title="Trang trước" class="hidden md:block absolute inset-y-0 left-0 w-16 cursor-pointer z-10"></div>'
+                  : ''
+              }
+            </div>
+
+            <!-- Trang phải: Giấy truyện ấm + chữ lớn dễ đọc cho bé -->
+            <div class="md:col-span-5 relative bg-[#FFFDF8] px-5 py-5 sm:px-7 sm:py-6 md:py-8 flex flex-col justify-between gap-4 border-t md:border-t-0 md:border-l border-stone-200/60">
+              <div class="space-y-3 sm:space-y-4">
+                <div class="flex items-center justify-between gap-2 text-xs font-bold text-muted">
+                  <span>Trang ${pageIdx + 1} / ${story.pages.length}</span>
+                  <span data-story-wave class="${isAuto && (storyState.isSpeaking || storyState.turningSoon) ? '' : 'hidden'} inline-flex items-center gap-1 text-amber-600">
+                    <span class="story-wave-bar" style="animation-delay:0ms"></span>
+                    <span class="story-wave-bar" style="animation-delay:160ms"></span>
+                    <span class="story-wave-bar" style="animation-delay:320ms"></span>
+                    <span data-story-wave-label class="ml-1 font-extrabold">${storyState.turningSoon ? 'Lật trang tiếp...' : 'Đang kể...'}</span>
+                  </span>
+                </div>
+
+                <h3 class="font-display text-xl sm:text-2xl font-black text-ink leading-snug" style="text-wrap: balance;">
+                  ${page.heading}
+                </h3>
+
+                <p class="font-display text-base sm:text-lg md:text-[19px] font-bold text-stone-700 leading-[1.72]">
+                  ${page.text}
+                </p>
+
+                ${
+                  page.isMoral
+                    ? `
+                      <div class="mt-3 p-4 rounded-2xl bg-amber-50/90 border border-amber-200/80 space-y-2">
+                        <p class="text-xs font-extrabold text-amber-900">Ghi nhớ nhỏ cho bé</p>
+                        <p class="font-display text-sm sm:text-base font-black text-ink leading-snug">${page.moralLine}</p>
+                        ${
+                          otherStory
+                            ? `<button type="button" data-switch-story="${otherStory.id}" class="tap-btn mt-1 min-h-[42px] px-4 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs sm:text-sm font-extrabold cursor-pointer hover:bg-amber-100/70">📖 Đọc tiếp: ${otherStory.title}</button>`
+                            : ''
+                        }
+                      </div>
+                    `
+                    : ''
+                }
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-semibold text-stone-400 pt-2 border-t border-stone-200/60">
+                <span>${story.title}</span>
+                <span>${pageIdx < story.pages.length - 1 ? 'Vuốt hoặc bấm để lật trang →' : 'Hết truyện ⭐'}</span>
+              </div>
+
+              <!-- Vùng chạm mép phải để lật trang tiếp -->
+              ${
+                pageIdx < story.pages.length - 1
+                  ? '<div data-book-edge="next" title="Trang sau" class="hidden md:block absolute inset-y-0 right-0 w-16 cursor-pointer z-10"></div>'
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStorySpreadHtml(container, story, pageIdx) {
+        container.innerHTML = buildStorySpreadMarkup(story, pageIdx);
+      }
+
+      function updateStoryNavBar() {
+        const story = storyState.activeStory;
+        if (!story) return;
+        const total = story.pages.length;
+        const idx = storyState.pageIndex;
+
+        storyEls.readerTitle.textContent = story.title;
+        storyEls.pageCounter.textContent = `Trang ${idx + 1} / ${total}`;
+        storyEls.prevBtn.disabled = idx <= 0;
+
+        if (idx >= total - 1) {
+          storyEls.nextLabel.textContent = 'Đọc lại';
+          storyEls.nextIcon.textContent = '🔄';
+        } else {
+          storyEls.nextLabel.textContent = 'Trang sau';
+          storyEls.nextIcon.textContent = '➡️';
+        }
+
+        storyEls.pageDots.innerHTML = story.pages
+          .map(
+            (_, i) => `
+              <button
+                type="button"
+                data-story-dot="${i}"
+                role="tab"
+                aria-selected="${i === idx ? 'true' : 'false'}"
+                aria-label="Trang ${i + 1}"
+                class="tap-btn min-w-[30px] min-h-[30px] flex items-center justify-center cursor-pointer"
+              >
+                <span class="block rounded-full transition-all ${
+                  i === idx ? 'w-6 h-2.5 bg-ink' : 'w-2.5 h-2.5 bg-stone-300 hover:bg-stone-400'
+                }"></span>
+              </button>
+            `
+          )
+          .join('');
+      }
+
+      function narrateCurrentStoryPage() {
+        const story = storyState.activeStory;
+        if (!story || !storyState.isReading || storyState.readMode !== 'auto' || storyState.autoPaused) {
+          return;
+        }
+        if (!state.soundEnabled) {
+          storyState.isSpeaking = false;
+          storyState.turningSoon = false;
+          updateStorySpeakingUI();
+          return;
+        }
+
+        stopStoryAutoPlayback(true);
+        const myToken = storyState.narrateToken;
+        const currentPageIdx = storyState.pageIndex;
+        const page = story.pages[currentPageIdx];
+        if (!page) return;
+
+        storyState.isSpeaking = true;
+        storyState.turningSoon = false;
+        updateStorySpeakingUI();
+        preloadNextStoryPageAudio(story, currentPageIdx);
+
+        let pageCompleted = false;
+        const handleFinished = () => {
+          if (pageCompleted || myToken !== storyState.narrateToken) return;
+          pageCompleted = true;
+          storyState.isSpeaking = false;
+          if (storyEls.progressBar) storyEls.progressBar.style.width = '100%';
+
+          if (currentPageIdx < story.pages.length - 1) {
+            storyState.turningSoon = true;
+            updateStorySpeakingUI();
+            storyState.autoNextTimer = setTimeout(() => {
+              if (
+                myToken === storyState.narrateToken &&
+                storyState.isReading &&
+                storyState.readMode === 'auto' &&
+                !storyState.autoPaused &&
+                storyState.pageIndex === currentPageIdx
+              ) {
+                storyState.turningSoon = false;
+                storyState.isFlipping = false;
+                turnStoryPage(1);
+              }
+            }, 900);
+          } else {
+            storyState.turningSoon = false;
+            updateStorySpeakingUI();
+            const rect = storyEls.bookShell.getBoundingClientRect();
+            burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 3, 18);
+            playChime('success');
+          }
+        };
+
+        const handlePlayBlocked = (err) => {
+          if (myToken !== storyState.narrateToken) return;
+          if (err && err.name === 'AbortError') return;
+          storyState.isSpeaking = false;
+          storyState.turningSoon = false;
+          storyState.autoPaused = true;
+          updateStorySpeakingUI();
+          showToast('Chạm "Tiếp tục đọc" để nghe giọng kể chuyện nhé!');
+        };
+
+        storyAudio.onended = handleFinished;
+        storyAudio.onerror = handlePlayBlocked;
+        storyAudio.ontimeupdate = () => {
+          if (myToken !== storyState.narrateToken || pageCompleted) return;
+          if (storyAudio.duration && isFinite(storyAudio.duration) && storyAudio.duration > 0.5) {
+            const pct = Math.min(100, (storyAudio.currentTime / storyAudio.duration) * 100);
+            if (storyEls.progressBar) storyEls.progressBar.style.width = `${pct.toFixed(1)}%`;
+            if (storyAudio.currentTime >= storyAudio.duration - 0.08) {
+              handleFinished();
+            }
+          }
+        };
+
+        storyAudio.src = `./audio/${page.audioId}.mp3?v=${STORY_AUDIO_VER}`;
+        storyAudio.currentTime = 0;
+        const p = storyAudio.play();
+        if (p && typeof p.catch === 'function') p.catch(handlePlayBlocked);
+      }
+
+      function openStoryBook(storyId) {
+        const story = STORIES.find((s) => s.id === storyId);
+        if (!story) return;
+        stopStoryAutoPlayback();
+        storyState.activeStory = story;
+        storyState.pageIndex = 0;
+        storyState.isReading = true;
+        storyState.isFlipping = false;
+        storyState.autoPaused = false;
+        storyState.turningSoon = false;
+
+        storyEls.shelfView.classList.add('hidden');
+        storyEls.readerView.classList.remove('hidden');
+        renderStoryModeToggles();
+        renderStorySpreadHtml(storyEls.currentSpread, story, 0);
+        updateStoryNavBar();
+        playPageTurnSound();
+
+        if (storyState.readMode === 'auto') {
+          if (!state.soundEnabled) {
+            state.soundEnabled = true;
+            renderTopModeButtons();
+          }
+          narrateCurrentStoryPage();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function turnStoryPage(delta, targetIdxOverride = null) {
+        const story = storyState.activeStory;
+        if (!story || !storyState.isReading || storyState.isFlipping) return;
+
+        const prevIdx = storyState.pageIndex;
+        let nextIdx = targetIdxOverride !== null ? targetIdxOverride : prevIdx + delta;
+        if (nextIdx === prevIdx) return;
+        if (nextIdx >= story.pages.length) {
+          nextIdx = 0; // Đọc lại từ đầu
+        } else if (nextIdx < 0) {
+          return;
+        }
+
+        const goingForward = targetIdxOverride !== null ? nextIdx > prevIdx : delta > 0;
+        stopStoryAutoPlayback();
+        storyState.isFlipping = true;
+        storyState.pageIndex = nextIdx;
+        playPageTurnSound();
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) {
+          renderStorySpreadHtml(storyEls.currentSpread, story, nextIdx);
+          updateStoryNavBar();
+          storyState.isFlipping = false;
+          if (storyState.readMode === 'auto' && !storyState.autoPaused) narrateCurrentStoryPage();
+          return;
+        }
+
+        // Chuẩn bị tờ giấy lật 3D
+        storyEls.flipLeaf.classList.remove('hidden', 'flip-forward', 'flip-backward');
+        if (goingForward) {
+          renderStorySpreadHtml(storyEls.flipFront, story, prevIdx);
+          storyEls.flipBack.innerHTML =
+            '<div class="w-full h-full flex items-center justify-center opacity-25 text-5xl">📖</div>';
+          renderStorySpreadHtml(storyEls.currentSpread, story, nextIdx);
+          void storyEls.flipLeaf.offsetWidth;
+          storyEls.flipLeaf.classList.add('flip-forward');
+        } else {
+          renderStorySpreadHtml(storyEls.flipFront, story, nextIdx);
+          storyEls.flipBack.innerHTML =
+            '<div class="w-full h-full flex items-center justify-center opacity-25 text-5xl">📖</div>';
+          void storyEls.flipLeaf.offsetWidth;
+          storyEls.flipLeaf.classList.add('flip-backward');
+        }
+
+        updateStoryNavBar();
+
+        storyState.flipTimer = setTimeout(() => {
+          if (!goingForward) {
+            renderStorySpreadHtml(storyEls.currentSpread, story, nextIdx);
+          }
+          storyEls.flipLeaf.classList.add('hidden');
+          storyEls.flipLeaf.classList.remove('flip-forward', 'flip-backward');
+          storyState.isFlipping = false;
+          if (storyState.readMode === 'auto' && !storyState.autoPaused) {
+            narrateCurrentStoryPage();
+          }
+        }, 720);
+      }
+
+      /* Gắn sự kiện Truyện tranh */
+      storyEls.shelfModeAutoBtn.addEventListener('click', () => {
+        playChime('tap');
+        setStoryReadMode('auto');
+      });
+      storyEls.shelfModeSilentBtn.addEventListener('click', () => {
+        playChime('tap');
+        setStoryReadMode('silent');
+      });
+      storyEls.readerModeAutoBtn.addEventListener('click', () => {
+        playChime('tap');
+        setStoryReadMode('auto');
+      });
+      storyEls.readerModeSilentBtn.addEventListener('click', () => {
+        playChime('tap');
+        setStoryReadMode('silent');
+      });
+
+      storyEls.booksGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('button[data-open-story]');
+        if (card) openStoryBook(card.dataset.openStory);
+      });
+
+      storyEls.backBtn.addEventListener('click', () => {
+        playChime('tap');
+        renderStoryShelf();
+      });
+
+      storyEls.prevBtn.addEventListener('click', () => turnStoryPage(-1));
+      storyEls.nextBtn.addEventListener('click', () => {
+        const story = storyState.activeStory;
+        if (!story) return;
+        if (storyState.pageIndex >= story.pages.length - 1) {
+          storyState.autoPaused = false;
+          turnStoryPage(-1, 0);
+        } else {
+          turnStoryPage(1);
+        }
+      });
+
+      storyEls.playPauseBtn.addEventListener('click', () => {
+        playChime('tap');
+        if (storyState.autoPaused) {
+          storyState.autoPaused = false;
+          narrateCurrentStoryPage();
+        } else {
+          storyState.autoPaused = true;
+          stopStoryAutoPlayback();
+        }
+        updateStorySpeakingUI();
+      });
+
+      storyEls.replayBtn.addEventListener('click', () => {
+        storyState.autoPaused = false;
+        if (!state.soundEnabled) {
+          state.soundEnabled = true;
+          renderTopModeButtons();
+        }
+        narrateCurrentStoryPage();
+      });
+
+      storyEls.pageDots.addEventListener('click', (e) => {
+        const dot = e.target.closest('button[data-story-dot]');
+        if (!dot) return;
+        const target = Number(dot.dataset.storyDot);
+        turnStoryPage(target > storyState.pageIndex ? 1 : -1, target);
+      });
+
+      storyEls.currentSpread.addEventListener('click', (e) => {
+        const switchBtn = e.target.closest('button[data-switch-story]');
+        if (switchBtn) {
+          openStoryBook(switchBtn.dataset.switchStory);
+          return;
+        }
+        const edge = e.target.closest('[data-book-edge]');
+        if (edge) {
+          turnStoryPage(edge.dataset.bookEdge === 'next' ? 1 : -1);
+        }
+      });
+
+      attachSwipe(
+        storyEls.bookShell,
+        () => state.mode === 'stories' && storyState.isReading,
+        (delta) => turnStoryPage(delta)
+      );
+
       /* Phím tắt bàn phím */
       document.addEventListener('keydown', (e) => {
+        if (drawerOpen) {
+          if (e.key === 'Escape') closeNavDrawer();
+          return;
+        }
         if (state.modalOpen) {
           if (e.key === 'Escape') closeFlashcard();
           if (e.key === 'ArrowRight') navigateModal(1);
@@ -2993,6 +4266,10 @@
           if (e.key === 'Escape') closeColorModal();
           if (e.key === 'ArrowRight') navigateColorModal(1);
           if (e.key === 'ArrowLeft') navigateColorModal(-1);
+        } else if (state.mode === 'stories' && storyState.isReading) {
+          if (e.key === 'Escape') renderStoryShelf();
+          if (e.key === 'ArrowRight') turnStoryPage(1);
+          if (e.key === 'ArrowLeft') turnStoryPage(-1);
         }
       });
 

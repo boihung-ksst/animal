@@ -1,0 +1,8 @@
+{
+  "name": "Thế Giới Động Vật & Học Đếm Cho Bé",
+  "description": "Thẻ học động vật, làm quen chữ số và tập đếm cho bé trên điện thoại và iPad",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
