@@ -941,41 +941,43 @@
       <!-- 5B. TRÌNH ĐỌC SÁCH 3D LẬT TRANG -->
       <div id="storyReaderView" class="hidden space-y-4">
         <!-- Thanh điều khiển trên đầu sách -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <button
-            id="storyBackBtn"
-            type="button"
-            class="tap-btn min-h-[44px] px-4 py-2 rounded-2xl bg-white border border-stone-200/90 text-ink text-sm font-extrabold flex items-center gap-1.5 shadow-sm cursor-pointer hover:bg-stone-50 whitespace-nowrap"
-          >
-            <span>←</span>
-            <span>Kệ truyện</span>
-          </button>
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 md:contents">
+            <button
+              id="storyBackBtn"
+              type="button"
+              class="tap-btn min-h-[42px] px-3 sm:px-4 py-2 rounded-2xl bg-white border border-stone-200/90 text-ink text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-sm cursor-pointer hover:bg-stone-50 whitespace-nowrap shrink-0 md:order-1"
+            >
+              <span>←</span>
+              <span>Kệ truyện</span>
+            </button>
 
-          <div class="flex items-center gap-2 min-w-0">
+            <div class="grid grid-cols-2 gap-1 bg-stone-100 p-1 rounded-2xl border border-stone-200/80 shrink-0 md:order-3">
+              <button
+                id="readerModeAutoBtn"
+                type="button"
+                class="tap-btn min-h-[36px] px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              >
+                🎙️ Tự động đọc
+              </button>
+              <button
+                id="readerModeSilentBtn"
+                type="button"
+                class="tap-btn min-h-[36px] px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              >
+                📖 Hình &amp; chữ
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 min-w-0 md:order-2">
             <h2 id="storyReaderTitle" class="font-display text-base sm:text-lg font-black text-ink truncate">
               Chú Thỏ Con Chia Cà Rốt
             </h2>
-            <span aria-hidden="true" class="text-stone-300">·</span>
-            <span id="storyPageCounter" class="text-xs sm:text-sm font-bold text-muted whitespace-nowrap" style="font-variant-numeric: tabular-nums;">
+            <span aria-hidden="true" class="text-stone-300 shrink-0">·</span>
+            <span id="storyPageCounter" class="text-xs sm:text-sm font-bold text-muted whitespace-nowrap shrink-0" style="font-variant-numeric: tabular-nums;">
               Trang 1 / 6
             </span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-1 bg-stone-100 p-1 rounded-2xl border border-stone-200/80 shrink-0">
-            <button
-              id="readerModeAutoBtn"
-              type="button"
-              class="tap-btn min-h-[38px] px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap"
-            >
-              🎙️ Tự động đọc
-            </button>
-            <button
-              id="readerModeSilentBtn"
-              type="button"
-              class="tap-btn min-h-[38px] px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap"
-            >
-              📖 Hình &amp; chữ
-            </button>
           </div>
         </div>
 
@@ -1004,24 +1006,29 @@
           <div id="storyAudioProgressBar" class="h-full bg-amber-500 rounded-full transition-[width] duration-150 ease-linear" style="width: 0%;"></div>
         </div>
 
-        <!-- Thanh điều khiển lật trang dưới cùng (vùng ngón cái) -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-          <button
-            id="storyPrevBtn"
-            type="button"
-            class="tap-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-2xl bg-white border border-stone-200/90 text-ink text-sm font-extrabold flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
-          >
-            <span>⬅️</span>
-            <span>Trang trước</span>
-          </button>
+        <!-- Thanh điều khiển lật trang dưới cùng (gọn đẹp, không bị xuống dòng lệch trên điện thoại) -->
+        <div class="space-y-2.5 pt-1">
+          <!-- Chấm chọn trang căn giữa -->
+          <div id="storyPageDots" class="flex items-center justify-center gap-1.5" role="tablist" aria-label="Chọn trang sách">
+            <!-- Render bằng JS -->
+          </div>
 
-          <!-- Nút giữa: Điều khiển giọng đọc (khi ở Tự động đọc) + Chấm trang -->
-          <div class="flex items-center gap-2 flex-wrap justify-center">
-            <div id="storyAutoControls" class="flex items-center gap-2">
+          <!-- Hàng nút: Trên điện thoại 2 nút lật trang nằm đều 1 hàng, nút đọc nằm gọn hàng dưới; trên iPad/máy tính nằm 1 hàng ngang -->
+          <div class="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2.5">
+            <button
+              id="storyPrevBtn"
+              type="button"
+              class="order-1 tap-btn min-h-[48px] w-full sm:w-auto px-3.5 sm:px-5 py-2.5 rounded-2xl bg-white border border-stone-200/90 text-ink text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+            >
+              <span>⬅️</span>
+              <span>Trang trước</span>
+            </button>
+
+            <div id="storyAutoControls" class="col-span-2 order-3 sm:order-2 flex items-center justify-center gap-2">
               <button
                 id="storyPlayPauseBtn"
                 type="button"
-                class="tap-btn min-h-[48px] px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500/90 text-ink text-sm font-extrabold flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
+                class="tap-btn min-h-[46px] flex-1 sm:flex-none px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500/90 text-ink text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
               >
                 <span id="storyPlayPauseIcon">⏸️</span>
                 <span id="storyPlayPauseLabel">Tạm dừng</span>
@@ -1031,26 +1038,22 @@
                 type="button"
                 aria-label="Đọc lại trang này"
                 title="Đọc lại trang này"
-                class="tap-btn min-h-[48px] min-w-[48px] px-3 py-2.5 rounded-2xl bg-white border border-stone-200/90 text-ink text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer hover:bg-amber-50 whitespace-nowrap"
+                class="tap-btn min-h-[46px] px-4 py-2.5 rounded-2xl bg-white border border-stone-200/90 text-ink text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer hover:bg-amber-50 whitespace-nowrap shrink-0"
               >
                 <span>🔊</span>
-                <span class="hidden sm:inline">Đọc lại</span>
+                <span>Đọc lại</span>
               </button>
             </div>
 
-            <div id="storyPageDots" class="flex items-center gap-1.5 px-1" role="tablist" aria-label="Chọn trang sách">
-              <!-- Render bằng JS -->
-            </div>
+            <button
+              id="storyNextBtn"
+              type="button"
+              class="order-2 sm:order-3 tap-btn min-h-[48px] w-full sm:w-auto px-3.5 sm:px-5 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-white text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm cursor-pointer whitespace-nowrap"
+            >
+              <span id="storyNextLabel">Trang sau</span>
+              <span id="storyNextIcon">➡️</span>
+            </button>
           </div>
-
-          <button
-            id="storyNextBtn"
-            type="button"
-            class="tap-btn min-h-[48px] px-4 sm:px-5 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-white text-sm font-extrabold flex items-center gap-2 shadow-sm cursor-pointer whitespace-nowrap"
-          >
-            <span id="storyNextLabel">Trang sau</span>
-            <span id="storyNextIcon">➡️</span>
-          </button>
         </div>
       </div>
     </section>
@@ -3573,48 +3576,48 @@
           title: 'Chú Thỏ Con Chia Cà Rốt',
           theme: 'Chia sẻ & tình bạn',
           durationText: '~2 phút',
-          cover: '/src/assets/images/story_bunny_one_1796909970744.jpg',
+          cover: './src/assets/images/story_bunny_one_1796909970744.jpg',
           accentBg: 'from-amber-100 to-orange-50',
           summary: 'Thỏ Con nhổ được củ cà rốt to ơi là to ngoài vườn cỏ rồi rủ Sóc Nâu, Hươu Con ra suối rửa sạch và mở tiệc chia sẻ thật vui.',
           pages: [
             {
               heading: 'Sáng sớm ngoài vườn cỏ',
-              image: '/src/assets/images/story_bunny_one_1796909970744.jpg',
+              image: './src/assets/images/story_bunny_one_1796909970744.jpg',
               alt: 'Thỏ Con quàng khăn xanh tìm thấy củ cà rốt to ngoài bãi cỏ sáng sớm',
               audioId: 's_bunny_0',
               text: 'Một buổi sáng nắng ấm, Thỏ Con quàng chiếc khăn xanh đi dạo ngoài bãi cỏ. Bỗng nhiên, Thỏ Con nhìn thấy một chùm lá xanh rì nhô lên khỏi mặt đất. Chạy lại gần xem, hóa ra là một củ cà rốt to ơi là to, màu cam tươi rói! Thỏ Con tròn xoe mắt reo lên: “Ôi chao, củ cà rốt này đẹp quá trời luôn!”',
             },
             {
               heading: 'Kéo cà rốt cùng Thỏ Con',
-              image: '/src/assets/images/story_bunny_pull_1796911243859.jpg',
+              image: './src/assets/images/story_bunny_pull_1796911243859.jpg',
               alt: 'Thỏ Con nắm chặt lá xanh kéo mạnh củ cà rốt khổng lồ bật lên khỏi đất',
               audioId: 's_bunny_1',
               text: 'Thỏ Con nắm chặt chùm lá xanh, nhổ mãi mà củ cà rốt cứ nằm im re. Thỏ Con hít một hơi thật sâu rồi kéo mạnh: “Hò dô ta… một, hai, ba… bật lên nào!” Củ cà rốt bật phóc ra khỏi đất, làm Thỏ Con té ngồi cái bịch xuống bãi cỏ mà cười khúc khích thích thú.',
             },
             {
               heading: 'Gặp bạn trên đường hoa',
-              image: '/src/assets/images/story_bunny_two_1796909970219.jpg',
+              image: './src/assets/images/story_bunny_two_1796909970219.jpg',
               alt: 'Thỏ Con ôm củ cà rốt gặp Sóc Nâu và Hươu Con trên đường đầy hoa vàng',
               audioId: 's_bunny_2',
               text: 'Thỏ Con ôm củ cà rốt bự chảng, nhảy lon ton trên con đường đầy hoa vàng. Đi được một đoạn, Thỏ Con gặp bạn Sóc Nâu đuôi xù và bạn Hươu Con đốm trắng đang đi chơi cùng nhau. Thỏ Con liền mỉm cười vẫy tay gọi: “Sóc Nâu ơi, Hươu Con ơi! Mình mới tìm được củ cà rốt ngon lắm nè, lại ăn chung nha!”',
             },
             {
               heading: 'Rửa cà rốt bên dòng suối mát',
-              image: '/src/assets/images/story_bunny_wash_1796911246807.jpg',
+              image: './src/assets/images/story_bunny_wash_1796911246807.jpg',
               alt: 'Thỏ Con, Sóc Nâu và Hươu Con cùng rửa củ cà rốt bên con suối trong veo',
               audioId: 's_bunny_3',
               text: 'Ba người bạn cùng mang củ cà rốt ra con suối nhỏ trong veo giữa rừng. Thỏ Con và Sóc Nâu nhẹ tay kỳ cọ từng chút đất cát, còn Hươu Con thì cúi đầu cổ vũ. Nước suối bắn lên mát rượi, chẳng mấy chốc củ cà rốt đã sạch bong, bóng loáng dưới ánh nắng mai.',
             },
             {
               heading: 'Bữa tiệc nhỏ dưới tán hoa',
-              image: '/src/assets/images/story_bunny_three_1796909971034.jpg',
+              image: './src/assets/images/story_bunny_three_1796909971034.jpg',
               alt: 'Thỏ Con, Sóc Nâu và Hươu Con cùng ngồi trên khăn trải cỏ chia nhau cà rốt',
               audioId: 's_bunny_4',
               text: 'Cả ba trải chiếc khăn ca rô dưới gốc cây nở đầy hoa trắng. Thỏ Con chia đều những khoanh cà rốt giòn rụm, ngọt lịm cho Sóc Nâu và Hươu Con. Ba bạn vừa nhâm nhi rộp rộp, vừa kể chuyện cười giòn tan, thấy món cà rốt hôm nay sao mà ngon đến lạ!',
             },
             {
               heading: 'Đường về ngập nắng vàng',
-              image: '/src/assets/images/story_bunny_sunset_1796911247195.jpg',
+              image: './src/assets/images/story_bunny_sunset_1796911247195.jpg',
               alt: 'Ba người bạn nắm tay nhau tung tăng về nhà giữa chiều nắng vàng bay hoa bồ công anh',
               audioId: 's_bunny_5',
               isMoral: true,
@@ -3628,48 +3631,48 @@
           title: 'Bé Vịt Vàng Tập Bơi',
           theme: 'Tự tin & dũng cảm',
           durationText: '~2 phút',
-          cover: '/src/assets/images/story_duck_one_1796909970725.jpg',
+          cover: './src/assets/images/story_duck_one_1796909970725.jpg',
           accentBg: 'from-sky-100 to-teal-50',
           summary: 'Bên ao sen quê nhà, Bé Vịt Vàng được Mẹ Vịt và các bạn cổ vũ nên đã mạnh dạn xuống nước, tung tăng tập bơi thật giỏi.',
           pages: [
             {
               heading: 'Bên bờ ao sen quê nhà',
-              image: '/src/assets/images/story_duck_one_1796909970725.jpg',
+              image: './src/assets/images/story_duck_one_1796909970725.jpg',
               alt: 'Bé Vịt Vàng nhúng chân xuống ao sen bên cạnh Mẹ Vịt dịu hiền',
               audioId: 's_duck_0',
               text: 'Sáng sớm bên ao sen nở đầy hoa hồng thắm, Mẹ Vịt dẫn Bé Vịt Vàng ra bờ cỏ xanh tập bơi. Vịt Vàng khẽ nhúng một bàn chân nhỏ xíu xuống mặt nước mát lạnh rồi vội rụt lại, có chút ngại ngùng. Bé khe khẽ hỏi mẹ: “Mẹ ơi, xuống nước có sâu không ạ?”',
             },
             {
               heading: 'Mẹ Vịt và các bạn cổ vũ',
-              image: '/src/assets/images/story_duck_encourage_1796911248402.jpg',
+              image: './src/assets/images/story_duck_encourage_1796911248402.jpg',
               alt: 'Mẹ Vịt dang cánh gọi con xuống ao sen cùng Ếch Xanh và Chuồn Chuồn Đỏ cổ vũ',
               audioId: 's_duck_1',
               text: 'Mẹ Vịt cười hiền, nhẹ nhàng bơi xuống trước làm mẫu rồi dang đôi cánh trắng gọi con: “Không sao đâu con ơi, nước mát lắm, có mẹ ở ngay bên cạnh nè!” Trên lá sen xanh, bạn Ếch Xanh gật gù cười tươi, còn chị Chuồn Chuồn Đỏ thì bay vù qua vẫy cánh cổ vũ Vịt Vàng.',
             },
             {
               heading: 'Lần đầu nổi trên mặt nước',
-              image: '/src/assets/images/story_duck_two_1796909975694.jpg',
+              image: './src/assets/images/story_duck_two_1796909975694.jpg',
               alt: 'Bé Vịt Vàng nổi trên mặt nước xanh cùng Ếch Xanh và Rùa Con cổ vũ',
               audioId: 's_duck_2',
               text: 'Nghe lời mẹ, Vịt Vàng hít một hơi thật sâu, khép nhẹ đôi cánh rồi thả mình xuống làn nước trong veo. Ồ, kỳ diệu quá! Thì ra mình nổi bồng bềnh lên được rồi nè! Bạn Ếch Xanh vỗ tay reo hò, còn bạn Rùa Con thì bơi lại khen: “Vịt Vàng giỏi quá trời luôn!”',
             },
             {
               heading: 'Tung tăng đuổi theo cá nhỏ',
-              image: '/src/assets/images/story_duck_splash_1796911249744.jpg',
+              image: './src/assets/images/story_duck_splash_1796911249744.jpg',
               alt: 'Bé Vịt Vàng đạp chân bắn bọt nước lấp lánh và ngắm chú cá nhỏ màu cam dưới ao',
               audioId: 's_duck_3',
               text: 'Hết sợ rồi, Vịt Vàng hào hứng đạp hai chân nhỏ lạch bạch, tạo nên bao nhiêu là vòng sóng lăn tăn. Những giọt nước trong vắt bắn lên lấp lánh dưới nắng mai. Phía dưới làn nước, một chú cá nhỏ màu cam khẽ ngoe nguẩy đuôi bơi ngang, làm Vịt Vàng thích chí cười rộn rã.',
             },
             {
               heading: 'Vui đùa cùng bạn dưới nắng chiều',
-              image: '/src/assets/images/story_duck_three_1796909972827.jpg',
+              image: './src/assets/images/story_duck_three_1796909972827.jpg',
               alt: 'Bé Vịt Vàng bơi vui vẻ cùng Mẹ Vịt, Ếch Xanh và Rùa Con dưới nắng chiều vàng óng',
               audioId: 's_duck_4',
               text: 'Chẳng mấy chốc, Vịt Vàng đã bơi thật êm và vững vàng bên cạnh Mẹ Vịt, bạn Ếch Xanh và bạn Rùa Con. Ánh nắng chiều vàng óng trải dài trên mặt ao sen, mấy chú chuồn chuồn bay lượn vui vẻ khắp nơi. Vịt Vàng cười tít mắt vì hôm nay mình đã tự biết bơi rồi!',
             },
             {
               heading: 'Nép vào cánh mẹ lúc hoàng hôn',
-              image: '/src/assets/images/story_duck_hug_1796911245061.jpg',
+              image: './src/assets/images/story_duck_hug_1796911245061.jpg',
               alt: 'Bé Vịt Vàng rúc đầu vào đôi cánh trắng ấm áp của Mẹ Vịt giữa hoàng hôn có đom đóm',
               audioId: 's_duck_5',
               isMoral: true,
@@ -3752,8 +3755,8 @@
         const isAuto = storyState.readMode === 'auto';
         const on = 'tap-btn min-h-[42px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap bg-white text-ink shadow-sm';
         const off = 'tap-btn min-h-[42px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap text-muted';
-        const rOn = 'tap-btn min-h-[38px] px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap bg-white text-ink shadow-sm';
-        const rOff = 'tap-btn min-h-[38px] px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap text-muted';
+        const rOn = 'tap-btn min-h-[36px] px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap bg-white text-ink shadow-sm';
+        const rOff = 'tap-btn min-h-[36px] px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-extrabold cursor-pointer whitespace-nowrap text-muted';
 
         storyEls.shelfModeAutoBtn.className = isAuto ? on : off;
         storyEls.shelfModeSilentBtn.className = isAuto ? off : on;

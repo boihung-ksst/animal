@@ -1,4 +1,4 @@
-const CACHE_NAME = 'be-hoc-vui-v12';
+const CACHE_NAME = 'be-hoc-vui-v13';
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -95,15 +95,16 @@ self.addEventListener('fetch', (event) => {
   const isHtmlOrAudio =
     req.mode === 'navigate' ||
     url.pathname === '/' ||
+    url.pathname.endsWith('/') ||
     url.pathname.endsWith('.html') ||
-    url.pathname.startsWith('/audio/') ||
-    url.pathname.startsWith('/api/');
+    url.pathname.includes('/audio/') ||
+    url.pathname.includes('/api/');
 
   if (isHtmlOrAudio) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok && !url.pathname.startsWith('/api/')) {
+          if (res && res.ok && !url.pathname.includes('/api/')) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
