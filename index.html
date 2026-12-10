@@ -1287,10 +1287,46 @@
         window.speechSynthesis.onvoiceschanged = refreshVoices;
       }
 
+      const voiceAudio = new Audio();
+      voiceAudio.preload = 'auto';
+      let speechToken = 0;
+
       function stopSpeech() {
+        speechToken += 1;
+        try {
+          voiceAudio.onended = null;
+          voiceAudio.onerror = null;
+          voiceAudio.pause();
+          voiceAudio.currentTime = 0;
+        } catch (err) {}
         try {
           if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         } catch (err) {}
+      }
+
+      function playAudioClips(ids, fallbackText) {
+        if (!state.soundEnabled) return;
+        const list = (ids || []).filter(Boolean);
+        if (!list.length) {
+          if (fallbackText) speakText(fallbackText, 'vi-VN');
+          return;
+        }
+        stopSpeech();
+        const myToken = speechToken;
+        let idx = 0;
+        const fallback = () => {
+          if (myToken !== speechToken) return;
+          if (fallbackText) speakText(fallbackText, 'vi-VN');
+        };
+        const playNext = () => {
+          if (myToken !== speechToken || idx >= list.length) return;
+          voiceAudio.src = `./audio/${list[idx++]}.mp3`;
+          voiceAudio.onended = () => playNext();
+          voiceAudio.onerror = fallback;
+          const p = voiceAudio.play();
+          if (p && typeof p.catch === 'function') p.catch(fallback);
+        };
+        playNext();
       }
 
       function pickNaturalVoice(langPrefix) {
@@ -1327,7 +1363,7 @@
 
       function speakAnimalVi(animal) {
         if (!animal) return;
-        speakText(animal.vi, 'vi-VN');
+        playAudioClips([`a_${animal.id}`], animal.vi);
       }
 
       /* ---------------------------------------------------------
@@ -1818,7 +1854,7 @@
 
         if (autoSpeak) {
           playChime('pop');
-          speakText(`Số ${item.vi.toLowerCase()}`, 'vi-VN');
+          playAudioClips([`ns_${item.num}`], `Số ${item.vi.toLowerCase()}`);
         }
       }
 
@@ -1948,7 +1984,11 @@
           .join('');
 
         if (shouldSpeak) {
-          speakText(questionText, 'vi-VN');
+          const clips =
+            itemType === 'animal'
+              ? ['p_co_bao_nhieu_ban', `a_${state.countItemObj.id}`]
+              : ['p_co_bao_nhieu', `f_${state.countItemObj.id}`];
+          playAudioClips(clips, questionText);
         }
       }
 
@@ -1971,7 +2011,7 @@
           playChime('scale', orderNum - 1);
           const numInfo = NUMBERS_DATA.find((n) => n.num === orderNum);
           if (numInfo) {
-            speakText(numInfo.vi, 'vi-VN');
+            playAudioClips([`n_${orderNum}`], numInfo.vi);
           }
         } else {
           btnEl.classList.remove('animate-pop-bounce');
@@ -2017,7 +2057,11 @@
             </div>
           `;
           els.countNextContainer.classList.remove('hidden');
-          speakText(`Hoan hô bé giỏi quá! Có ${subjectPhrase}!`, 'vi-VN');
+          const winClips =
+            state.countItemType === 'animal'
+              ? ['p_hoan_ho_co', `n_${state.countTargetNumber}`, `a_${state.countItemObj.id}`]
+              : ['p_hoan_ho_co', `n_${state.countTargetNumber}`, `f_${state.countItemObj.id}`];
+          playAudioClips(winClips, `Hoan hô bé giỏi quá! Có ${subjectPhrase}!`);
         } else {
           state.countStreak = 0;
           els.countStreakText.textContent = state.countStreak;
@@ -2032,7 +2076,7 @@
               💛 Chưa đúng rồi, bé chạm từng hình để đếm lại nhé!
             </p>
           `;
-          speakText('Bé đếm lại cùng mình nhé!', 'vi-VN');
+          playAudioClips(['p_dem_lai'], 'Bé đếm lại cùng cô nha!');
         }
       }
 
@@ -2102,7 +2146,7 @@
           .join('');
 
         if (shouldSpeak) {
-          speakText(state.quizQuestionText, 'vi-VN');
+          playAudioClips(['p_do_be', `a_${state.quizTarget.id}`], state.quizQuestionText);
         }
       }
 
@@ -2131,7 +2175,7 @@
             </div>
           `;
           els.quizNextContainer.classList.remove('hidden');
-          speakText(`Hoan hô bé giỏi quá! Đúng là ${state.quizTarget.vi}!`, 'vi-VN');
+          playAudioClips(['p_hoan_ho_dung_la', `a_${state.quizTarget.id}`], `Hoan hô bé giỏi quá! Đúng là ${state.quizTarget.vi}!`);
         } else {
           state.quizStreak = 0;
           els.quizStreakText.textContent = state.quizStreak;
@@ -2148,7 +2192,11 @@
               💛 Bạn này là ${pickedName} rồi! Bé chọn lại nhé!
             </p>
           `;
-          speakText(`Bạn này là ${pickedName} rồi!`, 'vi-VN');
+          if (picked) {
+            playAudioClips(['p_ban_nay_la', `a_${picked.id}`], `Bạn này là ${pickedName} rồi!`);
+          } else {
+            speakText(`Bạn này là ${pickedName} rồi!`, 'vi-VN');
+          }
         }
       }
 
@@ -2438,14 +2486,14 @@
 
         playChime('scale', orderNum - 1);
         const numInfo = NUMBERS_DATA.find((n) => n.num === orderNum);
-        if (numInfo) speakText(numInfo.vi, 'vi-VN');
+        if (numInfo) playAudioClips([`n_${orderNum}`], numInfo.vi);
       });
 
       els.numModalSpeakViBtn.addEventListener('click', () => {
         const item = NUMBERS_DATA[state.numModalIndex];
         if (!item) return;
         playChime('tap');
-        speakText(`Số ${item.vi.toLowerCase()}`, 'vi-VN');
+        playAudioClips([`ns_${item.num}`], `Số ${item.vi.toLowerCase()}`);
       });
 
       els.numModalSpeakEnBtn.addEventListener('click', () => {
@@ -2559,7 +2607,11 @@
 
       els.countReadQuestionBtn.addEventListener('click', () => {
         playChime('tap');
-        speakText(els.countQuestionTitle.textContent, 'vi-VN');
+        const clips =
+          state.countItemType === 'animal'
+            ? ['p_co_bao_nhieu_ban', `a_${state.countItemObj.id}`]
+            : ['p_co_bao_nhieu', `f_${state.countItemObj.id}`];
+        playAudioClips(clips, els.countQuestionTitle.textContent);
       });
 
       els.countObjectsStage.addEventListener('click', (e) => {
@@ -2591,7 +2643,11 @@
 
       els.quizReadQuestionBtn.addEventListener('click', () => {
         playChime('tap');
-        speakText(state.quizQuestionText, 'vi-VN');
+        if (state.quizTarget) {
+          playAudioClips(['p_do_be', `a_${state.quizTarget.id}`], state.quizQuestionText);
+        } else {
+          speakText(state.quizQuestionText, 'vi-VN');
+        }
       });
 
       els.quizSkipBtn.addEventListener('click', () => {
@@ -2735,7 +2791,7 @@
           )
           .join('');
         playChime('pop');
-        speakText(colorName(c), 'vi-VN');
+        playAudioClips([`c_${c.id}`], colorName(c));
       }
 
       function navigateColorModal(delta) {
@@ -2777,7 +2833,7 @@
             </button>`
           )
           .join('');
-        speakText(`Đâu là màu ${target.vi}?`, 'vi-VN');
+        playAudioClips(['p_dau_la', `c_${target.id}`], `Đâu là màu ${target.vi}?`);
       }
 
       function handleColorChoice(id, btn) {
@@ -2797,7 +2853,7 @@
           burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
           playChime('success');
           colorEls.feedbackBox.innerHTML = `<p class="text-sm sm:text-base font-extrabold text-emerald-600">🎉 Giỏi quá! Đúng là màu ${picked.vi} rồi!</p>`;
-          speakText(`Đúng rồi! Màu ${picked.vi}`, 'vi-VN');
+          playAudioClips(['p_dung_roi', `c_${picked.id}`], `Đúng rồi! Màu ${picked.vi}`);
           colorState.nextTimer = setTimeout(() => {
             if (state.mode === 'colors' && colorState.subTab === 'quiz') startColorRound();
           }, 2200);
@@ -2809,7 +2865,7 @@
           btn.classList.add('animate-gentle-shake');
           playChime('gentle');
           colorEls.feedbackBox.innerHTML = `<p class="text-sm sm:text-base font-bold text-rose-600">💛 Đây là màu ${picked.vi}. Bé thử lại nhé!</p>`;
-          speakText(`Đây là màu ${picked.vi}. Bé thử lại nhé!`, 'vi-VN');
+          playAudioClips(['p_day_la', `c_${picked.id}`, 'p_thu_lai'], `Đây là màu ${picked.vi}. Bé thử lại nhé!`);
         }
       }
 
@@ -2874,22 +2930,24 @@
         const rect = colorEls.modalSwatch.getBoundingClientRect();
         burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
         playChime('pop');
-        speakText(colorName(c), 'vi-VN');
+        playAudioClips([`c_${c.id}`], colorName(c));
       });
       colorEls.modalExamples.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-color-ex]');
         if (!b) return;
         const c = COLORS[colorState.modalIndex];
-        const [, name] = c.ex[Number(b.dataset.colorEx)];
+        const exIdx = Number(b.dataset.colorEx);
+        const [, name] = c.ex[exIdx];
         b.classList.remove('animate-pop-bounce');
         void b.offsetWidth;
         b.classList.add('animate-pop-bounce');
         playChime('tap');
-        speakText(`${name} màu ${c.vi}`, 'vi-VN');
+        playAudioClips([`ce_${c.id}_${exIdx}`], `${name} màu ${c.vi}`);
       });
       colorEls.modalSpeakViBtn.addEventListener('click', () => {
         playChime('tap');
-        speakText(colorName(COLORS[colorState.modalIndex]), 'vi-VN');
+        const c = COLORS[colorState.modalIndex];
+        playAudioClips([`c_${c.id}`], colorName(c));
       });
       colorEls.modalSpeakEnBtn.addEventListener('click', () => {
         playChime('tap');
@@ -2910,7 +2968,11 @@
       });
       colorEls.readQuestionBtn.addEventListener('click', () => {
         playChime('tap');
-        speakText(colorEls.questionTitle.textContent, 'vi-VN');
+        if (colorState.target) {
+          playAudioClips(['p_dau_la', `c_${colorState.target.id}`], colorEls.questionTitle.textContent);
+        } else {
+          speakText(colorEls.questionTitle.textContent, 'vi-VN');
+        }
       });
       colorEls.optionsGrid.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-color-choice]');
