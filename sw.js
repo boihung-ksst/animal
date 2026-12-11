@@ -1,4 +1,4 @@
-const CACHE_NAME = 'be-hoc-vui-v15';
+const CACHE_NAME = 'be-hoc-vui-v17';
 // Chỉ cache sẵn vỏ ứng dụng siêu nhẹ (~200 KB) để mở lần đầu cực nhanh;
 // Toàn bộ ảnh động vật, ảnh truyện & âm thanh sẽ tự động lưu đệm lười khi bé mở tới.
 const CORE_ASSETS = [

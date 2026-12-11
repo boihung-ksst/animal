@@ -362,19 +362,19 @@
   <!-- =========================================================
        HEADER GỌN NHẸ + NÚT MỞ MENU TRƯỢT BÊN TRÁI
        ========================================================= -->
-  <header class="sticky top-0 z-30 w-full px-2.5 safe-top pb-2 sm:px-5">
+  <header class="sticky top-0 z-30 w-full px-2 safe-top pb-2 sm:px-5">
     <div class="liquid-glass max-w-6xl mx-auto rounded-[22px] px-2.5 py-2 sm:px-4 sm:py-2.5 space-y-2">
 
-      <!-- Hàng duy nhất gọn gàng: Nút Danh mục bên trái + Logo/Tên mục + Nút tiện ích bên phải -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+      <!-- Hàng duy nhất gọn gàng: Nút Danh mục bên trái + Logo/Tên app luôn hiện đủ + Nút Loa bên phải -->
+      <div class="flex items-center justify-between gap-1.5 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 flex-1 min-w-0">
           <button
             id="openDrawerBtn"
             type="button"
             aria-label="Mở danh mục học"
             aria-controls="navDrawerPanel"
             aria-expanded="false"
-            class="tap-btn min-h-[44px] px-3 sm:px-4 rounded-2xl bg-ink hover:bg-stone-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+            class="tap-btn min-h-[42px] sm:min-h-[44px] px-2.5 sm:px-4 rounded-2xl bg-ink hover:bg-stone-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 sm:gap-2 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
           >
             <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
               <path d="M4 7h16M4 12h16M4 17h12" />
@@ -385,63 +385,28 @@
           <img
             src="./icon-192.png"
             alt="Bé Học Vui"
-            class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl shadow-sm border border-amber-200/80 shrink-0 object-cover"
+            class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl shadow-sm border border-amber-200/80 shrink-0 object-cover"
           />
-          <div class="min-w-0">
-            <h1 class="font-display text-sm sm:text-lg font-black text-ink tracking-tight leading-tight truncate">
+          <div class="min-w-0 flex-1">
+            <h1 class="font-display text-[15px] sm:text-lg font-black text-ink tracking-tight leading-tight whitespace-nowrap">
               Bé Học Vui
             </h1>
-            <p id="currentModeSubtitle" class="text-[11px] sm:text-xs font-semibold text-muted truncate">
+            <p id="currentModeSubtitle" class="text-[11px] sm:text-xs font-semibold text-muted leading-tight truncate">
               Động vật
             </p>
           </div>
         </div>
 
-        <!-- Cụm nút phải: Tìm kiếm (chỉ ở Động vật), Loa -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            id="toggleSearchBtn"
-            type="button"
-            aria-label="Tìm kiếm con vật"
-            title="Tìm tên con vật"
-            class="tap-btn min-w-[44px] min-h-[44px] rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
-          >
-            🔍
-          </button>
-
+        <!-- Cụm nút phải: Loa -->
+        <div class="flex items-center shrink-0">
           <button
             id="soundToggleBtn"
             type="button"
             aria-label="Bật hoặc tắt giọng đọc"
             title="Bật / tắt giọng đọc"
-            class="tap-btn min-w-[44px] min-h-[44px] rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
+            class="tap-btn min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-2xl bg-white border border-stone-200/80 shadow-sm flex items-center justify-center text-base cursor-pointer hover:bg-amber-50 shrink-0"
           >
             🔊
-          </button>
-        </div>
-      </div>
-
-      <!-- Thanh tìm kiếm gọn gàng (chỉ hiện khi bấm kính lúp ở tab Động vật) -->
-      <div id="searchBarWrap" class="hidden pt-0.5">
-        <div class="relative w-full">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-sm">
-            🔍
-          </span>
-          <input
-            id="searchInput"
-            type="text"
-            inputmode="search"
-            autocomplete="off"
-            placeholder="Tìm tên con vật (ví dụ: chó, mèo, sư tử, cá heo...)"
-            class="w-full min-h-[42px] pl-9 pr-10 py-2 rounded-2xl bg-white border border-stone-200 text-sm font-medium text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            aria-label="Xóa tìm kiếm"
-            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stone-200 text-stone-700 text-xs font-bold flex items-center justify-center cursor-pointer"
-          >
-            ✕
           </button>
         </div>
       </div>
@@ -483,7 +448,7 @@
   >
     <aside
       id="navDrawerPanel"
-      class="drawer-panel relative w-[300px] sm:w-[330px] max-w-[86vw] h-full bg-[#FAF8F4] border-r border-stone-200/90 shadow-2xl flex flex-col safe-top safe-bottom"
+      class="drawer-panel relative w-[300px] sm:w-[330px] max-w-[86vw] h-[100dvh] max-h-full bg-[#FAF8F4] border-r border-stone-200/90 shadow-2xl flex flex-col safe-top safe-bottom"
     >
       <!-- Đầu Drawer -->
       <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-stone-200/70">
@@ -562,16 +527,24 @@
         </button>
       </nav>
 
-      <!-- Chân Drawer: Cài App -->
-      <div class="px-4 py-4 border-t border-stone-200/70 space-y-2">
+      <!-- Chân Drawer: Nút cài App trên điện thoại -->
+      <div id="drawerInstallWrap" class="px-4 pt-3 pb-4 border-t border-stone-200/80 bg-[#FAF8F4] shrink-0">
         <button
           id="installGuideBtn"
           type="button"
-          aria-label="Ghim ứng dụng ra màn hình chính"
-          class="tap-btn w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200/80 border border-amber-200 text-amber-900 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+          aria-label="Cài app trên điện thoại"
+          class="tap-btn w-full min-h-[54px] px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white shadow-md flex items-center gap-3 text-left cursor-pointer"
         >
-          <span>📲</span>
-          <span>Cài App ra màn hình chính</span>
+          <span class="w-9 h-9 rounded-xl bg-white/25 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-display text-sm font-black leading-tight">Cài app trên điện thoại</span>
+            <span id="installGuideSub" class="block text-[11px] font-semibold text-white/90 truncate mt-0.5">Mở nhanh ngoài màn hình chính</span>
+          </span>
         </button>
       </div>
     </aside>
@@ -2022,8 +1995,8 @@
 
         const isAnimals = state.mode === 'animals';
         els.exploreControls.classList.toggle('hidden', !isAnimals);
-        els.toggleSearchBtn.classList.toggle('hidden', !isAnimals);
-        if (!isAnimals) {
+        if (els.toggleSearchBtn) els.toggleSearchBtn.classList.toggle('hidden', !isAnimals);
+        if (!isAnimals && els.searchBarWrap) {
           els.searchBarWrap.classList.add('hidden');
         }
       }
@@ -2685,6 +2658,9 @@
       /* ---------------------------------------------------------
          11. PWA INSTALLATION & HOME SCREEN GUIDE
          --------------------------------------------------------- */
+      const drawerInstallWrap = document.getElementById('drawerInstallWrap');
+      const installGuideSub = document.getElementById('installGuideSub');
+
       function isRunningStandalone() {
         return (
           window.matchMedia('(display-mode: standalone)').matches ||
@@ -2692,8 +2668,13 @@
         );
       }
 
-      if (isRunningStandalone() && els.installGuideBtn) {
-        els.installGuideBtn.classList.add('hidden');
+      function hideDrawerInstallUI() {
+        if (drawerInstallWrap) drawerInstallWrap.classList.add('hidden');
+        if (els.installGuideBtn) els.installGuideBtn.classList.add('hidden');
+      }
+
+      if (isRunningStandalone()) {
+        hideDrawerInstallUI();
       }
 
       window.addEventListener('beforeinstallprompt', (e) => {
@@ -2702,19 +2683,56 @@
         if (els.nativeInstallBtn) {
           els.nativeInstallBtn.classList.remove('hidden');
         }
+        if (installGuideSub) {
+          installGuideSub.textContent = 'Chạm để cài đặt ngay 1 chạm';
+        }
       });
 
-      els.installGuideBtn.addEventListener('click', () => {
-        playChime('tap');
-        closeNavDrawer();
+      window.addEventListener('appinstalled', () => {
+        state.deferredInstallPrompt = null;
+        hideDrawerInstallUI();
+        closeInstallModal();
+        showToast('Đã cài Bé Học Vui lên điện thoại!');
+      });
+
+      const openInstallModal = () => {
         els.installModal.classList.remove('hidden');
         els.installModal.classList.add('flex');
-      });
+      };
 
       const closeInstallModal = () => {
         els.installModal.classList.add('hidden');
         els.installModal.classList.remove('flex');
       };
+
+      async function triggerNativeOrGuideInstall() {
+        if (state.deferredInstallPrompt) {
+          const promptEvent = state.deferredInstallPrompt;
+          state.deferredInstallPrompt = null;
+          if (els.nativeInstallBtn) els.nativeInstallBtn.classList.add('hidden');
+          try {
+            await promptEvent.prompt();
+            const result = await promptEvent.userChoice;
+            if (result && result.outcome === 'accepted') {
+              closeInstallModal();
+              hideDrawerInstallUI();
+              showToast('Đang cài Bé Học Vui lên điện thoại...');
+            } else {
+              if (installGuideSub) installGuideSub.textContent = 'Mở nhanh ngoài màn hình chính';
+            }
+          } catch (err) {
+            openInstallModal();
+          }
+          return;
+        }
+        openInstallModal();
+      }
+
+      els.installGuideBtn.addEventListener('click', () => {
+        playChime('tap');
+        closeNavDrawer();
+        triggerNativeOrGuideInstall();
+      });
 
       els.closeInstallModalBtn.addEventListener('click', closeInstallModal);
       els.doneInstallModalBtn.addEventListener('click', closeInstallModal);
@@ -2722,15 +2740,8 @@
         if (e.target === els.installModal) closeInstallModal();
       });
 
-      els.nativeInstallBtn.addEventListener('click', async () => {
-        if (!state.deferredInstallPrompt) return;
-        state.deferredInstallPrompt.prompt();
-        const result = await state.deferredInstallPrompt.userChoice;
-        if (result && result.outcome === 'accepted') {
-          closeInstallModal();
-          els.installGuideBtn.classList.add('hidden');
-        }
-        state.deferredInstallPrompt = null;
+      els.nativeInstallBtn.addEventListener('click', () => {
+        triggerNativeOrGuideInstall();
       });
 
       /* ---------------------------------------------------------
@@ -2884,19 +2895,21 @@
         setAppMode('stories');
       });
 
-      els.toggleSearchBtn.addEventListener('click', () => {
-        playChime('tap');
-        state.searchOpen = !state.searchOpen;
-        els.searchBarWrap.classList.toggle('hidden', !state.searchOpen);
-        if (state.searchOpen) {
-          setTimeout(() => els.searchInput.focus(), 60);
-        } else if (state.searchQuery) {
-          state.searchQuery = '';
-          els.searchInput.value = '';
-          els.clearSearchBtn.classList.add('hidden');
-          renderExploreGrid();
-        }
-      });
+      if (els.toggleSearchBtn) {
+        els.toggleSearchBtn.addEventListener('click', () => {
+          playChime('tap');
+          state.searchOpen = !state.searchOpen;
+          if (els.searchBarWrap) els.searchBarWrap.classList.toggle('hidden', !state.searchOpen);
+          if (state.searchOpen && els.searchInput) {
+            setTimeout(() => els.searchInput.focus(), 60);
+          } else if (state.searchQuery) {
+            state.searchQuery = '';
+            if (els.searchInput) els.searchInput.value = '';
+            if (els.clearSearchBtn) els.clearSearchBtn.classList.add('hidden');
+            renderExploreGrid();
+          }
+        });
+      }
 
       els.soundToggleBtn.addEventListener('click', () => {
         state.soundEnabled = !state.soundEnabled;
@@ -2914,25 +2927,29 @@
         }
       });
 
-      els.searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery.length);
-        renderExploreGrid();
-      });
+      if (els.searchInput) {
+        els.searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          if (els.clearSearchBtn) els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery.length);
+          renderExploreGrid();
+        });
+      }
 
-      els.clearSearchBtn.addEventListener('click', () => {
-        state.searchQuery = '';
-        els.searchInput.value = '';
-        els.clearSearchBtn.classList.add('hidden');
-        renderExploreGrid();
-        els.searchInput.focus();
-      });
+      if (els.clearSearchBtn) {
+        els.clearSearchBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          if (els.searchInput) els.searchInput.value = '';
+          els.clearSearchBtn.classList.add('hidden');
+          renderExploreGrid();
+          if (els.searchInput) els.searchInput.focus();
+        });
+      }
 
       els.resetFilterBtn.addEventListener('click', () => {
         state.searchQuery = '';
         state.activeCategory = 'all';
-        els.searchInput.value = '';
-        els.clearSearchBtn.classList.add('hidden');
+        if (els.searchInput) els.searchInput.value = '';
+        if (els.clearSearchBtn) els.clearSearchBtn.classList.add('hidden');
         renderCategoryFilters();
         renderExploreGrid();
       });
