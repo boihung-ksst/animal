@@ -1,4 +1,4 @@
-const CACHE_NAME = 'be-hoc-vui-v18';
+const CACHE_NAME = 'be-hoc-vui-v22';
 // Chỉ cache sẵn vỏ ứng dụng siêu nhẹ (~200 KB) để mở lần đầu cực nhanh;
 // Toàn bộ ảnh động vật, ảnh truyện & âm thanh sẽ tự động lưu đệm lười khi bé mở tới.
 const CORE_ASSETS = [
@@ -30,12 +30,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // Network-First for HTML navigations, API routes, and audio so updates appear immediately
+  // Network-First for HTML navigations, Firebase config/client, API routes, and audio so updates appear immediately
   const isHtmlOrAudio =
     req.mode === 'navigate' ||
     url.pathname === '/' ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('firebase-applet-config.json') ||
+    url.pathname.endsWith('firebase-client.js') ||
     url.pathname.includes('/audio/') ||
     url.pathname.includes('/api/');
 

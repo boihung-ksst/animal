@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated parent or teacher account profile stored with strict owner-only PII isolation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Private user email address.",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Profile photo URL.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Metadata record for an uploaded or linked image or audio file stored in Firebase Storage or HTTPS URL.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who owns this media asset.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-friendly title for the image or audio clip.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["image", "audio"],
+          "description": "Media type: image or audio."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["story", "animal", "other"],
+          "description": "Organizational category for the media asset."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Download URL in Firebase Storage or relative/HTTPS asset URL.",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(https://|\\./).+"
+        },
+        "storagePath": {
+          "type": "string",
+          "description": "Optional Firebase Storage object path for cleanup on delete.",
+          "maxLength": 300
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type such as image/webp or audio/mpeg.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sizeBytes": {
+          "type": "number",
+          "description": "File size in bytes (0 to 50MB)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the asset record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the asset record was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "kind",
+        "category",
+        "url",
+        "mimeType",
+        "sizeBytes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudStory": {
+      "title": "CloudStory",
+      "description": "A user-created picture-book story stored in Firestore referencing cloud images and audio.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the story creator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the story.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "description": "Short moral or theme tag.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short summary displayed on the bookshelf.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "coverUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Cover illustration URL.",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(https://|\\./).+"
+        },
+        "pageCount": {
+          "type": "number",
+          "description": "Number of pages in this story (0 to 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "theme",
+        "summary",
+        "coverUrl",
+        "pageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudStoryPage": {
+      "title": "CloudStoryPage",
+      "description": "A single illustrated and narrated page belonging to a CloudStory.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the parent story owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storyId": {
+          "type": "string",
+          "description": "Parent story document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pageOrder": {
+          "type": "number",
+          "description": "Zero-based page index (0 to 20)."
+        },
+        "heading": {
+          "type": "string",
+          "description": "Page title heading.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "text": {
+          "type": "string",
+          "description": "Page narration text.",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "imageUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Page illustration URL.",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(https://|\\./).+"
+        },
+        "audioUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional narration audio URL.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "storyId",
+        "pageOrder",
+        "heading",
+        "text",
+        "imageUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile documents with isolated PII."
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Owner-scoped image and audio asset metadata library."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/CloudStory" },
+      "description": "Owner-scoped cloud picture-book stories."
+    },
+    "/stories/{storyId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/CloudStoryPage" },
+      "description": "Individual pages belonging to a parent cloud story, gated by parent ownership."
+    }
+  }
+}

@@ -515,6 +515,30 @@
         </button>
 
         <button
+          id="modeFruitsBtn"
+          type="button"
+          class="tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border transition-colors"
+        >
+          <span class="w-10 h-10 rounded-xl bg-lime-100 text-xl flex items-center justify-center shrink-0">🍓</span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-display text-base font-black leading-tight">Trái cây</span>
+            <span class="block text-xs font-medium opacity-75 truncate mt-0.5">18 loại trái cây &amp; đố vui</span>
+          </span>
+        </button>
+
+        <button
+          id="modeHouseholdBtn"
+          type="button"
+          class="tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border transition-colors"
+        >
+          <span class="w-10 h-10 rounded-xl bg-sky-100 text-xl flex items-center justify-center shrink-0">🏠</span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-display text-base font-black leading-tight">Đồ vật trong nhà</span>
+            <span class="block text-xs font-medium opacity-75 truncate mt-0.5">16 đồ vật quen thuộc &amp; đố vui</span>
+          </span>
+        </button>
+
+        <button
           id="modeStoriesBtn"
           type="button"
           class="tap-btn w-full min-h-[60px] px-4 py-3 rounded-2xl flex items-center gap-3.5 text-left cursor-pointer border transition-colors"
@@ -1032,7 +1056,478 @@
       </div>
     </section>
 
+    <!-- =========================================================
+         CHẾ ĐỘ 4B: TRÁI CÂY (18 LOẠI TRÁI CÂY & ĐỐ VUI MIỀN TÂY)
+         ========================================================= -->
+    <section id="fruitsSection" class="hidden space-y-4" aria-label="Học nhận biết trái cây">
+      <div class="grid grid-cols-2 gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/70 max-w-md mx-auto">
+        <button id="fruitsSubCardsBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm">
+          🍓 Xem thẻ trái cây
+        </button>
+        <button id="fruitsSubQuizBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted">
+          🎯 Đố vui tìm trái
+        </button>
+      </div>
+
+      <div id="fruitsCardsPane" class="space-y-3.5">
+        <div id="fruitsFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="Lọc nhóm trái cây"></div>
+        <div id="fruitsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+
+      <div id="fruitsQuizPane" class="hidden max-w-2xl mx-auto space-y-4">
+        <div class="montessori-card rounded-[26px] p-4 sm:p-6 text-center space-y-3">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-muted">
+            <span>Nghe giọng đọc rồi chọn đúng trái cây nha!</span>
+            <span id="fruitsQuizStreak" style="font-variant-numeric: tabular-nums;">⭐ 0</span>
+          </div>
+          <h2 id="fruitsQuizPrompt" class="font-display text-2xl sm:text-3xl font-black text-ink leading-snug" style="text-wrap: balance;">
+            Đố bé đâu là...
+          </h2>
+          <div class="flex items-center justify-center gap-2.5 pt-1">
+            <button id="fruitsQuizReplayBtn" type="button" class="tap-btn min-h-[44px] px-4 py-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-ink text-sm font-extrabold cursor-pointer shadow-sm whitespace-nowrap">
+              🔊 Nghe lại
+            </button>
+            <button id="fruitsQuizNextBtn" type="button" class="tap-btn min-h-[44px] px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-ink text-sm font-extrabold cursor-pointer whitespace-nowrap">
+              Câu khác ➡️
+            </button>
+          </div>
+        </div>
+        <div id="fruitsQuizOptions" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHẾ ĐỘ 4C: ĐỒ VẬT TRONG NHÀ (16 ĐỒ VẬT & ĐỐ VUI MIỀN TÂY)
+         ========================================================= -->
+    <section id="householdSection" class="hidden space-y-4" aria-label="Học nhận biết đồ vật trong nhà">
+      <div class="grid grid-cols-2 gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/70 max-w-md mx-auto">
+        <button id="householdSubCardsBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm">
+          🏠 Xem thẻ đồ vật
+        </button>
+        <button id="householdSubQuizBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted">
+          🎯 Đố vui đồ vật
+        </button>
+      </div>
+
+      <div id="householdCardsPane" class="space-y-3.5">
+        <div id="householdFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="Lọc nhóm đồ vật"></div>
+        <div id="householdGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+
+      <div id="householdQuizPane" class="hidden max-w-2xl mx-auto space-y-4">
+        <div class="montessori-card rounded-[26px] p-4 sm:p-6 text-center space-y-3">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-muted">
+            <span>Nghe giọng đọc rồi chọn đúng đồ vật nha!</span>
+            <span id="householdQuizStreak" style="font-variant-numeric: tabular-nums;">⭐ 0</span>
+          </div>
+          <h2 id="householdQuizPrompt" class="font-display text-2xl sm:text-3xl font-black text-ink leading-snug" style="text-wrap: balance;">
+            Đố bé đâu là...
+          </h2>
+          <div class="flex items-center justify-center gap-2.5 pt-1">
+            <button id="householdQuizReplayBtn" type="button" class="tap-btn min-h-[44px] px-4 py-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-ink text-sm font-extrabold cursor-pointer shadow-sm whitespace-nowrap">
+              🔊 Nghe lại
+            </button>
+            <button id="householdQuizNextBtn" type="button" class="tap-btn min-h-[44px] px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-ink text-sm font-extrabold cursor-pointer whitespace-nowrap">
+              Câu khác ➡️
+            </button>
+          </div>
+        </div>
+        <div id="householdQuizOptions" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHẾ ĐỘ 5: KHO FIREBASE (LƯU TRỮ ẢNH, ÂM THANH & TRUYỆN)
+         ========================================================= -->
+    <section id="cloudSection" class="hidden space-y-5" aria-label="Kho Firebase lưu trữ ảnh và âm thanh">
+      <!-- Thẻ đăng nhập / tài khoản phụ huynh -->
+      <div class="montessori-card rounded-[26px] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="cloudAvatarWrap" class="w-12 h-12 rounded-2xl bg-sky-100 text-2xl flex items-center justify-center shrink-0 overflow-hidden border border-sky-200/70">
+            ☁️
+          </div>
+          <div class="min-w-0">
+            <h2 id="cloudHeaderTitle" class="font-display text-xl sm:text-2xl font-black text-ink leading-tight">
+              Kho ảnh &amp; âm thanh Firebase
+            </h2>
+            <p id="cloudHeaderSub" class="text-xs sm:text-sm font-semibold text-muted mt-0.5">
+              Đăng nhập Google để lưu danh mục ảnh, audio và tạo truyện riêng đồng bộ trên Firestore miễn phí.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="cloudSignInBtn"
+            type="button"
+            class="tap-btn min-h-[46px] px-4 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-white text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow-sm whitespace-nowrap"
+          >
+            <span>🔐</span>
+            <span>Đăng nhập Google</span>
+          </button>
+          <button
+            id="cloudSignOutBtn"
+            type="button"
+            class="hidden tap-btn min-h-[44px] px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-ink text-sm font-extrabold cursor-pointer whitespace-nowrap"
+          >
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+
+      <!-- Thông báo lỗi / hướng dẫn trực quan -->
+      <div id="cloudAlertBox" class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950 space-y-1.5">
+        <p id="cloudAlertText" class="leading-relaxed"></p>
+        <a
+          id="cloudAlertLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden inline-flex items-center gap-1 text-xs font-extrabold underline text-amber-900 hover:text-amber-700"
+        >
+          Mở Firebase Storage Console →
+        </a>
+      </div>
+
+      <!-- Hướng dẫn khi chưa đăng nhập -->
+      <div id="cloudSignedOutBox" class="montessori-card rounded-[26px] p-6 sm:p-8 text-center space-y-3">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-sky-50 border border-sky-200/70 flex items-center justify-center text-3xl">
+          🗂️
+        </div>
+        <h3 class="font-display text-xl font-black text-ink">Dữ liệu lưu riêng theo tài khoản của bạn</h3>
+        <p class="text-sm font-medium text-muted max-w-lg mx-auto leading-relaxed">
+          Danh mục link ảnh, âm thanh và câu chuyện riêng của gia đình sẽ được lưu an toàn và đồng bộ miễn phí trên Firebase Firestore.
+        </p>
+        <div class="pt-1">
+          <button
+            id="cloudSignInBigBtn"
+            type="button"
+            class="tap-btn min-h-[48px] px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-ink font-display text-base font-black shadow-sm cursor-pointer"
+          >
+            Đăng nhập bằng Google để bắt đầu
+          </button>
+        </div>
+      </div>
+
+      <!-- Không gian làm việc sau khi đã đăng nhập -->
+      <div id="cloudWorkspace" class="hidden space-y-5">
+        <!-- Tab con: Kho media / Truyện trên mây -->
+        <div class="grid grid-cols-2 gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/70 max-w-md mx-auto">
+          <button id="cloudTabMediaBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm">
+            🖼️ Ảnh &amp; Âm thanh
+          </button>
+          <button id="cloudTabStoriesBtn" type="button" class="tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted">
+            📚 Truyện trên mây
+          </button>
+        </div>
+
+        <!-- TAB 1: KHO ẢNH & ÂM THANH -->
+        <div id="cloudMediaPane" class="space-y-5">
+          <div class="montessori-card rounded-[26px] p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-base sm:text-lg font-black text-ink">
+                🔗 Lưu ảnh &amp; âm thanh vào Firestore
+              </h3>
+              <button
+                id="cloudSeedStarterBtn"
+                type="button"
+                class="tap-btn min-h-[38px] px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-extrabold cursor-pointer"
+              >
+                ✨ Lưu 5 mẫu từ app
+              </button>
+            </div>
+
+            <form id="cloudAssetForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-5">
+                <label for="cloudAssetTitle" class="block text-xs font-extrabold text-muted mb-1">Tên ảnh / âm thanh</label>
+                <input
+                  id="cloudAssetTitle"
+                  type="text"
+                  required
+                  maxlength="120"
+                  placeholder="VD: Tranh chú mèo con / Giọng đọc trang 1"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-amber-300"
+                />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label for="cloudAssetKind" class="block text-xs font-extrabold text-muted mb-1">Loại tệp</label>
+                <select
+                  id="cloudAssetKind"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-amber-300"
+                >
+                  <option value="image">🖼️ Hình ảnh</option>
+                  <option value="audio">🔊 Âm thanh (MP3/M4A)</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-4">
+                <label for="cloudAssetCategory" class="block text-xs font-extrabold text-muted mb-1">Phân loại</label>
+                <select
+                  id="cloudAssetCategory"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-amber-300"
+                >
+                  <option value="story">Truyện tranh</option>
+                  <option value="animal">Động vật</option>
+                  <option value="other">Khác</option>
+                </select>
+              </div>
+
+              <div id="cloudUrlFieldWrap" class="sm:col-span-8">
+                <label for="cloudAssetUrl" class="block text-xs font-extrabold text-muted mb-1">Đường dẫn tệp (https:// hoặc ./)</label>
+                <input
+                  id="cloudAssetUrl"
+                  type="text"
+                  required
+                  maxlength="1000"
+                  placeholder="https://... hoặc ./src/assets/images/story_cat_0.webp"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-amber-300"
+                />
+              </div>
+
+              <div class="sm:col-span-4 flex items-end">
+                <button
+                  id="cloudAssetSubmitBtn"
+                  type="submit"
+                  class="tap-btn w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-ink hover:bg-stone-800 text-white text-sm font-extrabold cursor-pointer shadow-sm"
+                >
+                  Lưu lên Firebase
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Bộ lọc và danh sách media -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-cloud-filter="all" class="tap-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-ink text-white">
+                Tất cả
+              </button>
+              <button type="button" data-cloud-filter="image" class="tap-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-white border border-stone-200 text-ink">
+                🖼️ Ảnh
+              </button>
+              <button type="button" data-cloud-filter="audio" class="tap-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-white border border-stone-200 text-ink">
+                🔊 Âm thanh
+              </button>
+            </div>
+            <span id="cloudAssetsCount" class="text-xs font-bold text-muted">0 tệp đã lưu</span>
+          </div>
+
+          <div id="cloudAssetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB 2: TRUYỆN TRÊN MÂY -->
+        <div id="cloudStoriesPane" class="hidden space-y-5">
+          <div class="montessori-card rounded-[26px] p-4 sm:p-6 space-y-4">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-black text-ink">Tạo truyện tranh mới lưu trên Firebase</h3>
+              <p class="text-xs sm:text-sm font-medium text-muted mt-0.5">
+                Truyện lưu xong sẽ hiện ngay trên kệ <strong>Truyện tranh</strong> để bé mở đọc lật trang như sách thật.
+              </p>
+            </div>
+
+            <form id="cloudStoryForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-6">
+                <label for="cloudStoryTitle" class="block text-xs font-extrabold text-muted mb-1">Tên truyện</label>
+                <input
+                  id="cloudStoryTitle"
+                  type="text"
+                  required
+                  maxlength="120"
+                  placeholder="VD: Chuyến dã ngoại của bé Bông"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                />
+              </div>
+
+              <div class="sm:col-span-6">
+                <label for="cloudStoryTheme" class="block text-xs font-extrabold text-muted mb-1">Chủ đề</label>
+                <input
+                  id="cloudStoryTheme"
+                  type="text"
+                  maxlength="80"
+                  placeholder="VD: Gia đình · Tình bạn"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                />
+              </div>
+
+              <div class="sm:col-span-12">
+                <label for="cloudStorySummary" class="block text-xs font-extrabold text-muted mb-1">Mô tả ngắn</label>
+                <input
+                  id="cloudStorySummary"
+                  type="text"
+                  maxlength="300"
+                  placeholder="Một câu ngắn giới thiệu câu chuyện..."
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                />
+              </div>
+
+              <div class="sm:col-span-6">
+                <label for="cloudStoryHeading" class="block text-xs font-extrabold text-muted mb-1">Tiêu đề trang 1</label>
+                <input
+                  id="cloudStoryHeading"
+                  type="text"
+                  required
+                  maxlength="120"
+                  placeholder="VD: Buổi sáng nắng đẹp"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                />
+              </div>
+
+              <div class="sm:col-span-6">
+                <label for="cloudStoryImagePick" class="block text-xs font-extrabold text-muted mb-1">Chọn nhanh ảnh từ Kho Firebase</label>
+                <select
+                  id="cloudStoryImagePick"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                >
+                  <option value="">-- Tự nhập URL bên dưới --</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-6">
+                <label for="cloudStoryImageUrl" class="block text-xs font-extrabold text-muted mb-1">URL ảnh bìa &amp; trang 1 (https:// hoặc ./)</label>
+                <input
+                  id="cloudStoryImageUrl"
+                  type="text"
+                  required
+                  maxlength="1000"
+                  placeholder="./src/assets/images/story_cat_0.webp"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                />
+              </div>
+
+              <div class="sm:col-span-6">
+                <label for="cloudStoryAudioPick" class="block text-xs font-extrabold text-muted mb-1">Chọn nhanh âm thanh từ Kho Firebase (tuỳ chọn)</label>
+                <select
+                  id="cloudStoryAudioPick"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                >
+                  <option value="">-- Không dùng hoặc tự nhập URL --</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-12">
+                <label for="cloudStoryAudioUrl" class="block text-xs font-extrabold text-muted mb-1">URL âm thanh trang 1 (tuỳ chọn)</label>
+                <input
+                  id="cloudStoryAudioUrl"
+                  type="text"
+                  maxlength="1000"
+                  placeholder="./audio/s2_cat_0.mp3 hoặc https://..."
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                />
+              </div>
+
+              <div class="sm:col-span-12">
+                <label for="cloudStoryText" class="block text-xs font-extrabold text-muted mb-1">Lời kể trang 1</label>
+                <textarea
+                  id="cloudStoryText"
+                  required
+                  rows="3"
+                  maxlength="600"
+                  placeholder="Sáng nay trời trong xanh, bé Bông cùng cún con chạy ra vườn hái hoa..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-[#FAF8F4] text-sm font-bold text-ink"
+                ></textarea>
+              </div>
+
+              <div class="sm:col-span-12 flex justify-end">
+                <button
+                  id="cloudStorySubmitBtn"
+                  type="submit"
+                  class="tap-btn min-h-[46px] px-5 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-white text-sm font-extrabold cursor-pointer shadow-sm"
+                >
+                  Lưu truyện lên Firebase
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="cloudStoriesList" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- =========================================================
+       MODAL FLASHCARD TRÁI CÂY & ĐỒ VẬT TRONG NHÀ
+       ========================================================= -->
+  <div
+    id="topicFlashcardModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="topicModalVi"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-stone-900/55"
+  >
+    <div
+      id="topicFlashcardBox"
+      class="animate-modal-in relative w-full max-w-md bg-white rounded-[30px] shadow-2xl border border-white overflow-hidden max-h-[94dvh] flex flex-col"
+    >
+      <div class="flex items-center justify-between px-4 pt-3.5 pb-1">
+        <span id="topicModalCounter" class="text-xs font-extrabold text-muted" style="font-variant-numeric: tabular-nums;">1 / 18</span>
+        <button
+          id="topicModalCloseBtn"
+          type="button"
+          aria-label="Đóng thẻ"
+          class="tap-btn w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 text-ink text-lg font-black flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="px-5 pt-1 pb-5 flex-1 overflow-y-auto space-y-4">
+        <div class="relative w-full aspect-square max-h-[300px] mx-auto rounded-[24px] bg-[#FAF4E8] overflow-hidden flex items-center justify-center p-3 border border-stone-200/60">
+          <img
+            id="topicModalImg"
+            src=""
+            alt=""
+            referrerpolicy="no-referrer"
+            class="w-full h-full object-contain"
+          />
+        </div>
+
+        <div class="text-center space-y-1">
+          <h3 id="topicModalVi" class="font-display text-3xl font-black text-ink leading-tight"></h3>
+          <p id="topicModalEn" class="text-base font-extrabold text-muted"></p>
+          <p id="topicModalFact" class="text-sm font-semibold text-stone-600 pt-1 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="topicModalSpeakViBtn"
+            type="button"
+            class="tap-btn min-h-[48px] px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-ink text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+          >
+            <span>🔊</span>
+            <span>Tiếng Việt</span>
+          </button>
+          <button
+            id="topicModalSpeakEnBtn"
+            type="button"
+            class="tap-btn min-h-[48px] px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-ink text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>🔤</span>
+            <span>Tiếng Anh</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button
+            id="topicModalPrevBtn"
+            type="button"
+            class="tap-btn min-h-[46px] px-4 py-2 rounded-2xl bg-white border border-stone-200 text-ink text-sm font-extrabold cursor-pointer"
+          >
+            ⬅️ Thẻ trước
+          </button>
+          <button
+            id="topicModalNextBtn"
+            type="button"
+            class="tap-btn min-h-[46px] px-4 py-2 rounded-2xl bg-ink hover:bg-stone-800 text-white text-sm font-extrabold cursor-pointer"
+          >
+            Thẻ sau ➡️
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================
        MODAL FLASHCARD ĐỘNG VẬT (THIẾT KẾ TỐI GIẢN MONTESSORI)
@@ -1480,7 +1975,7 @@
       ];
 
       const ANIMAL_MAP = new Map(ANIMALS.map((a) => [a.id, a]));
-      const getAnimalImgSrc = (id) => `./animals/${id}.webp`;
+      const getAnimalImgSrc = (id) => `./animals/${id}.webp?v=2`;
 
       /* ---------------------------------------------------------
          2. DỮ LIỆU CHỮ SỐ (1 - 20) & TRÁI CÂY VECTOR SẮC NÉT CHO TẬP ĐẾM
@@ -1760,7 +2255,7 @@
         };
         const playNext = () => {
           if (myToken !== speechToken || idx >= list.length) return;
-          voiceAudio.src = `./audio/${list[idx++]}.mp3`;
+          voiceAudio.src = `./audio/${list[idx++]}.mp3?v=2`;
           voiceAudio.onended = () => playNext();
           voiceAudio.onerror = fallback;
           const p = voiceAudio.play();
@@ -1971,8 +2466,14 @@
         els.modeAnimalsBtn.className = state.mode === 'animals' || state.mode === 'quiz' ? activeDrawer : inactiveDrawer;
         els.modeNumbersBtn.className = state.mode === 'numbers' ? activeDrawer : inactiveDrawer;
         document.getElementById('modeColorsBtn').className = state.mode === 'colors' ? activeDrawer : inactiveDrawer;
+        const fruitsBtn = document.getElementById('modeFruitsBtn');
+        if (fruitsBtn) fruitsBtn.className = state.mode === 'fruits' ? activeDrawer : inactiveDrawer;
+        const householdBtn = document.getElementById('modeHouseholdBtn');
+        if (householdBtn) householdBtn.className = state.mode === 'household' ? activeDrawer : inactiveDrawer;
         const storiesBtn = document.getElementById('modeStoriesBtn');
         if (storiesBtn) storiesBtn.className = state.mode === 'stories' ? activeDrawer : inactiveDrawer;
+        const cloudBtn = document.getElementById('modeCloudBtn');
+        if (cloudBtn) cloudBtn.className = state.mode === 'cloud' ? activeDrawer : inactiveDrawer;
 
         const subOn = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm';
         const subOff = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted';
@@ -1986,7 +2487,10 @@
           quiz: 'Đố vui con vật',
           numbers: 'Số & Tập đếm',
           colors: 'Nhận biết màu sắc',
+          fruits: 'Trái cây · 18 loại',
+          household: 'Đồ vật trong nhà · 16 món',
           stories: 'Truyện tranh cho bé',
+          cloud: 'Kho ảnh & âm thanh Firebase',
         };
         const subEl = document.getElementById('currentModeSubtitle');
         if (subEl) subEl.textContent = modeTitles[state.mode] || 'Bé Học Vui';
@@ -2845,6 +3349,7 @@
         if (state.numModalOpen) closeNumberModal();
         if (colorState.modalOpen) closeColorModal();
         clearTimeout(colorState.nextTimer);
+        if (typeof closeTopicModal === 'function') closeTopicModal();
         if (typeof stopStoryAutoPlayback === 'function') stopStoryAutoPlayback();
         stopSpeech();
         state.mode = newMode;
@@ -2854,7 +3359,11 @@
         els.numbersSection.classList.toggle('hidden', newMode !== 'numbers');
         els.quizSection.classList.toggle('hidden', newMode !== 'quiz');
         document.getElementById('colorsSection').classList.toggle('hidden', newMode !== 'colors');
+        document.getElementById('fruitsSection').classList.toggle('hidden', newMode !== 'fruits');
+        document.getElementById('householdSection').classList.toggle('hidden', newMode !== 'household');
         document.getElementById('storiesSection').classList.toggle('hidden', newMode !== 'stories');
+        const cloudSec = document.getElementById('cloudSection');
+        if (cloudSec) cloudSec.classList.toggle('hidden', newMode !== 'cloud');
 
         if (newMode === 'animals') {
           renderExploreGrid();
@@ -2862,11 +3371,17 @@
           renderNumbersSubTabs();
         } else if (newMode === 'colors') {
           renderColorSubTabs();
+        } else if (newMode === 'fruits') {
+          if (typeof renderTopicDeck === 'function') renderTopicDeck('fruits');
+        } else if (newMode === 'household') {
+          if (typeof renderTopicDeck === 'function') renderTopicDeck('household');
         } else if (newMode === 'quiz') {
           renderQuizCategoryBar();
           startQuizRound(true);
         } else if (newMode === 'stories') {
           if (typeof renderStoryShelf === 'function') renderStoryShelf();
+        } else if (newMode === 'cloud') {
+          if (typeof renderCloudHub === 'function') renderCloudHub();
         }
       }
 
@@ -2890,10 +3405,28 @@
         setAppMode('quiz');
       });
 
+      document.getElementById('modeFruitsBtn').addEventListener('click', () => {
+        playChime('tap');
+        setAppMode('fruits');
+      });
+
+      document.getElementById('modeHouseholdBtn').addEventListener('click', () => {
+        playChime('tap');
+        setAppMode('household');
+      });
+
       document.getElementById('modeStoriesBtn').addEventListener('click', () => {
         playChime('tap');
         setAppMode('stories');
       });
+
+      const modeCloudBtnEl = document.getElementById('modeCloudBtn');
+      if (modeCloudBtnEl) {
+        modeCloudBtnEl.addEventListener('click', () => {
+          playChime('tap');
+          setAppMode('cloud');
+        });
+      }
 
       if (els.toggleSearchBtn) {
         els.toggleSearchBtn.addEventListener('click', () => {
@@ -3967,6 +4500,28 @@
         updateStorySpeakingUI();
       }
 
+      let cloudStories = [];
+
+      function getAllStories() {
+        return [...STORIES, ...cloudStories];
+      }
+
+      function getStoryPageAudioSrc(page) {
+        if (!page) return '';
+        if (page.audioUrl) return page.audioUrl;
+        if (page.audioId) return `./audio/${page.audioId}.mp3?v=${STORY_AUDIO_VER}`;
+        return '';
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function preloadNextStoryPageAudio(story, currentIdx) {
         if (!story || currentIdx + 1 >= story.pages.length) return;
         const nextPage = story.pages[currentIdx + 1];
@@ -3978,9 +4533,10 @@
             img.src = nextPage.image;
           } catch (err) {}
         }
-        if (storyState.readMode === 'auto' && nextPage.audioId) {
+        const nextAudioSrc = getStoryPageAudioSrc(nextPage);
+        if (storyState.readMode === 'auto' && nextAudioSrc) {
           try {
-            storyPreloadAudio.src = `./audio/${nextPage.audioId}.mp3?v=${STORY_AUDIO_VER}`;
+            storyPreloadAudio.src = nextAudioSrc;
             storyPreloadAudio.load();
           } catch (err) {}
         }
@@ -4051,18 +4607,19 @@
         storyEls.readerView.classList.add('hidden');
         renderStoryModeToggles();
 
-        storyEls.booksGrid.innerHTML = STORIES.map(
+        const allStories = getAllStories();
+        storyEls.booksGrid.innerHTML = allStories.map(
           (story) => `
             <button
               type="button"
-              data-open-story="${story.id}"
+              data-open-story="${escapeHtml(story.id)}"
               class="montessori-card tap-btn group relative rounded-[26px] overflow-hidden text-left flex flex-col cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-300"
             >
               <!-- Minh họa bìa sách với gáy sách bên trái -->
-              <div class="relative w-full aspect-[4/3] bg-gradient-to-br ${story.accentBg} overflow-hidden">
+              <div class="relative w-full aspect-[4/3] bg-gradient-to-br ${story.accentBg || 'from-amber-100 to-orange-50'} overflow-hidden">
                 <img
-                  src="${story.cover}"
-                  alt="${story.title}"
+                  src="${escapeHtml(story.cover)}"
+                  alt="${escapeHtml(story.title)}"
                   loading="lazy"
                   decoding="async"
                   referrerpolicy="no-referrer"
@@ -4078,15 +4635,15 @@
                   <div class="flex items-center gap-2 text-xs font-semibold text-muted">
                     <span>${story.pages.length} trang</span>
                     <span aria-hidden="true">·</span>
-                    <span>${story.theme}</span>
+                    <span>${escapeHtml(story.theme)}</span>
                     <span aria-hidden="true">·</span>
-                    <span>${story.durationText}</span>
+                    <span>${escapeHtml(story.durationText)}</span>
                   </div>
                   <h3 class="font-display text-xl sm:text-2xl font-black text-ink leading-snug">
-                    ${story.title}
+                    ${escapeHtml(story.title)}
                   </h3>
                   <p class="text-sm font-medium text-muted leading-relaxed">
-                    ${story.summary}
+                    ${escapeHtml(story.summary)}
                   </p>
                 </div>
 
@@ -4103,16 +4660,17 @@
       function buildStorySpreadMarkup(story, pageIdx) {
         const page = story.pages[pageIdx];
         const isAuto = storyState.readMode === 'auto';
-        const curStoryIdx = STORIES.findIndex((s) => s.id === story.id);
-        const otherStory = STORIES[(curStoryIdx + 1) % STORIES.length];
+        const allStories = getAllStories();
+        const curStoryIdx = allStories.findIndex((s) => s.id === story.id);
+        const otherStory = allStories[(curStoryIdx + 1) % allStories.length];
         return `
           <div class="grid grid-cols-1 md:grid-cols-12 items-stretch min-h-[420px] md:min-h-[460px]">
             <!-- Trang trái: Tranh minh họa màu nước toàn khung -->
             <div class="md:col-span-7 relative bg-[#F8F3E8] p-3 sm:p-4 md:p-5 flex items-center justify-center">
               <div class="relative w-full aspect-[4/3] rounded-[20px] overflow-hidden bg-gradient-to-br ${story.accentBg} shadow-sm border border-stone-200/70">
                 <img
-                  src="${page.image}"
-                  alt="${page.alt}"
+                  src="${escapeHtml(page.image)}"
+                  alt="${escapeHtml(page.alt || page.heading)}"
                   decoding="async"
                   fetchpriority="high"
                   referrerpolicy="no-referrer"
@@ -4142,11 +4700,11 @@
                 </div>
 
                 <h3 class="font-display text-xl sm:text-2xl font-black text-ink leading-snug" style="text-wrap: balance;">
-                  ${page.heading}
+                  ${escapeHtml(page.heading)}
                 </h3>
 
                 <p class="font-display text-base sm:text-lg md:text-[19px] font-bold text-stone-700 leading-[1.72]">
-                  ${page.text}
+                  ${escapeHtml(page.text)}
                 </p>
 
                 ${
@@ -4154,10 +4712,10 @@
                     ? `
                       <div class="mt-3 p-4 rounded-2xl bg-amber-50/90 border border-amber-200/80 space-y-2">
                         <p class="text-xs font-extrabold text-amber-900">Ghi nhớ nhỏ cho bé</p>
-                        <p class="font-display text-sm sm:text-base font-black text-ink leading-snug">${page.moralLine}</p>
+                        <p class="font-display text-sm sm:text-base font-black text-ink leading-snug">${escapeHtml(page.moralLine)}</p>
                         ${
                           otherStory
-                            ? `<button type="button" data-switch-story="${otherStory.id}" class="tap-btn mt-1 min-h-[42px] px-4 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs sm:text-sm font-extrabold cursor-pointer hover:bg-amber-100/70">📖 Đọc tiếp: ${otherStory.title}</button>`
+                            ? `<button type="button" data-switch-story="${escapeHtml(otherStory.id)}" class="tap-btn mt-1 min-h-[42px] px-4 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs sm:text-sm font-extrabold cursor-pointer hover:bg-amber-100/70">📖 Đọc tiếp: ${escapeHtml(otherStory.title)}</button>`
                             : ''
                         }
                       </div>
@@ -4167,7 +4725,7 @@
               </div>
 
               <div class="flex items-center justify-between text-xs font-semibold text-stone-400 pt-2 border-t border-stone-200/60">
-                <span>${story.title}</span>
+                <span>${escapeHtml(story.title)}</span>
                 <span>${pageIdx < story.pages.length - 1 ? 'Vuốt hoặc bấm để lật trang →' : 'Hết truyện ⭐'}</span>
               </div>
 
@@ -4299,10 +4857,18 @@
           }
         };
 
+        const audioSrc = getStoryPageAudioSrc(page);
+        if (!audioSrc) {
+          storyState.isSpeaking = false;
+          storyState.turningSoon = false;
+          updateStorySpeakingUI();
+          return;
+        }
+
         try {
           storyAudio.pause();
         } catch (err) {}
-        storyAudio.src = `./audio/${page.audioId}.mp3?v=${STORY_AUDIO_VER}`;
+        storyAudio.src = audioSrc;
         storyAudio.currentTime = 0;
         storyAudio.load();
         const p = storyAudio.play();
@@ -4310,7 +4876,7 @@
       }
 
       function openStoryBook(storyId) {
-        const story = STORIES.find((s) => s.id === storyId);
+        const story = getAllStories().find((s) => s.id === storyId);
         if (!story) return;
         stopStoryAutoPlayback();
         storyState.activeStory = story;
@@ -4509,6 +5075,10 @@
           if (e.key === 'Escape') closeColorModal();
           if (e.key === 'ArrowRight') navigateColorModal(1);
           if (e.key === 'ArrowLeft') navigateColorModal(-1);
+        } else if (typeof topicModalState !== 'undefined' && topicModalState.open) {
+          if (e.key === 'Escape') closeTopicModal();
+          if (e.key === 'ArrowRight') navigateTopicModal(1);
+          if (e.key === 'ArrowLeft') navigateTopicModal(-1);
         } else if (state.mode === 'stories' && storyState.isReading) {
           if (e.key === 'Escape') renderStoryShelf();
           if (e.key === 'ArrowRight') turnStoryPage(1);
@@ -4523,11 +5093,918 @@
         });
       }
 
+      /* =========================================================
+         BỘ ĐIỀU KHIỂN KHO FIREBASE (ẢNH, ÂM THANH & TRUYỆN ĐÁM MÂY)
+         ========================================================= */
+      const cloudState = {
+        user: null,
+        activeTab: 'media', // 'media' | 'stories'
+        filterKind: 'all', // 'all' | 'image' | 'audio'
+        assets: [],
+        loading: false,
+        busy: false,
+        initialized: false,
+      };
+
+      const cloudEls = {
+        avatarWrap: document.getElementById('cloudAvatarWrap'),
+        headerTitle: document.getElementById('cloudHeaderTitle'),
+        headerSub: document.getElementById('cloudHeaderSub'),
+        signInBtn: document.getElementById('cloudSignInBtn'),
+        signInBigBtn: document.getElementById('cloudSignInBigBtn'),
+        signOutBtn: document.getElementById('cloudSignOutBtn'),
+        alertBox: document.getElementById('cloudAlertBox'),
+        alertText: document.getElementById('cloudAlertText'),
+        alertLink: document.getElementById('cloudAlertLink'),
+        signedOutBox: document.getElementById('cloudSignedOutBox'),
+        workspace: document.getElementById('cloudWorkspace'),
+        tabMediaBtn: document.getElementById('cloudTabMediaBtn'),
+        tabStoriesBtn: document.getElementById('cloudTabStoriesBtn'),
+        mediaPane: document.getElementById('cloudMediaPane'),
+        storiesPane: document.getElementById('cloudStoriesPane'),
+        seedStarterBtn: document.getElementById('cloudSeedStarterBtn'),
+        assetForm: document.getElementById('cloudAssetForm'),
+        assetTitle: document.getElementById('cloudAssetTitle'),
+        assetKind: document.getElementById('cloudAssetKind'),
+        assetCategory: document.getElementById('cloudAssetCategory'),
+        assetUrl: document.getElementById('cloudAssetUrl'),
+        assetSubmitBtn: document.getElementById('cloudAssetSubmitBtn'),
+        assetsCount: document.getElementById('cloudAssetsCount'),
+        assetsGrid: document.getElementById('cloudAssetsGrid'),
+        storyForm: document.getElementById('cloudStoryForm'),
+        storyTitle: document.getElementById('cloudStoryTitle'),
+        storyTheme: document.getElementById('cloudStoryTheme'),
+        storySummary: document.getElementById('cloudStorySummary'),
+        storyHeading: document.getElementById('cloudStoryHeading'),
+        storyImagePick: document.getElementById('cloudStoryImagePick'),
+        storyImageUrl: document.getElementById('cloudStoryImageUrl'),
+        storyAudioPick: document.getElementById('cloudStoryAudioPick'),
+        storyAudioUrl: document.getElementById('cloudStoryAudioUrl'),
+        storyText: document.getElementById('cloudStoryText'),
+        storySubmitBtn: document.getElementById('cloudStorySubmitBtn'),
+        storiesList: document.getElementById('cloudStoriesList'),
+      };
+
+      function showCloudAlert(message, consoleUrl = '') {
+        if (!cloudEls.alertBox) return;
+        if (!message) {
+          cloudEls.alertBox.classList.add('hidden');
+          cloudEls.alertText.textContent = '';
+          cloudEls.alertLink.classList.add('hidden');
+          return;
+        }
+        cloudEls.alertText.textContent = message;
+        if (consoleUrl) {
+          cloudEls.alertLink.href = consoleUrl;
+          cloudEls.alertLink.classList.remove('hidden');
+        } else {
+          cloudEls.alertLink.classList.add('hidden');
+        }
+        cloudEls.alertBox.classList.remove('hidden');
+      }
+
+      function formatBytes(bytes) {
+        const n = Number(bytes) || 0;
+        if (n <= 0) return 'Link ngoài';
+        if (n < 1024) return `${n} B`;
+        if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+        return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function populateStoryMediaPickers() {
+        const images = cloudState.assets.filter((a) => a.kind === 'image');
+        const audios = cloudState.assets.filter((a) => a.kind === 'audio');
+        if (cloudEls.storyImagePick) {
+          cloudEls.storyImagePick.innerHTML =
+            '<option value="">-- Tự nhập URL bên dưới --</option>' +
+            images.map((a) => `<option value="${escapeHtml(a.url)}">🖼️ ${escapeHtml(a.title)}</option>`).join('');
+        }
+        if (cloudEls.storyAudioPick) {
+          cloudEls.storyAudioPick.innerHTML =
+            '<option value="">-- Không dùng hoặc tự nhập URL --</option>' +
+            audios.map((a) => `<option value="${escapeHtml(a.url)}">🔊 ${escapeHtml(a.title)}</option>`).join('');
+        }
+      }
+
+      function renderCloudAssets() {
+        if (!cloudEls.assetsGrid) return;
+        const filtered =
+          cloudState.filterKind === 'all'
+            ? cloudState.assets
+            : cloudState.assets.filter((a) => a.kind === cloudState.filterKind);
+
+        cloudEls.assetsCount.textContent = `${filtered.length} tệp đã lưu`;
+
+        document.querySelectorAll('[data-cloud-filter]').forEach((btn) => {
+          const active = btn.getAttribute('data-cloud-filter') === cloudState.filterKind;
+          btn.className = active
+            ? 'tap-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-ink text-white'
+            : 'tap-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-white border border-stone-200 text-ink';
+        });
+
+        if (cloudState.loading) {
+          cloudEls.assetsGrid.innerHTML =
+            '<div class="sm:col-span-2 lg:col-span-3 text-center py-8 text-sm font-bold text-muted">Đang tải dữ liệu từ Firebase...</div>';
+          return;
+        }
+
+        if (!filtered.length) {
+          cloudEls.assetsGrid.innerHTML = `
+            <div class="sm:col-span-2 lg:col-span-3 montessori-card rounded-[24px] p-6 text-center space-y-2">
+              <p class="font-display text-lg font-black text-ink">Chưa có tệp nào trong mục này</p>
+              <p class="text-xs sm:text-sm font-medium text-muted">Bạn có thể tải ảnh/audio mới lên hoặc bấm <strong>"Lưu 5 mẫu từ app"</strong> để thử ngay.</p>
+            </div>`;
+          return;
+        }
+
+        const catLabels = { story: 'Truyện tranh', animal: 'Động vật', other: 'Khác' };
+        cloudEls.assetsGrid.innerHTML = filtered
+          .map((asset) => {
+            const isAudio = asset.kind === 'audio';
+            return `
+              <article class="montessori-card rounded-[24px] overflow-hidden flex flex-col bg-white">
+                <div class="relative ${isAudio ? 'bg-amber-50/70 p-4 flex flex-col justify-center min-h-[140px]' : 'aspect-[4/3] bg-stone-100'} overflow-hidden">
+                  ${
+                    isAudio
+                      ? `<div class="text-2xl mb-2">🔊</div>
+                         <audio controls preload="none" src="${escapeHtml(asset.url)}" class="w-full h-10"></audio>`
+                      : `<img src="${escapeHtml(asset.url)}" alt="${escapeHtml(asset.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`
+                  }
+                </div>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <p class="text-[11px] font-extrabold text-muted">
+                      ${isAudio ? 'Âm thanh' : 'Hình ảnh'} · ${escapeHtml(catLabels[asset.category] || 'Khác')} · ${formatBytes(asset.sizeBytes)}
+                    </p>
+                    <h4 class="font-display text-base font-black text-ink leading-snug mt-0.5 break-words">
+                      ${escapeHtml(asset.title)}
+                    </h4>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-copy-asset-url="${escapeHtml(asset.url)}"
+                      class="tap-btn flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-ink text-xs font-extrabold cursor-pointer"
+                    >
+                      Chép link
+                    </button>
+                    <button
+                      type="button"
+                      data-delete-asset-id="${escapeHtml(asset.id)}"
+                      class="tap-btn min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold cursor-pointer"
+                    >
+                      Xóa
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function renderCloudStoriesList() {
+        if (!cloudEls.storiesList) return;
+        if (!cloudStories.length) {
+          cloudEls.storiesList.innerHTML = `
+            <div class="montessori-card rounded-[24px] p-6 text-center space-y-1.5">
+              <p class="font-display text-lg font-black text-ink">Chưa có truyện trên Firebase</p>
+              <p class="text-xs sm:text-sm font-medium text-muted">Hãy tạo câu chuyện đầu tiên ở khung phía trên để lưu ảnh &amp; giọng đọc của gia đình nhé.</p>
+            </div>`;
+          return;
+        }
+
+        cloudEls.storiesList.innerHTML = cloudStories
+          .map(
+            (st) => `
+              <div class="montessori-card rounded-[24px] p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                  <img
+                    src="${escapeHtml(st.cover)}"
+                    alt="${escapeHtml(st.title)}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    class="w-full sm:w-28 aspect-[4/3] rounded-2xl object-cover bg-stone-100 shrink-0"
+                  />
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <p class="text-xs font-extrabold text-muted">${st.pages.length} trang · ${escapeHtml(st.theme)}</p>
+                    <h4 class="font-display text-lg font-black text-ink">${escapeHtml(st.title)}</h4>
+                    <p class="text-xs sm:text-sm font-medium text-muted line-clamp-2">${escapeHtml(st.summary)}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      data-open-cloud-story="${escapeHtml(st.id)}"
+                      class="tap-btn flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-ink text-xs font-extrabold cursor-pointer"
+                    >
+                      📖 Đọc ngay
+                    </button>
+                    <button
+                      type="button"
+                      data-toggle-add-page="${escapeHtml(st.cloudDocId)}"
+                      class="tap-btn min-h-[40px] px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-ink text-xs font-extrabold cursor-pointer"
+                    >
+                      + Thêm trang
+                    </button>
+                    <button
+                      type="button"
+                      data-delete-cloud-story="${escapeHtml(st.cloudDocId)}"
+                      class="tap-btn min-h-[40px] px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold cursor-pointer"
+                    >
+                      Xóa
+                    </button>
+                  </div>
+                </div>
+
+                <form
+                  data-add-page-form="${escapeHtml(st.cloudDocId)}"
+                  data-next-order="${st.pages.length}"
+                  class="hidden pt-3 border-t border-stone-200/80 grid grid-cols-1 sm:grid-cols-12 gap-2.5"
+                >
+                  <input name="heading" type="text" required maxlength="120" placeholder="Tiêu đề trang ${st.pages.length + 1}" class="sm:col-span-4 min-h-[42px] px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-xs font-bold text-ink" />
+                  <input name="imageUrl" type="text" required maxlength="1000" placeholder="URL ảnh trang (https:// hoặc ./)" class="sm:col-span-4 min-h-[42px] px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-xs font-bold text-ink" />
+                  <input name="audioUrl" type="text" maxlength="1000" placeholder="URL audio (tuỳ chọn)" class="sm:col-span-4 min-h-[42px] px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-xs font-bold text-ink" />
+                  <textarea name="text" required rows="2" maxlength="600" placeholder="Lời kể của trang này..." class="sm:col-span-9 px-3 py-2 rounded-xl border border-stone-200 bg-[#FAF8F4] text-xs font-bold text-ink"></textarea>
+                  <div class="sm:col-span-3 flex items-end">
+                    <button type="submit" class="tap-btn w-full min-h-[42px] px-3 py-2 rounded-xl bg-ink text-white text-xs font-extrabold cursor-pointer">
+                      Lưu trang ${st.pages.length + 1}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      function renderCloudHub() {
+        const user = cloudState.user;
+        const signedIn = Boolean(user);
+
+        cloudEls.signInBtn.classList.toggle('hidden', signedIn);
+        cloudEls.signOutBtn.classList.toggle('hidden', !signedIn);
+        cloudEls.signedOutBox.classList.toggle('hidden', signedIn);
+        cloudEls.workspace.classList.toggle('hidden', !signedIn);
+
+        if (signedIn) {
+          cloudEls.headerTitle.textContent = user.displayName || 'Kho Firebase của bạn';
+          cloudEls.headerSub.textContent = user.email || 'Đã đồng bộ dữ liệu trên Firebase';
+          if (user.photoURL) {
+            cloudEls.avatarWrap.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`;
+          } else {
+            cloudEls.avatarWrap.textContent = '☁️';
+          }
+        } else {
+          cloudEls.headerTitle.textContent = 'Kho ảnh & âm thanh Firebase';
+          cloudEls.headerSub.textContent =
+            'Đăng nhập Google để lưu danh mục ảnh, audio và tạo truyện riêng đồng bộ trên Firestore miễn phí.';
+          cloudEls.avatarWrap.textContent = '☁️';
+        }
+
+        const subOn = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm';
+        const subOff = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted';
+        cloudEls.tabMediaBtn.className = cloudState.activeTab === 'media' ? subOn : subOff;
+        cloudEls.tabStoriesBtn.className = cloudState.activeTab === 'stories' ? subOn : subOff;
+        cloudEls.mediaPane.classList.toggle('hidden', cloudState.activeTab !== 'media');
+        cloudEls.storiesPane.classList.toggle('hidden', cloudState.activeTab !== 'stories');
+
+        populateStoryMediaPickers();
+        renderCloudAssets();
+        renderCloudStoriesList();
+      }
+
+      async function refreshCloudData() {
+        const hub = window.FirebaseMediaHub;
+        if (!hub || !cloudState.user) {
+          cloudState.assets = [];
+          cloudStories = [];
+          renderCloudHub();
+          if (state.mode === 'stories' && !storyState.isReading) renderStoryShelf();
+          return;
+        }
+        cloudState.loading = true;
+        renderCloudAssets();
+        try {
+          const [assets, stories] = await Promise.all([hub.loadMediaAssets(), hub.loadCloudStories()]);
+          cloudState.assets = assets || [];
+          cloudStories = stories || [];
+          showCloudAlert('');
+        } catch (err) {
+          showCloudAlert('Không thể tải dữ liệu Firebase. Vui lòng kiểm tra mạng hoặc thử đăng nhập lại.');
+        } finally {
+          cloudState.loading = false;
+          renderCloudHub();
+          if (state.mode === 'stories' && !storyState.isReading) renderStoryShelf();
+        }
+      }
+
+      function startFirebaseIntegration() {
+        if (cloudState.initialized || !window.FirebaseMediaHub) return;
+        cloudState.initialized = true;
+        window.FirebaseMediaHub.initFirebase(({ user }) => {
+          cloudState.user = user || null;
+          renderCloudHub();
+          if (user) {
+            refreshCloudData();
+          } else {
+            cloudState.assets = [];
+            cloudStories = [];
+            if (state.mode === 'stories' && !storyState.isReading) renderStoryShelf();
+          }
+        }).catch(() => {
+          showCloudAlert('Chưa kết nối được với Firebase. Hãy tải lại trang sau vài giây nhé.');
+        });
+      }
+
+      async function handleCloudSignIn() {
+        const hub = window.FirebaseMediaHub;
+        if (!hub) {
+          showCloudAlert('Firebase đang khởi tạo, bạn thử bấm lại sau 1 giây nhé.');
+          return;
+        }
+        showCloudAlert('');
+        try {
+          await hub.signInWithGoogle();
+          showToast('Đã đăng nhập Firebase thành công!');
+        } catch (err) {
+          if (err && err.code === 'auth/popup-closed-by-user') return;
+          showCloudAlert('Đăng nhập Google chưa hoàn tất. Hãy cho phép cửa sổ bật lên (popup) và thử lại.');
+        }
+      }
+
+      cloudEls.signInBtn.addEventListener('click', handleCloudSignIn);
+      cloudEls.signInBigBtn.addEventListener('click', handleCloudSignIn);
+      cloudEls.signOutBtn.addEventListener('click', async () => {
+        if (!window.FirebaseMediaHub) return;
+        await window.FirebaseMediaHub.logOut();
+        showToast('Đã đăng xuất khỏi Firebase.');
+      });
+
+      cloudEls.tabMediaBtn.addEventListener('click', () => {
+        cloudState.activeTab = 'media';
+        renderCloudHub();
+      });
+      cloudEls.tabStoriesBtn.addEventListener('click', () => {
+        cloudState.activeTab = 'stories';
+        renderCloudHub();
+      });
+
+      cloudEls.storyImagePick.addEventListener('change', () => {
+        if (cloudEls.storyImagePick.value) {
+          cloudEls.storyImageUrl.value = cloudEls.storyImagePick.value;
+        }
+      });
+      cloudEls.storyAudioPick.addEventListener('change', () => {
+        if (cloudEls.storyAudioPick.value) {
+          cloudEls.storyAudioUrl.value = cloudEls.storyAudioPick.value;
+        }
+      });
+
+      document.querySelectorAll('[data-cloud-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          cloudState.filterKind = btn.getAttribute('data-cloud-filter') || 'all';
+          renderCloudAssets();
+        });
+      });
+
+      cloudEls.seedStarterBtn.addEventListener('click', async () => {
+        if (cloudState.busy || !window.FirebaseMediaHub) return;
+        cloudState.busy = true;
+        cloudEls.seedStarterBtn.disabled = true;
+        cloudEls.seedStarterBtn.textContent = 'Đang lưu mẫu...';
+        try {
+          const added = await window.FirebaseMediaHub.syncStarterCatalogToFirestore();
+          showToast(added > 0 ? `Đã lưu ${added} tệp mẫu lên Firestore!` : 'Các tệp mẫu đã có sẵn trong kho.');
+          await refreshCloudData();
+        } catch (err) {
+          showCloudAlert(err && err.message ? err.message : 'Không thể lưu tệp mẫu lên Firebase.');
+        } finally {
+          cloudState.busy = false;
+          cloudEls.seedStarterBtn.disabled = false;
+          cloudEls.seedStarterBtn.textContent = '✨ Lưu 5 mẫu từ app';
+        }
+      });
+
+      cloudEls.assetForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (cloudState.busy || !window.FirebaseMediaHub) return;
+        const title = cloudEls.assetTitle.value.trim();
+        const kind = cloudEls.assetKind.value;
+        const category = cloudEls.assetCategory.value;
+        showCloudAlert('');
+
+        cloudState.busy = true;
+        cloudEls.assetSubmitBtn.disabled = true;
+        cloudEls.assetSubmitBtn.textContent = 'Đang lưu...';
+        try {
+          const url = cloudEls.assetUrl.value.trim();
+          await window.FirebaseMediaHub.createMediaAssetRecord({ title, kind, category, url });
+          cloudEls.assetForm.reset();
+          showToast('Đã lưu lên Firebase!');
+          await refreshCloudData();
+        } catch (err) {
+          showCloudAlert(err && err.message ? err.message : 'Chưa thể lưu tệp lên Firebase.');
+        } finally {
+          cloudState.busy = false;
+          cloudEls.assetSubmitBtn.disabled = false;
+          cloudEls.assetSubmitBtn.textContent = 'Lưu lên Firebase';
+        }
+      });
+
+      cloudEls.assetsGrid.addEventListener('click', async (e) => {
+        const copyBtn = e.target.closest('[data-copy-asset-url]');
+        if (copyBtn) {
+          const url = copyBtn.getAttribute('data-copy-asset-url');
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast('Đã chép đường dẫn tệp!');
+          } catch (err) {
+            showToast('Đường dẫn: ' + url);
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-delete-asset-id]');
+        if (delBtn && window.FirebaseMediaHub) {
+          const id = delBtn.getAttribute('data-delete-asset-id');
+          const asset = cloudState.assets.find((a) => a.id === id);
+          if (!asset) return;
+          delBtn.disabled = true;
+          delBtn.textContent = '...';
+          try {
+            await window.FirebaseMediaHub.deleteMediaAsset(asset);
+            showToast('Đã xóa tệp khỏi Firebase.');
+            await refreshCloudData();
+          } catch (err) {
+            showCloudAlert('Không thể xóa tệp này.');
+            delBtn.disabled = false;
+            delBtn.textContent = 'Xóa';
+          }
+        }
+      });
+
+      cloudEls.storyForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (cloudState.busy || !window.FirebaseMediaHub) return;
+        showCloudAlert('');
+        cloudState.busy = true;
+        cloudEls.storySubmitBtn.disabled = true;
+        cloudEls.storySubmitBtn.textContent = 'Đang lưu truyện...';
+        try {
+          await window.FirebaseMediaHub.createCloudStoryWithPage({
+            title: cloudEls.storyTitle.value,
+            theme: cloudEls.storyTheme.value,
+            summary: cloudEls.storySummary.value,
+            coverUrl: cloudEls.storyImageUrl.value,
+            heading: cloudEls.storyHeading.value,
+            text: cloudEls.storyText.value,
+            imageUrl: cloudEls.storyImageUrl.value,
+            audioUrl: cloudEls.storyAudioUrl.value,
+          });
+          cloudEls.storyForm.reset();
+          showToast('Đã lưu truyện mới lên Firebase!');
+          await refreshCloudData();
+        } catch (err) {
+          showCloudAlert(err && err.message ? err.message : 'Chưa thể lưu truyện lên Firebase.');
+        } finally {
+          cloudState.busy = false;
+          cloudEls.storySubmitBtn.disabled = false;
+          cloudEls.storySubmitBtn.textContent = 'Lưu truyện lên Firebase';
+        }
+      });
+
+      cloudEls.storiesList.addEventListener('click', async (e) => {
+        const openBtn = e.target.closest('[data-open-cloud-story]');
+        if (openBtn) {
+          const id = openBtn.getAttribute('data-open-cloud-story');
+          setAppMode('stories');
+          openStoryBook(id);
+          return;
+        }
+        const toggleBtn = e.target.closest('[data-toggle-add-page]');
+        if (toggleBtn) {
+          const docId = toggleBtn.getAttribute('data-toggle-add-page');
+          const form = cloudEls.storiesList.querySelector(`[data-add-page-form="${docId}"]`);
+          if (form) form.classList.toggle('hidden');
+          return;
+        }
+        const delBtn = e.target.closest('[data-delete-cloud-story]');
+        if (delBtn && window.FirebaseMediaHub) {
+          const docId = delBtn.getAttribute('data-delete-cloud-story');
+          const st = cloudStories.find((s) => s.cloudDocId === docId);
+          if (!st) return;
+          delBtn.disabled = true;
+          delBtn.textContent = '...';
+          try {
+            await window.FirebaseMediaHub.deleteCloudStory(
+              docId,
+              st.pages.map((p) => p.id).filter(Boolean)
+            );
+            showToast('Đã xóa truyện khỏi Firebase.');
+            await refreshCloudData();
+          } catch (err) {
+            showCloudAlert('Không thể xóa truyện này.');
+            delBtn.disabled = false;
+            delBtn.textContent = 'Xóa';
+          }
+        }
+      });
+
+      cloudEls.storiesList.addEventListener('submit', async (e) => {
+        const form = e.target.closest('[data-add-page-form]');
+        if (!form || !window.FirebaseMediaHub) return;
+        e.preventDefault();
+        const storyDocId = form.getAttribute('data-add-page-form');
+        const pageOrder = Number(form.getAttribute('data-next-order')) || 1;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          await window.FirebaseMediaHub.addCloudStoryPage({
+            storyDocId,
+            pageOrder,
+            heading: form.elements.heading.value,
+            imageUrl: form.elements.imageUrl.value,
+            audioUrl: form.elements.audioUrl.value,
+            text: form.elements.text.value,
+          });
+          showToast(`Đã thêm trang ${pageOrder + 1} vào truyện!`);
+          await refreshCloudData();
+        } catch (err) {
+          showCloudAlert(err && err.message ? err.message : 'Chưa thể thêm trang mới.');
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      window.addEventListener('firebase-hub-ready', startFirebaseIntegration);
+      if (window.FirebaseMediaHub) startFirebaseIntegration();
+
+      /* =========================================================
+         CHẾ ĐỘ TRÁI CÂY (18 LOẠI) & ĐỒ VẬT TRONG NHÀ (16 MÓN)
+         Lồng tiếng Miền Tây (Ngọc Lan) + Thẻ học + Đố vui
+         ========================================================= */
+      const TOPIC_DECKS = {
+        fruits: {
+          folder: 'fruits',
+          audioPrefix: 'fr_',
+          categories: [
+            { id: 'all', label: 'Tất cả (18)' },
+            { id: 'tropical', label: 'Trái cây vườn Việt' },
+            { id: 'classic', label: 'Trái cây quen thuộc' },
+          ],
+          items: [
+            { id: 'apple', cat: 'classic', vi: 'Trái táo', en: 'Apple', fact: 'Trái táo đỏ au, ăn giòn rụm và ngọt mát lắm nè!' },
+            { id: 'banana', cat: 'tropical', vi: 'Trái chuối', en: 'Banana', fact: 'Chuối chín vàng ươm, mềm ngọt và rất giàu năng lượng.' },
+            { id: 'orange', cat: 'classic', vi: 'Trái cam', en: 'Orange', fact: 'Cam mọng nước có nhiều vitamin C giúp bé luôn khỏe mạnh.' },
+            { id: 'watermelon', cat: 'tropical', vi: 'Trái dưa hấu', en: 'Watermelon', fact: 'Dưa hấu vỏ xanh ruột đỏ, ăn ngày nắng nóng mát rượi luôn!' },
+            { id: 'mango', cat: 'tropical', vi: 'Trái xoài', en: 'Mango', fact: 'Xoài chín vàng ươm, thơm lừng và ngọt lịm.' },
+            { id: 'grape', cat: 'classic', vi: 'Chùm nho', en: 'Grapes', fact: 'Chùm nho tím tròn xoe mọc thành từng chùm rất xinh.' },
+            { id: 'strawberry', cat: 'classic', vi: 'Trái dâu tây', en: 'Strawberry', fact: 'Dâu tây đỏ mọng hình trái tim, có vị chua chua ngọt ngọt.' },
+            { id: 'pineapple', cat: 'tropical', vi: 'Trái thơm', en: 'Pineapple', fact: 'Trái thơm có chiếc vương miện lá xanh trên đầu, mùi thơm ngào ngạt.' },
+            { id: 'dragonfruit', cat: 'tropical', vi: 'Trái thanh long', en: 'Dragon fruit', fact: 'Thanh long vỏ hồng rực, bên trong ruột trắng có nhiều hạt đen li ti.' },
+            { id: 'coconut', cat: 'tropical', vi: 'Trái dừa', en: 'Coconut', fact: 'Trái dừa xanh miền Tây có nước ngọt mát uống rất đã khát!' },
+            { id: 'avocado', cat: 'tropical', vi: 'Trái bơ', en: 'Avocado', fact: 'Trái bơ dẻo béo, xay sinh tố cho bé uống ngon tuyệt vời.' },
+            { id: 'pear', cat: 'classic', vi: 'Trái lê', en: 'Pear', fact: 'Trái lê hình giọt nước, cắn vào giòn và nhiều nước mát.' },
+            { id: 'peach', cat: 'classic', vi: 'Trái đào', en: 'Peach', fact: 'Trái đào má hồng mịn màng, thơm dịu nhẹ rất dễ thương.' },
+            { id: 'kiwi', cat: 'classic', vi: 'Trái kiwi', en: 'Kiwi', fact: 'Kiwi vỏ nâu có lông mịn, cắt ra bên trong xanh biếc đẹp mắt.' },
+            { id: 'papaya', cat: 'tropical', vi: 'Trái đu đủ', en: 'Papaya', fact: 'Đu đủ chín mềm màu cam tươi, ăn tốt cho bụng của bé lắm.' },
+            { id: 'rambutan', cat: 'tropical', vi: 'Trái chôm chôm', en: 'Rambutan', fact: 'Chôm chôm có nhiều râu đỏ mềm, tách vỏ ra thấy cùi trắng giòn ngọt.' },
+            { id: 'mangosteen', cat: 'tropical', vi: 'Trái măng cụt', en: 'Mangosteen', fact: 'Măng cụt vỏ tím đậm, bên trong có từng múi trắng như hoa.' },
+            { id: 'jackfruit', cat: 'tropical', vi: 'Trái mít', en: 'Jackfruit', fact: 'Trái mít có nhiều múi vàng ươm, thơm ngọt đặc trưng miền quê.' },
+          ],
+        },
+        household: {
+          folder: 'household',
+          audioPrefix: 'ho_',
+          categories: [
+            { id: 'all', label: 'Tất cả (16)' },
+            { id: 'living', label: 'Phòng khách' },
+            { id: 'bedroom', label: 'Phòng ngủ' },
+            { id: 'kitchen', label: 'Bếp & Ăn uống' },
+            { id: 'personal', label: 'Đồ của bé' },
+          ],
+          items: [
+            { id: 'table', cat: 'living', vi: 'Cái bàn', en: 'Table', fact: 'Cái bàn gỗ vững chãi để cả nhà ăn cơm và bé ngồi học bài.' },
+            { id: 'chair', cat: 'living', vi: 'Cái ghế', en: 'Chair', fact: 'Cái ghế giúp bé ngồi ngay ngắn khi vẽ tranh và đọc sách.' },
+            { id: 'bed', cat: 'bedroom', vi: 'Cái giường', en: 'Bed', fact: 'Cái giường êm ái là nơi bé đắp mền ngủ thật ngon mỗi tối.' },
+            { id: 'tv', cat: 'living', vi: 'Cái tivi', en: 'Television', fact: 'Cái tivi chiếu phim hoạt hình; bé nhớ xem vừa đủ để giữ mắt khỏe nha!' },
+            { id: 'clock', cat: 'living', vi: 'Cái đồng hồ', en: 'Clock', fact: 'Đồng hồ tích tắc báo giờ dậy, giờ ăn và giờ đi ngủ cho cả nhà.' },
+            { id: 'lamp', cat: 'bedroom', vi: 'Cái đèn bàn', en: 'Lamp', fact: 'Đèn bàn tỏa ánh sáng dịu ấm giúp bé đọc truyện tranh rõ hơn.' },
+            { id: 'fan', cat: 'living', vi: 'Cái quạt máy', en: 'Fan', fact: 'Quạt máy quay vù vù thổi gió mát rượi những ngày trời nóng.' },
+            { id: 'fridge', cat: 'kitchen', vi: 'Cái tủ lạnh', en: 'Refrigerator', fact: 'Tủ lạnh giữ cho trái cây, sữa và thức ăn luôn tươi mát.' },
+            { id: 'cup', cat: 'kitchen', vi: 'Cái ly', en: 'Cup', fact: 'Cái ly dùng để rót nước lọc và sữa cho bé uống mỗi ngày.' },
+            { id: 'bowl', cat: 'kitchen', vi: 'Cái chén', en: 'Bowl', fact: 'Cái chén xinh xắn dùng để đựng cơm và canh nóng hổi.' },
+            { id: 'spoon', cat: 'kitchen', vi: 'Cái muỗng', en: 'Spoon', fact: 'Bé tập cầm cái muỗng gọn gàng để tự xúc cơm ăn giỏi quá!' },
+            { id: 'book', cat: 'personal', vi: 'Quyển sách', en: 'Book', fact: 'Quyển sách có bao nhiêu hình đẹp và câu chuyện hay cho bé khám phá.' },
+            { id: 'slippers', cat: 'personal', vi: 'Đôi dép', en: 'Slippers', fact: 'Đôi dép êm giúp bảo vệ bàn chân nhỏ của bé luôn sạch sẽ.' },
+            { id: 'hat', cat: 'personal', vi: 'Cái nón', en: 'Hat', fact: 'Ra ngoài trời nắng, bé nhớ đội cái nón xinh để che đầu nha!' },
+            { id: 'toothbrush', cat: 'personal', vi: 'Bàn chải đánh răng', en: 'Toothbrush', fact: 'Sáng và tối bé đánh răng sạch bong để hàm răng luôn trắng bóng.' },
+            { id: 'pillow', cat: 'bedroom', vi: 'Cái gối', en: 'Pillow', fact: 'Cái gối mềm êm nâng đỡ đầu bé ngủ say giấc đến sáng.' },
+          ],
+        },
+      };
+
+      const topicState = {
+        fruits: { sub: 'cards', cat: 'all', streak: 0, target: null, locked: false, timer: null },
+        household: { sub: 'cards', cat: 'all', streak: 0, target: null, locked: false, timer: null },
+      };
+
+      const topicModalState = { open: false, deckKey: 'fruits', list: [], index: 0 };
+
+      const topicModalEls = {
+        modal: document.getElementById('topicFlashcardModal'),
+        box: document.getElementById('topicFlashcardBox'),
+        counter: document.getElementById('topicModalCounter'),
+        closeBtn: document.getElementById('topicModalCloseBtn'),
+        img: document.getElementById('topicModalImg'),
+        vi: document.getElementById('topicModalVi'),
+        en: document.getElementById('topicModalEn'),
+        fact: document.getElementById('topicModalFact'),
+        speakViBtn: document.getElementById('topicModalSpeakViBtn'),
+        speakEnBtn: document.getElementById('topicModalSpeakEnBtn'),
+        prevBtn: document.getElementById('topicModalPrevBtn'),
+        nextBtn: document.getElementById('topicModalNextBtn'),
+      };
+
+      function getTopicImgSrc(deckKey, itemId) {
+        return `./${TOPIC_DECKS[deckKey].folder}/${itemId}.webp`;
+      }
+
+      function getTopicAudioId(deckKey, itemId) {
+        return `${TOPIC_DECKS[deckKey].audioPrefix}${itemId}`;
+      }
+
+      function speakTopicItemVi(deckKey, item) {
+        if (!item) return;
+        playAudioClips([getTopicAudioId(deckKey, item.id)], item.vi);
+      }
+
+      function getFilteredTopicItems(deckKey) {
+        const deck = TOPIC_DECKS[deckKey];
+        const cat = topicState[deckKey].cat;
+        if (cat === 'all') return deck.items;
+        return deck.items.filter((it) => it.cat === cat);
+      }
+
+      function renderTopicDeck(deckKey) {
+        const st = topicState[deckKey];
+        const deck = TOPIC_DECKS[deckKey];
+        const subCardsBtn = document.getElementById(`${deckKey}SubCardsBtn`);
+        const subQuizBtn = document.getElementById(`${deckKey}SubQuizBtn`);
+        const cardsPane = document.getElementById(`${deckKey}CardsPane`);
+        const quizPane = document.getElementById(`${deckKey}QuizPane`);
+
+        const onCls = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer bg-white text-ink shadow-sm';
+        const offCls = 'tap-btn min-h-[42px] rounded-xl text-sm font-extrabold cursor-pointer text-muted';
+        subCardsBtn.className = st.sub === 'cards' ? onCls : offCls;
+        subQuizBtn.className = st.sub === 'quiz' ? onCls : offCls;
+        cardsPane.classList.toggle('hidden', st.sub !== 'cards');
+        quizPane.classList.toggle('hidden', st.sub !== 'quiz');
+
+        if (st.sub === 'cards') {
+          clearTimeout(st.timer);
+          const filterBar = document.getElementById(`${deckKey}FilterBar`);
+          filterBar.innerHTML = deck.categories
+            .map((c) => {
+              const active = st.cat === c.id;
+              return `
+                <button
+                  type="button"
+                  data-topic-filter="${c.id}"
+                  class="tap-btn min-h-[38px] px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer border ${
+                    active ? 'bg-ink text-white border-ink shadow-sm' : 'bg-white text-ink border-stone-200/90'
+                  }"
+                >
+                  ${c.label}
+                </button>
+              `;
+            })
+            .join('');
+
+          const list = getFilteredTopicItems(deckKey);
+          const grid = document.getElementById(`${deckKey}Grid`);
+          grid.innerHTML = list
+            .map(
+              (item, idx) => `
+                <article
+                  data-topic-idx="${idx}"
+                  role="button"
+                  tabindex="0"
+                  class="montessori-card rounded-[24px] overflow-hidden flex flex-col cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-300"
+                >
+                  <div class="relative w-full aspect-square bg-[#FAF4E8] flex items-center justify-center p-2">
+                    <img
+                      src="${getTopicImgSrc(deckKey, item.id)}"
+                      alt="${item.vi}"
+                      loading="${idx < 8 ? 'eager' : 'lazy'}"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      class="w-full h-full object-contain"
+                    />
+                    <button
+                      type="button"
+                      data-topic-speak="${item.id}"
+                      aria-label="Nghe đọc ${item.vi}"
+                      class="tap-btn absolute top-2 right-2 w-9 h-9 rounded-full bg-white/95 shadow-sm border border-amber-100 text-sm flex items-center justify-center cursor-pointer z-10"
+                    >
+                      🔊
+                    </button>
+                  </div>
+                  <div class="px-3 py-2.5 sm:py-3 text-center bg-white border-t border-stone-100">
+                    <h3 class="font-display text-base sm:text-lg font-black text-ink leading-tight truncate">${item.vi}</h3>
+                    <p class="text-xs font-bold text-muted mt-0.5 truncate">${item.en}</p>
+                  </div>
+                </article>
+              `
+            )
+            .join('');
+        } else {
+          startTopicQuizRound(deckKey, true);
+        }
+      }
+
+      function startTopicQuizRound(deckKey, speakPrompt = true) {
+        const st = topicState[deckKey];
+        const items = TOPIC_DECKS[deckKey].items;
+        clearTimeout(st.timer);
+        st.locked = false;
+
+        const pool = items.filter((it) => !st.target || it.id !== st.target.id);
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        st.target = target;
+
+        const others = items
+          .filter((it) => it.id !== target.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const choices = [target, ...others].sort(() => Math.random() - 0.5);
+
+        document.getElementById(`${deckKey}QuizPrompt`).textContent = `Đố bé đâu là ${target.vi}?`;
+        document.getElementById(`${deckKey}QuizStreak`).textContent = `⭐ ${st.streak}`;
+
+        const optionsEl = document.getElementById(`${deckKey}QuizOptions`);
+        optionsEl.innerHTML = choices
+          .map(
+            (ch) => `
+              <button
+                type="button"
+                data-topic-choice="${ch.id}"
+                class="montessori-card tap-btn rounded-[24px] overflow-hidden p-2.5 sm:p-3 flex flex-col items-center gap-2 cursor-pointer border-2 border-transparent focus:outline-none focus:ring-4 focus:ring-amber-300"
+              >
+                <div class="w-full aspect-square rounded-[18px] bg-[#FAF4E8] p-2 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="${getTopicImgSrc(deckKey, ch.id)}"
+                    alt="${ch.vi}"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-contain"
+                  />
+                </div>
+                <span class="font-display text-sm sm:text-base font-black text-ink truncate max-w-full">${ch.vi}</span>
+              </button>
+            `
+          )
+          .join('');
+
+        if (speakPrompt) {
+          playAudioClips(['p_do_be', getTopicAudioId(deckKey, target.id)], `Đố bé đâu là ${target.vi}?`);
+        }
+      }
+
+      function renderTopicModalContent() {
+        const item = topicModalState.list[topicModalState.index];
+        if (!item) return;
+        topicModalEls.counter.textContent = `${topicModalState.index + 1} / ${topicModalState.list.length}`;
+        topicModalEls.img.src = getTopicImgSrc(topicModalState.deckKey, item.id);
+        topicModalEls.img.alt = item.vi;
+        topicModalEls.vi.textContent = item.vi;
+        topicModalEls.en.textContent = item.en;
+        topicModalEls.fact.textContent = item.fact;
+      }
+
+      function openTopicModal(deckKey, index) {
+        const list = getFilteredTopicItems(deckKey);
+        if (!list.length) return;
+        topicModalState.open = true;
+        topicModalState.deckKey = deckKey;
+        topicModalState.list = list;
+        topicModalState.index = Math.max(0, Math.min(index, list.length - 1));
+        renderTopicModalContent();
+        topicModalEls.modal.classList.remove('hidden');
+        topicModalEls.modal.classList.add('flex');
+        speakTopicItemVi(deckKey, list[topicModalState.index]);
+      }
+
+      function closeTopicModal() {
+        if (!topicModalState.open) return;
+        topicModalState.open = false;
+        topicModalEls.modal.classList.add('hidden');
+        topicModalEls.modal.classList.remove('flex');
+        stopSpeech();
+      }
+
+      function navigateTopicModal(delta) {
+        if (!topicModalState.open || !topicModalState.list.length) return;
+        const len = topicModalState.list.length;
+        topicModalState.index = (topicModalState.index + delta + len) % len;
+        renderTopicModalContent();
+        speakTopicItemVi(topicModalState.deckKey, topicModalState.list[topicModalState.index]);
+      }
+
+      ['fruits', 'household'].forEach((deckKey) => {
+        document.getElementById(`${deckKey}SubCardsBtn`).addEventListener('click', () => {
+          playChime('tap');
+          topicState[deckKey].sub = 'cards';
+          renderTopicDeck(deckKey);
+        });
+        document.getElementById(`${deckKey}SubQuizBtn`).addEventListener('click', () => {
+          playChime('tap');
+          topicState[deckKey].sub = 'quiz';
+          renderTopicDeck(deckKey);
+        });
+        document.getElementById(`${deckKey}FilterBar`).addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-topic-filter]');
+          if (!btn) return;
+          playChime('tap');
+          topicState[deckKey].cat = btn.dataset.topicFilter;
+          renderTopicDeck(deckKey);
+        });
+        document.getElementById(`${deckKey}Grid`).addEventListener('click', (e) => {
+          const speakBtn = e.target.closest('button[data-topic-speak]');
+          if (speakBtn) {
+            e.stopPropagation();
+            const item = TOPIC_DECKS[deckKey].items.find((it) => it.id === speakBtn.dataset.topicSpeak);
+            speakTopicItemVi(deckKey, item);
+            return;
+          }
+          const card = e.target.closest('article[data-topic-idx]');
+          if (card) {
+            playChime('pop');
+            openTopicModal(deckKey, Number(card.dataset.topicIdx));
+          }
+        });
+        document.getElementById(`${deckKey}QuizReplayBtn`).addEventListener('click', () => {
+          const t = topicState[deckKey].target;
+          if (t) playAudioClips(['p_do_be', getTopicAudioId(deckKey, t.id)], `Đố bé đâu là ${t.vi}?`);
+        });
+        document.getElementById(`${deckKey}QuizNextBtn`).addEventListener('click', () => {
+          playChime('tap');
+          startTopicQuizRound(deckKey, true);
+        });
+        document.getElementById(`${deckKey}QuizOptions`).addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-topic-choice]');
+          const st = topicState[deckKey];
+          if (!btn || st.locked || !st.target) return;
+          const pickedId = btn.dataset.topicChoice;
+          if (pickedId === st.target.id) {
+            st.locked = true;
+            st.streak += 1;
+            document.getElementById(`${deckKey}QuizStreak`).textContent = `⭐ ${st.streak}`;
+            btn.classList.add('border-emerald-500', 'bg-emerald-50');
+            const rect = btn.getBoundingClientRect();
+            burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+            playChime('success');
+            playAudioClips(['p_hoan_ho_dung_la', getTopicAudioId(deckKey, st.target.id)], `Hoan hô! Đúng là ${st.target.vi}!`);
+            st.timer = setTimeout(() => {
+              if (state.mode === deckKey && st.sub === 'quiz') startTopicQuizRound(deckKey, true);
+            }, 2200);
+          } else {
+            btn.classList.add('border-rose-300', 'opacity-65');
+            playChime('oops');
+            playAudioClips(['p_thu_lai'], 'Bé thử lại nha!');
+          }
+        });
+      });
+
+      topicModalEls.closeBtn.addEventListener('click', closeTopicModal);
+      topicModalEls.modal.addEventListener('click', (e) => {
+        if (e.target === topicModalEls.modal) closeTopicModal();
+      });
+      topicModalEls.prevBtn.addEventListener('click', () => {
+        playChime('tap');
+        navigateTopicModal(-1);
+      });
+      topicModalEls.nextBtn.addEventListener('click', () => {
+        playChime('tap');
+        navigateTopicModal(1);
+      });
+      topicModalEls.speakViBtn.addEventListener('click', () => {
+        speakTopicItemVi(topicModalState.deckKey, topicModalState.list[topicModalState.index]);
+      });
+      topicModalEls.speakEnBtn.addEventListener('click', () => {
+        const item = topicModalState.list[topicModalState.index];
+        if (item) speakText(item.en, 'en-US');
+      });
+      attachSwipe(
+        topicModalEls.box,
+        () => topicModalState.open,
+        (delta) => navigateTopicModal(delta)
+      );
+
       /* Khởi chạy ứng dụng */
       renderTopModeButtons();
       renderCategoryFilters();
       renderExploreGrid();
     })();
   </script>
+  <script type="module" src="./firebase-client.js"></script>
 </body>
 </html>
