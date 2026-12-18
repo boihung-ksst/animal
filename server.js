@@ -212,7 +212,11 @@ app.use(
   express.static(__dirname, {
     dotfiles: 'ignore',
     setHeaders: (res, filePath) => {
-      if (filePath.endsWith('.html') || filePath.endsWith('sw.js')) {
+      if (
+        filePath.endsWith('.html') ||
+        filePath.endsWith('sw.js') ||
+        filePath.endsWith('version.json')
+      ) {
         res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       }
     },

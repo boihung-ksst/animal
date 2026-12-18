@@ -1448,6 +1448,50 @@
   </main>
 
   <!-- =========================================================
+       POPUP THÔNG BÁO CÓ BẢN CẬP NHẬT MỚI
+       ========================================================= -->
+  <div
+    id="appUpdateModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="appUpdateTitle"
+    class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-stone-900/45 backdrop-blur-sm"
+  >
+    <div
+      class="animate-modal-in relative w-full max-w-sm bg-white rounded-[28px] shadow-2xl border border-amber-100 overflow-hidden p-6 text-center space-y-4"
+    >
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-3xl flex items-center justify-center shadow-inner">
+        ✨
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="appUpdateTitle" class="font-display text-2xl font-black text-ink leading-tight">
+          Có bản cập nhật mới!
+        </h3>
+        <p id="appUpdateDesc" class="text-sm font-semibold text-stone-600 leading-relaxed">
+          Đã có nội dung và phiên bản mới nhất cho bé. Bấm cập nhật để tải lại ứng dụng nha!
+        </p>
+      </div>
+      <div class="flex flex-col gap-2.5 pt-1">
+        <button
+          id="appUpdateNowBtn"
+          type="button"
+          class="tap-btn w-full min-h-[48px] px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-ink text-base font-extrabold shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>🔄</span>
+          <span id="appUpdateNowLabel">Cập nhật ngay</span>
+        </button>
+        <button
+          id="appUpdateLaterBtn"
+          type="button"
+          class="tap-btn w-full min-h-[42px] px-4 py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-sm font-bold cursor-pointer"
+        >
+          Để sau
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        MODAL FLASHCARD TRÁI CÂY & ĐỒ VẬT TRONG NHÀ
        ========================================================= -->
   <div
@@ -5086,12 +5130,178 @@
         }
       });
 
-      /* Đăng ký Service Worker cho PWA */
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+      /* =========================================================
+         TỰ ĐỘNG PHÁT HIỆN BẢN CẬP NHẬT MỚI (SW + version.json)
+         ========================================================= */
+      (() => {
+        const APP_VERSION = '2026.12.17-v23';
+        const CHECK_THROTTLE_MS = 30 * 1000;
+        const POLL_INTERVAL_MS = 5 * 60 * 1000;
+
+        // Dọn tham số ?_v=... trên thanh địa chỉ sau khi tải lại bản mới
+        try {
+          const curUrl = new URL(window.location.href);
+          if (curUrl.searchParams.has('_v')) {
+            curUrl.searchParams.delete('_v');
+            window.history.replaceState(null, '', curUrl.pathname + curUrl.search + curUrl.hash);
+          }
+        } catch {}
+
+        const modalEl = document.getElementById('appUpdateModal');
+        const descEl = document.getElementById('appUpdateDesc');
+        const nowBtn = document.getElementById('appUpdateNowBtn');
+        const nowLabel = document.getElementById('appUpdateNowLabel');
+        const laterBtn = document.getElementById('appUpdateLaterBtn');
+
+        let swReg = null;
+        let waitingWorker = null;
+        let pendingVersion = null;
+        let dismissedKey = null;
+        let isApplying = false;
+        let isReloading = false;
+        let lastCheckAt = 0;
+
+        const forceFreshReload = () => {
+          if (isReloading) return;
+          isReloading = true;
+          try {
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('_v', pendingVersion || String(Date.now()));
+            window.location.replace(nextUrl.toString());
+          } catch {
+            window.location.reload();
+          }
+        };
+
+        const showUpdatePopup = (versionKey, notes) => {
+          if (!modalEl || isApplying) return;
+          const key = versionKey || 'sw-update';
+          if (dismissedKey && dismissedKey === key) return;
+          pendingVersion = versionKey || pendingVersion;
+          if (descEl) {
+            descEl.textContent = notes
+              ? `${notes} Bấm cập nhật để tải lại phiên bản mới nhất nha!`
+              : 'Đã có nội dung và phiên bản mới nhất cho bé. Bấm cập nhật để tải lại ứng dụng nha!';
+          }
+          modalEl.classList.remove('hidden');
+          modalEl.classList.add('flex');
+        };
+
+        const hideUpdatePopup = () => {
+          if (!modalEl || isApplying) return;
+          dismissedKey = pendingVersion || 'sw-update';
+          modalEl.classList.add('hidden');
+          modalEl.classList.remove('flex');
+        };
+
+        const applyUpdateNow = async () => {
+          if (isApplying) return;
+          isApplying = true;
+          if (nowBtn) nowBtn.disabled = true;
+          if (laterBtn) laterBtn.disabled = true;
+          if (nowLabel) nowLabel.textContent = 'Đang tải bản mới...';
+
+          try {
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => caches.delete(k)));
+            }
+          } catch {}
+
+          if (waitingWorker) {
+            try {
+              waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+            } catch {}
+            // Dự phòng nếu controllerchange không bắn trong 1.2 giây
+            setTimeout(forceFreshReload, 1200);
+          } else {
+            forceFreshReload();
+          }
+        };
+
+        if (nowBtn) nowBtn.addEventListener('click', applyUpdateNow);
+        if (laterBtn) laterBtn.addEventListener('click', hideUpdatePopup);
+        if (modalEl) {
+          modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) hideUpdatePopup();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modalEl && !modalEl.classList.contains('hidden')) {
+            hideUpdatePopup();
+          }
         });
-      }
+
+        const checkVersionManifest = async () => {
+          if (!navigator.onLine) return;
+          try {
+            const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && data.version && data.version !== APP_VERSION) {
+              showUpdatePopup(String(data.version), typeof data.notes === 'string' ? data.notes.trim() : '');
+            }
+          } catch {}
+        };
+
+        const checkForUpdates = (force = false) => {
+          const now = Date.now();
+          if (!force && now - lastCheckAt < CHECK_THROTTLE_MS) return;
+          lastCheckAt = now;
+          if (swReg && typeof swReg.update === 'function') {
+            swReg.update().catch(() => {});
+          }
+          checkVersionManifest();
+        };
+
+        const attachWaitingWorker = (worker) => {
+          if (!worker) return;
+          waitingWorker = worker;
+          showUpdatePopup(pendingVersion || 'sw-update');
+        };
+
+        const trackRegistration = (reg) => {
+          swReg = reg;
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            attachWaitingWorker(reg.waiting);
+          }
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                attachWaitingWorker(newWorker);
+              }
+            });
+          });
+        };
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (isApplying) {
+              forceFreshReload();
+            }
+          });
+          window.addEventListener('load', () => {
+            navigator.serviceWorker
+              .register('./sw.js', { updateViaCache: 'none' })
+              .then(trackRegistration)
+              .catch(() => {});
+          });
+        }
+
+        window.addEventListener('load', () => {
+          setTimeout(() => checkForUpdates(true), 3000);
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkForUpdates(false);
+        });
+        window.addEventListener('focus', () => checkForUpdates(false));
+        window.addEventListener('online', () => checkForUpdates(true));
+        setInterval(() => {
+          if (document.visibilityState === 'visible') checkForUpdates(false);
+        }, POLL_INTERVAL_MS);
+      })();
 
       /* =========================================================
          BỘ ĐIỀU KHIỂN KHO FIREBASE (ẢNH, ÂM THANH & TRUYỆN ĐÁM MÂY)

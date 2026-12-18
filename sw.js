@@ -1,4 +1,4 @@
-const CACHE_NAME = 'be-hoc-vui-v22';
+const CACHE_NAME = 'be-hoc-vui-v23';
 // Chỉ cache sẵn vỏ ứng dụng siêu nhẹ (~200 KB) để mở lần đầu cực nhanh;
 // Toàn bộ ảnh động vật, ảnh truyện & âm thanh sẽ tự động lưu đệm lười khi bé mở tới.
 const CORE_ASSETS = [
@@ -12,8 +12,14 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
@@ -29,6 +35,12 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // Always bypass cache for version.json so update checks always hit the network
+  if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json') {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
 
   // Network-First for HTML navigations, Firebase config/client, API routes, and audio so updates appear immediately
   const isHtmlOrAudio =
